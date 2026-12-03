@@ -117,7 +117,7 @@ Of 461,223 selected analysis edges, 41,928 have no lex link. Thus
 419,295 selected analysis-to-lex paths yield 418,046 distinct word/lex
 pairs across 410,696 words. 781,890 of 1,234,512 words have no selected
 analysis edge; absence is not evidence that no valid analysis exists.
-There are 7,290 words with more than one selected analysis. Do not count
+The raw selected-edge histogram gives 7,288 words with more than one selected analysis (the generated feature description says 7,290; use the raw pinned count). Do not count
 the 1,582,460 analysis-to-lex links as selected lexical occurrences.
 
 ```python
