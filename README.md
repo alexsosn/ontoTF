@@ -137,6 +137,14 @@ The lookup uses the **native edge** (reverse `oslots` via `L.u`) and verifies th
 
 Do not infer `LexicalSense` or `skos:Concept` from `gloss`, and do not equate two lexemes sharing `lex0` or `voc_lex_utf8`. The method takes a caller-supplied pinned revision: that argument does not authenticate the contents of an arbitrary TF checkout. Corpus data are not distributed with the package. This capability is **not in the published v0.1.1 wheel**.
 
+## Lexical occurrence queries: source-specific limits
+
+See the [pinned lexical occurrence audit](docs/research/current-lexical-attestation-audit.md) for BHSA, SyrNT, TLHdig and ORACC, including native TF query examples and counting units.
+
+**SyrNT TF 0.1:** do not use lexeme `oslots` membership or lexeme containment for lexical frequency/attestations. At the pinned revision, 106,338 of 109,640 word-to-lexeme memberships disagree with the source word's lexeme label ([#455](https://github.com/alexsosn/ontoTF/issues/455)). For a source-label query, select word nodes by the native `lexeme` feature, rather than traversing these faulty memberships. This workaround is not an independent sense identity or a corrected graph.
+
+For TLHdig, use the actual `lexeme`, `analyses` and `selected` edges; do not treat lex-node slot anchors as occurrences or count unselected analyses as established attestations. For ORACC, use the incoming `word_lex` edges; compound occurrences can link to several entries. No FrAC vocabulary has been admitted to the production catalog.
+
 ## Real-source installed-wheel acceptance (development CI)
 
 The exact-head release smoke now builds a **fresh wheel**, installs it into a

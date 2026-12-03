@@ -12,6 +12,16 @@ CASES = (
     ("pseudepigrapha", "1.0", "1.1", "39bd9fb895d1201e9cd9260170512fd8c399a3ac", 922922),
 )
 
+# New research may add mappings for the current release without retroactively
+# claiming that they were verified for the historical release.
+CURRENT_ONLY = {
+    "syriac": {
+        (("feature", "word", feature, None, None, None), "related",
+         "http://www.w3.org/ns/lemon/ontolex#writtenRep")
+        for feature in ("lex", "g_lex")
+    },
+}
+
 class CurrentCorpusVersionsTests(unittest.TestCase):
     def test_explicit_version_selectors_and_source_evidence(self):
         c = MappingCatalog()
@@ -20,15 +30,24 @@ class CurrentCorpusVersionsTests(unittest.TestCase):
                 history = [r for r in c.load(corpus) if r.corpus_version == old]
                 rows = [r for r in c.load(corpus) if r.corpus_version == current]
                 self.assertTrue(history)
-                self.assertEqual({(r.selector, r.relation, r.target) for r in history},
+                historical = {(r.selector, r.relation, r.target) for r in history}
+                current_only = CURRENT_ONLY.get(corpus, set())
+                self.assertFalse(historical & current_only)
+                self.assertEqual(historical | current_only,
                                  {(r.selector, r.relation, r.target) for r in rows})
+                historical_selectors = {r.selector for r in history}
                 self.assertTrue(all(pin in (r.evidence or "") for r in rows))
                 for r in rows:
                     query = dict(kind=r.kind, node=r.node, feature=r.feature,
                                  value=r.value, from_node=r.from_node, to_node=r.to_node)
                     self.assertIn(r, c.map_native(corpus, corpus_version=current, **query))
-                    with self.assertRaisesRegex(MappingError, "multiple source versions"):
-                        c.map_native(corpus, **query)
+                    if r.selector in historical_selectors:
+                        with self.assertRaisesRegex(MappingError, "multiple source versions"):
+                            c.map_native(corpus, **query)
+                    else:
+                        self.assertEqual(c.map_native(corpus, **query), (r,))
+                        with self.assertRaises(MappingError):
+                            c.map_native(corpus, corpus_version=old, **query)
                     with self.assertRaises(MappingError):
                         c.map_native(corpus, corpus_version="unknown", **query)
                 inventory = json.loads((ROOT / "docs/research/data/generated/scoped" /
