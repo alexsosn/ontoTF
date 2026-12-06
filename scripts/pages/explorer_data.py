@@ -112,6 +112,30 @@ def restore(data):
                          ("source", "relation", "target", "evidence", "note")})
 
 
+def verify_snapshot(root, data):
+    """Check the projected file set and bytes against the recorded Git tree.
+
+    git status alone misses ignored XML and files marked assume-unchanged.
+    Use the immutable commit rather than trusting worktree cleanliness.
+    """
+    commit = data["manifest"]["source_commit"]
+    prefix = "src/ontotf/mappings/"
+    output = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", "-z", commit, "--", prefix],
+        cwd=root,
+    ).decode("utf-8")
+    expected = {p for p in output.split("\0") if p.startswith(prefix)
+                and "/" not in p[len(prefix):] and p.endswith(".xml")}
+    sources = data["manifest"]["sources"]
+    if {s["path"] for s in sources} != expected:
+        raise ValueError("Explorer source files differ from recorded Git tree")
+    for source in sources:
+        raw = subprocess.check_output(["git", "show", commit + ":" + source["path"]],
+                                      cwd=root)
+        if hashlib.sha256(raw).hexdigest() != source["sha256"]:
+            raise ValueError("Explorer source bytes differ from Git: " + source["path"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Output JSON file")
@@ -121,6 +145,7 @@ def main():
                                cwd=ROOT, text=True):
         parser.error("Mapping directory must be clean to record a source commit")
     data = build_catalog(ROOT / "src/ontotf/mappings", commit)
+    verify_snapshot(ROOT, data)
     payload = encode(data)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(payload)
