@@ -12,10 +12,12 @@ import json
 import re
 from pathlib import Path
 import subprocess
+import shutil
 from xml.etree import ElementTree as ET
 
 from ontotf.xml_mappings import MappingCatalog
 from scripts.pages.dashboard import render
+from scripts.pages.explorer_data import build_catalog, encode, verify_snapshot
 from scripts.pages.scoped_progress import (
     ONTOLOGIES, POSITIVE, ontology, KINDS, scoped_progress, eligible_progress,
     observed_items, rule_matches, compatible,
@@ -316,6 +318,13 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "progress.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out / "index.html").write_text(render(report), encoding="utf-8")
+    explorer = build_catalog(ROOT / 'src/ontotf/mappings', commit)
+    verify_snapshot(ROOT, explorer)
+    destination = args.out / 'mappings'
+    destination.mkdir(exist_ok=True)
+    for asset in ('index.html', 'style.css', 'app.mjs', 'search.mjs'):
+        shutil.copyfile(ROOT / 'scripts/pages/explorer' / asset, destination / asset)
+    (destination / 'catalog.json').write_bytes(encode(explorer))
     print(f"Built {args.out}: {report['totals']['reviewed']} reviewed selectors")
 
 
