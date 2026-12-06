@@ -1,0 +1,33 @@
+# Comparative morphological concept scheme for the ontoTF pilot (issue #458).
+# This file is authored vocabulary, not a second corpus mapping ledger.
+@prefix : <https://raw.githubusercontent.com/alexsosn/ontoTF/main/docs/research/semitic-stem-patterns.ttl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Comparative Semitic verbal stem-pattern families (ontoTF pilot)"@en ;
+    skos:definition "Comparative categories for morphological affiliation, independent of contextual voice, valency, lexical meaning, and token identity."@en ;
+    dcterms:source <https://doi.org/10.1163/18776930-01801001> ;
+    dcterms:source <https://academic.oup.com/jss/article/69/2/707/7686399> ;
+    skos:hasTopConcept :G, :D .
+
+:G a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "G-stem pattern family"@en ;
+    skos:altLabel "Grundstamm family"@en ;
+    skos:notation "G" ;
+    skos:definition "Comparative family based on the morphologically basic verbal stem of a Semitic language, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:scopeNote "A native G-family label does not guarantee a surface form without affixes, an active voice, transitivity, or a particular meaning. Membership of a derivative requires separate source evidence. Do not equate G with a token-level voice category."@en ;
+    dcterms:source <https://doi.org/10.1163/18776930-01801001> .
+
+:D a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "D-stem pattern family"@en ;
+    skos:altLabel "Doppelungsstamm family"@en ;
+    skos:notation "D" ;
+    skos:definition "Comparative family based on the Semitic verbal stem canonically marked by medial radical gemination in strong roots, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:scopeNote "This family does not require visible doubling in every written form or weak root. It does not assert intensive, causative, factitive, pluractional, or active meaning. The distinct t-stem formations and internal passives require separate source evidence."@en ;
+    dcterms:source <https://doi.org/10.1163/18776930-01801001> ;
+    dcterms:source <https://academic.oup.com/jss/article/69/2/707/7686399> .
