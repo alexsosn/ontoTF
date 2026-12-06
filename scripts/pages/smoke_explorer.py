@@ -1,0 +1,75 @@
+"""Smoke-test the generated explorer over HTTP, as on Pages."""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urlencode
+
+from playwright.sync_api import sync_playwright, expect
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, required=True)
+    parser.add_argument("--screenshots", type=Path, required=True)
+    args = parser.parse_args()
+    args.screenshots.mkdir(parents=True, exist_ok=True)
+    data = json.loads((args.site / "mappings/catalog.json").read_text())
+    report = json.loads((args.site / "progress.json").read_text())
+    assert data["manifest"]["source_commit"] == report["commit"]
+    server = ThreadingHTTPServer(("127.0.0.1", 0),
+                                 partial(SimpleHTTPRequestHandler, directory=str(args.site)))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel="chrome", headless=True)
+            for width in (320, 375, 768, 1440):
+                for mode in ("light", "dark"):
+                    page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme=mode)
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.goto(base)
+                    page.get_by_role("link", name="Browse mappings").click()
+                    expect(page.locator("#status")).to_contain_text(
+                        f'{data["manifest"]["counts"]["selectors"]} native selectors')
+                    page.locator("#query").fill("word.sp = nmpr")
+                    page.get_by_role("button", name="Search", exact=True).click()
+                    page.locator("#exact").check()
+                    expect(page.locator("#list")).to_contain_text("word.sp = nmpr")
+                    # Use exact real selector ID to avoid assuming no other corpus uses the tag.
+                    selector = next(s for s in data["selectors"] if s["corpus"] == "bhsa"
+                                    and s["node"] == "word" and s["feature"] == "sp"
+                                    and s["value"] == "nmpr" and s["corpus_version"] == "2021")
+                    page.goto(base + "/mappings/?" + urlencode(
+                        {"q": "word.sp = nmpr", "exact": 1, "corpus": "bhsa", "version": "2021"}))
+                    link = page.locator("#" + selector["id"])
+                    expect(link).to_be_visible()
+                    link.click()
+                    expect(page.locator("#detail")).to_be_visible()
+                    expect(page.locator("#detail")).to_contain_text("ProperNoun")
+                    expect(page.locator("#detail")).to_contain_text("Source XML")
+                    page.reload()
+                    expect(page.locator("#detail")).to_be_visible()
+                    page.screenshot(path=args.screenshots / f"explorer-detail-{width}-{mode}.png")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.get_by_role("button", name="Back to results").click()
+                    expect(link).to_be_visible()
+                    page.screenshot(path=args.screenshots / f"explorer-results-{width}-{mode}.png")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.goto(base + "/mappings/?q=__no_such_mapping__")
+                    expect(page.locator("#list")).to_contain_text("No matching declarations")
+                    assert not errors, errors
+                    page.close()
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+if __name__ == "__main__":
+    main()
