@@ -13,7 +13,36 @@ python -m scripts.pages.build_progress --out /tmp/ontotf-pages
 python -m http.server 8000 --directory /tmp/ontotf-pages
 ```
 
-Open http://localhost:8000. The output contains only `index.html` and `progress.json`; no API credentials, JavaScript, or external runtime dependencies are required. The source commit is shown on the page. Detailed evidence, inventory paths, declaration counts and the historical work queue remain in the downloadable JSON or repository.
+Open http://localhost:8000. The output contains `index.html`, `progress.json` and a `mappings/` directory with the Mapping Explorer, its local JavaScript/CSS assets and generated `catalog.json`. No API credentials, backend or external browser dependencies are required. Serve over HTTP rather than opening the Explorer via a file URL. The source commit is shown on both pages. Detailed evidence, inventory paths, declaration counts and the historical work queue remain in the downloadable JSON or repository.
+
+## Mapping Explorer
+
+Open /mappings/ in the preview server, or follow Browse mappings / Browse
+declarations links from the dashboard. The Explorer searches all declared
+versions (including wildcard selectors), not the measured applicability scope.
+A corpus/ontology matrix link applies those declaration filters only; it is
+not an explanation of the matrix numerator or denominator.
+
+Search by native code, structured selector, IRI, identifier or recorded
+justification. Filters use OR within a facet and AND across facets on the
+same declaration. Results count distinct selectors and separately count
+matching declarations; details show all declarations for the selected group.
+Exact mode is case-sensitive. Target local identifiers are not verified
+labels. Corpus evidence and ontology metadata are future #465 work.
+
+Search filters, sorting, page size and detail selection are encoded in URLs.
+The catalog is generated from the same commit as the dashboard, with source
+file digests and map element locators. See [data contract](explorer-contract.md).
+No generated mapping registry is committed.
+
+```sh
+node --test tests/mapping_catalog/explorer_search.test.mjs
+python -m unittest tests.mapping_catalog.test_explorer_data -v
+python -m scripts.pages.smoke_explorer --site /tmp/ontotf-pages --screenshots /tmp/explorer-preview
+```
+
+The browser smoke requires Playwright and installed Chrome, as in Pages CI.
+JSON is the complete declaration export; filtered exports are planned in #466.
 
 ## Dashboard design
 
