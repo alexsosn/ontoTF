@@ -40,7 +40,7 @@ test('unmatched siblings are explicitly available; facets count groups',()=>{
 test('exact native code precedes notes and scopes are preserved',()=>{
   const result=search(index,{q:'nmpr'});
   assert.equal(result.groups.at(-1).selector.id,'s4');
-  assert.equal(search(index,{q:'word.sp nmpr'}).groups.length,1);
+  assert.deepEqual(search(index,{q:'word.sp = nmpr',exact:true}).groups.map(g=>g.selector.id),['s1']);
   assert.equal(search(index,{q:'š'}).groups[0].selector.id,'s4');
   assert.equal(search(index,{q:'urn:a:Noun',exact:true}).assertionCount,1);
   assert.equal(search(index,{q:'urn:a:noun',exact:true}).assertionCount,0);
