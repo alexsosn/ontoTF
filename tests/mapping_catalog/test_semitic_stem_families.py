@@ -12,6 +12,16 @@ CASES = {
     "D": {("bhsa", "2021", "piel"), ("bhsa", "2021", "pael"),
           ("extrabiblical", "0.2", "piel"), ("syrnt", "0.1", "pael"),
           ("syriac", "0.9", "pa"), ("syriac", "0.92", "pa")},
+    "C": {("bhsa", "2021", "hif"), ("bhsa", "2021", "haf"),
+          ("bhsa", "2021", "afel"), ("extrabiblical", "0.2", "hif"),
+          ("syrnt", "0.1", "aphel"), ("syriac", "0.9", "af"),
+          ("syriac", "0.92", "af")},
+    "N": {("bhsa", "2021", "nif"), ("extrabiblical", "0.2", "nif")},
+    "tG": {("bhsa", "2021", "htpe"), ("bhsa", "2021", "etpe"),
+           ("syrnt", "0.1", "ethpeal")},
+    "tD": {("bhsa", "2021", "hit"), ("bhsa", "2021", "htpa"),
+           ("extrabiblical", "0.2", "hit"), ("syrnt", "0.1", "ethpael")},
+    "tC": {("syrnt", "0.1", "ettaphal")},
 }
 
 
@@ -46,13 +56,31 @@ class SemiticStemFamiliesTests(unittest.TestCase):
                           match.relation),
                          ("peal", NS + "G", "category", "approximate-via-target"))
 
+    def test_t_derivative_does_not_join_unqualified_family_or_other_t_stem(self):
+        catalog = MappingCatalog()
+        for code, destination, family in (
+            ("htpe", "ethpeal", "tG"),
+            ("hit", "ethpael", "tD"),
+            ("hif", "aphel", "C"),
+        ):
+            with self.subTest(code=code):
+                match, = catalog.find_correspondences(
+                    "bhsa", "syrnt", node="word", feature="vs", value=code,
+                    source_version="2021", target_version="0.1",
+                    include_approximate=True)
+                self.assertEqual((match.destination.value, match.target,
+                                  match.relation),
+                                 (destination, NS + family, "approximate-via-target"))
+        self.assertEqual(catalog.find_correspondences(
+            "bhsa", "syrnt", node="word", feature="vs", value="nif",
+            source_version="2021", target_version="0.1", include_approximate=True), ())
+
     def test_na_and_unreviewed_derivatives_remain_nonpositive(self):
         catalog = MappingCatalog()
         for corpus, version, values in (
-            ("bhsa", "2021", ("NA", "hif", "hit", "hof", "hsht")),
-            ("extrabiblical", "0.2", ("NA", "peal", "pael")),
-            ("syrnt", "0.1", ("NA", "ethpeal", "ethpael", "aphel")),
-            ("syriac", "0.92", ("af",)),
+            ("bhsa", "2021", ("NA", "etpa", "hof", "hsht", "nit", "pual")),
+            ("extrabiblical", "0.2", ("NA", "peal", "pael", "etpe", "hof", "nit")),
+            ("syrnt", "0.1", ("NA", "eshtaphal", "ethaphal", "paiel")),
         ):
             for value in values:
                 with self.subTest(corpus=corpus, value=value):
