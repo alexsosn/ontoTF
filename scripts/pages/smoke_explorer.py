@@ -3,6 +3,7 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+from copy import deepcopy
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlencode
@@ -78,6 +79,24 @@ def main():
                     expect(page.locator("#list")).to_contain_text("No matching declarations")
                     assert not errors, errors
                     page.close()
+            # Adversarial review: treat source notes, identifiers and URLs as data.
+            page = browser.new_page()
+            malicious = deepcopy(data)
+            assertion = next(a for a in malicious["assertions"] if a["target"] is not None)
+            assertion["note"] = '<img src=x onerror="window.injected=true">'
+            assertion["evidence"] = "javascript:window.injected=true"
+            page.route("**/catalog.json", lambda route: route.fulfill(json=malicious))
+            page.goto(base + "/mappings/?" + urlencode({"detail": assertion["selector_id"]}))
+            expect(page.locator("#detail")).to_contain_text(assertion["note"])
+            expect(page.locator("#detail")).to_contain_text(assertion["evidence"])
+            assert page.locator("#detail img").count() == 0
+            assert page.locator('#detail a[href^="javascript:"]').count() == 0
+            assert page.evaluate("window.injected === undefined")
+            page.unroute("**/catalog.json")
+            page.route("**/catalog.json", lambda route: route.fulfill(status=503, body="Unavailable"))
+            page.goto(base + "/mappings/")
+            expect(page.locator("#status")).to_contain_text("Unable to load the mapping catalog")
+            page.close()
             browser.close()
     finally:
         server.shutdown()
