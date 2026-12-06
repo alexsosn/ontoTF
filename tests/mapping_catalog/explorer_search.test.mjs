@@ -57,3 +57,17 @@ test('URL state preserves Unicode, repeated filters, selected group and page',()
   assert.equal(readState('?page=-7').page,1);
   assert.equal(readState('?page=Infinity').page,1);
 });
+
+test('sort choice and page size are shareable and do not alter grouping',()=>{
+  const relevance=search(index,{q:'nmpr'});
+  const alphabetical=search(index,{q:'nmpr',sort:'native'});
+  assert.equal(relevance.groups.at(-1).selector.id,'s4');
+  assert.equal(alphabetical.groups[0].selector.id,'s2');
+  assert.equal(alphabetical.assertionCount,relevance.assertionCount);
+  const state=readState(writeState({sort:'native',size:50,page:2}));
+  assert.equal(state.sort,'native');
+  assert.equal(state.size,50);
+  assert.equal(state.page,2);
+  assert.equal(readState('?sort=bogus&size=1000000').sort,'relevance');
+  assert.equal(readState('?sort=bogus&size=1000000').size,25);
+});
