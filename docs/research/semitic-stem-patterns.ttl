@@ -1,0 +1,83 @@
+# Comparative morphological concept scheme for the ontoTF pilot (issue #458).
+# This file is authored vocabulary, not a second corpus mapping ledger.
+@prefix : <https://raw.githubusercontent.com/alexsosn/ontoTF/main/docs/research/semitic-stem-patterns.ttl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Comparative Semitic verbal stem-pattern families (ontoTF pilot)"@en ;
+    skos:definition "Comparative categories for morphological affiliation, independent of contextual voice, valency, lexical meaning, and token identity."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> ;
+    skos:hasTopConcept :G, :D, :C, :N .
+
+:G a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "G-stem pattern family"@en ;
+    skos:altLabel "Grundstamm family"@en ;
+    skos:notation "G" ;
+    skos:definition "Comparative family based on the morphologically basic verbal stem of a Semitic language, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:scopeNote "A native G-family label does not guarantee a surface form without affixes, an active voice, transitivity, or a particular meaning. Membership of a derivative requires separate source evidence. Do not equate G with a token-level voice category."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+
+:D a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "D-stem pattern family"@en ;
+    skos:altLabel "Doppelungsstamm family"@en ;
+    skos:notation "D" ;
+    skos:definition "Comparative family based on the Semitic verbal stem canonically marked by medial radical gemination in strong roots, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:scopeNote "This family does not require visible doubling in every written form or weak root. It does not assert intensive, causative, factitive, pluractional, or active meaning. The distinct t-stem formations and internal passives require separate source evidence."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+
+# C is a comparative family, not a universal contextual causative meaning.
+:C a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "C-stem pattern family"@en ;
+    skos:notation "C" ;
+    skos:definition "Comparative family of the traditionally causative verbal stem, characterized in different Semitic languages by corresponding derivational formatives such as h, glottal stop or a sibilant; includes source-identified derivatives."@en ;
+    skos:scopeNote "A C-family annotation does not entail contextual causation, active voice or a particular valency. Language-specific H and Š realizations and internal passives are not asserted identical."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+
+:N a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "N-stem pattern family"@en ;
+    skos:notation "N" ;
+    skos:definition "Comparative family characterized by an n derivational formative of the verbal stem, including morphophonemic assimilation of that formative."@en ;
+    skos:scopeNote "Not equivalent to passive or middle voice, and not every stem with an n formative is admitted; combined n/t/D formations require separate assessment."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+
+:tG a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :G ;
+    skos:prefLabel "Prefix-t derivative of G"@en ;
+    skos:notation "tG" ;
+    skos:definition "G-family verbal stem with a derivational t prefix in the conventional strong-root pattern, allowing language-specific morphophonemic changes."@en ;
+    skos:scopeNote "Distinct from the normally infixed Gt pattern; no universal reflexive or passive meaning is asserted. A surface t alone does not establish membership."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://www.assyrialivingarchive.org/articles/reference-aramaic/> .
+
+:tD a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :D ;
+    skos:prefLabel "Prefix-t derivative of D"@en ;
+    skos:notation "tD" ;
+    skos:definition "D-family verbal stem with a derivational t prefix in the conventional strong-root pattern, allowing language-specific morphophonemic changes."@en ;
+    skos:scopeNote "Distinct from the normally infixed Dt pattern and the internally vocalized passive Dp. Neither reflexivity nor reciprocal meaning follows from family membership."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/54._Hithpa%CA%BF%C4%93l> .
+
+:tC a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "Prefix-t derivative of C"@en ;
+    skos:notation "tC" ;
+    skos:definition "C-family verbal stem with a prefixed derivational t formative in the conventional pattern, allowing assimilation, metathesis and language-specific realizations of the causative formative."@en ;
+    skos:scopeNote "Not a general passive or reflexive of any causative verb; normally infixed Št patterns and exceptional sibilant formations require separate review."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> .
