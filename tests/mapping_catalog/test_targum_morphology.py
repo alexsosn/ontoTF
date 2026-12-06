@@ -71,6 +71,20 @@ class TargumMorphologyTests(unittest.TestCase):
             with self.assertRaises(MappingError):
                 resolve_nodes(None, row, corpus_version="0.1")
 
+    def test_lexical_entry_category_and_scoped_native_parent(self):
+        target = "http://www.w3.org/ns/lemon/ontolex#LexicalEntry"
+        rows = self.catalog.find_by_target(target, corpus="targum")
+        self.assertEqual([(m.kind, m.node, m.relation) for m in rows],
+                         [("node", "lexeme", "exact")])
+        parent = [m for m in self.catalog.load("targum")
+                  if m.kind == "edge" and m.feature == "parent"]
+        self.assertEqual({(m.from_node, m.to_node, m.relation, m.target)
+                          for m in parent},
+                         {("word", "lexeme", "native-only", None),
+                          ("word", "word_group", "native-only", None)})
+        self.assertEqual(self.catalog.map_native(
+            "targum", kind="node", node="word")[0].target, None)
+
     def test_no_voice_definiteness_or_token_inference(self):
         for feature, values in (
             ("sp", {"unknown"}), ("vs", DOMAINS["vs"]),
