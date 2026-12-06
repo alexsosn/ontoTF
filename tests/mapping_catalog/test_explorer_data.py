@@ -6,10 +6,11 @@ import hashlib
 from xml.etree import ElementTree as ET
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 
 from ontotf.xml_mappings import MappingCatalog
-from scripts.pages.explorer_data import build_catalog, encode, restore
+from scripts.pages.explorer_data import build_catalog, encode, restore, verify_snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
 REV = "a" * 40
@@ -115,3 +116,31 @@ class ExplorerDataTests(unittest.TestCase):
     def test_invalid_source_commit_rejected(self):
         with self.assertRaises(ValueError):
             build_catalog(self.fixture([]), "main")
+
+    def test_snapshot_rejects_ignored_xml_and_changed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "src/ontotf/mappings"
+            directory.mkdir(parents=True)
+            xml = '<mappings corpus="demo" source="example/demo" corpusVersion="1"/>'
+            (directory / "demo.xml").write_text(xml, encoding="utf-8")
+            (root / ".gitignore").write_text("extra.xml\n", encoding="utf-8")
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root,
+                                               stderr=subprocess.STDOUT).decode().strip()
+            git("init")
+            git("add", ".")
+            git("-c", "user.name=Explorer Test", "-c", "user.email=test@example.org",
+                "-c", "commit.gpgsign=false", "commit", "-m", "fixture")
+            commit = git("rev-parse", "HEAD")
+            data = build_catalog(directory, commit)
+            verify_snapshot(root, data)
+            (directory / "extra.xml").write_text(xml.replace('corpus="demo"', 'corpus="extra"'),
+                                                 encoding="utf-8")
+            with self.assertRaises(ValueError):
+                verify_snapshot(root, build_catalog(directory, commit))
+            (directory / "extra.xml").unlink()
+            (directory / "demo.xml").write_text(xml.replace('corpusVersion="1"', 'corpusVersion="2"'),
+                                                encoding="utf-8")
+            with self.assertRaises(ValueError):
+                verify_snapshot(root, build_catalog(directory, commit))
