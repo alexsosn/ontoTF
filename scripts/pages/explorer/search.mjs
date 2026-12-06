@@ -60,19 +60,25 @@ export function search(index,state={}){
     for(const {r} of candidates) if(passes(r,f)) values.get(r.facets[f]).add(r.s.id);
     facets[f]=Object.fromEntries([...values].sort(([a],[b])=>cmp(a,b)).map(([v,ids])=>[v,ids.size]));
   }
-  const sorted=[...groups.values()].sort((a,b)=>b.score-a.score||cmp(a.selector.corpus,b.selector.corpus)||cmp(nativeLabel(a.selector),nativeLabel(b.selector))||cmp(a.selector.id,b.selector.id));
+  const sorted=[...groups.values()].sort((a,b)=>{
+    const byNative=cmp(nativeLabel(a.selector),nativeLabel(b.selector));
+    const byCorpus=cmp(a.selector.corpus,b.selector.corpus);
+    return (state.sort==='native'?byNative||byCorpus:state.sort==='corpus'?byCorpus||byNative:b.score-a.score||byCorpus||byNative)||cmp(a.selector.id,b.selector.id);
+  });
   return {groups:sorted,assertionCount,facets};
 }
 export function readState(query){
   const p=new URLSearchParams(query);
   const n=Number(p.get('page'));
-  return {q:p.get('q')??'',exact:p.get('exact')==='1',page:Number.isSafeInteger(n)&&n>0?n:1,detail:p.get('detail')??'',...Object.fromEntries(FACETS.map(f=>[f,[...new Set(p.getAll(f))]]))};
+  return {q:p.get('q')??'',exact:p.get('exact')==='1',sort:['native','corpus'].includes(p.get('sort'))?p.get('sort'):'relevance',size:p.get('size')==='50'?50:25,page:Number.isSafeInteger(n)&&n>0?n:1,detail:p.get('detail')??'',...Object.fromEntries(FACETS.map(f=>[f,[...new Set(p.getAll(f))]]))};
 }
 export function writeState(state){
   const p=new URLSearchParams();
   if(state.q) p.set('q',state.q);
   if(state.exact) p.set('exact','1');
   for(const f of FACETS) for(const v of state[f]??[]) p.append(f,v);
+  if(['native','corpus'].includes(state.sort)) p.set('sort',state.sort);
+  if(state.size===50) p.set('size','50');
   if(state.page>1) p.set('page',String(state.page));
   if(state.detail) p.set('detail',state.detail);
   return p.toString()?'?'+p.toString():'';
