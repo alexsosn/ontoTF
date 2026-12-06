@@ -19,6 +19,12 @@ dependencies = [
   "ruamel.yaml>=0.19.1,<0.20",
 ]
 
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+
+[project.scripts]
+ontotf-mcp = "ontotf.mcp_server:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

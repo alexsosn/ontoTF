@@ -172,6 +172,10 @@ that revision; CI uses commit-pinned download paths. The published v0.1.1 wheel
 predates the XML runtime, so this release smoke applies to a wheel built from
 the current source.
 
+## Agent access (development)
+
+The optional [ontoTF MCP server](docs/agent-mcp.md) exposes the installed XML catalog to agents over local stdio. Use it alongside Context-Fabric MCP for evidence-bearing native mapping discovery before querying actual corpora.
+
 ## Installation
 
 Python 3.12 or newer (Python 3.14 recommended; CI tests 3.12–3.15). Install the current development package from this checkout:
