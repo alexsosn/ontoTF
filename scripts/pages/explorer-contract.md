@@ -15,8 +15,9 @@ python -m scripts.pages.explorer_data --out /tmp/ontotf-explorer/catalog.json
 ```
 
 The command reports counts, UTF-8 bytes and gzip bytes for the actual catalog.
-It checks that tracked and untracked mapping files are clean before recording
-the full source commit. The input directory of build_catalog is a testing seam;
+It checks that mapping files are clean and independently compares the exact
+XML file set and raw digests to the recorded Git tree (including ignored or
+assume-unchanged file hazards) before publishing the snapshot. The input directory of build_catalog is a testing seam;
 published output uses the repository mapping directory. The JSON is not committed.
 
 ## Schema
