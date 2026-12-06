@@ -351,7 +351,7 @@ def render(report):
     return ("""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapping progress · ontoTF</title><style>""" + STYLE + """</style></head>
-<body><main><header><strong>ontoTF</strong><nav><a href="#coverage">Corpora</a>
+<body><main><header><strong>ontoTF</strong><nav><a href="mappings/">Browse mappings</a><a href="#coverage">Corpora</a>
 <a href="#ontologies">Ontologies</a><a href="#models">Ontology guide</a><a href="#research">Research gaps</a><a href="#method">Method</a></nav></header>
 <h1>Mapping progress</h1><p class="muted">Semantic coverage of Text-Fabric corpora in the current development catalog.</p>
 <div class="snapshot">""" + (
