@@ -47,6 +47,11 @@ class TargumMorphologyTests(unittest.TestCase):
         for value, cls in (("m", "Masculine"), ("f", "Feminine")):
             self.assertEqual([(m.relation, m.target) for m in self.rows("gn", value)],
                              [("exact", OLIA + cls)])
+        # The public broad Noun pivot must include both disjoint native
+        # noun tags, as it does for BHSA. This is native category selection.
+        self.assertEqual(
+            {m.value for m in self.catalog.find_by_target(
+                OLIA + "Noun", corpus="targum")}, {"subs", "nmpr"})
         matches = self.catalog.find_correspondences(
             "targum", "bhsa", node="word", feature="sp", value="nmpr",
             source_version="0.1")
