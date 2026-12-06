@@ -2,6 +2,8 @@
 from collections import Counter
 from dataclasses import asdict
 import json
+import hashlib
+from xml.etree import ElementTree as ET
 from pathlib import Path
 import tempfile
 import unittest
@@ -37,12 +39,41 @@ class ExplorerDataTests(unittest.TestCase):
         self.assertEqual(data["manifest"]["counts"]["selectors"], len(groups))
         self.assertEqual(data["manifest"]["source_commit"], REV)
         self.assertEqual(encode(data), encode(build_catalog(path, REV)))
+        # Independently decode source XML, without using MappingCatalog's parser.
+        selectors = {s["id"]: s for s in data["selectors"]}
+        sources = {}
+        for source in data["manifest"]["sources"]:
+            raw = (ROOT / source["path"]).read_bytes()
+            self.assertEqual(source["sha256"], hashlib.sha256(raw).hexdigest())
+            root = ET.fromstring(raw)
+            sources[source["corpus"]] = root
+            self.assertEqual(source["assertions"], len(root))
+        visited = set()
         for row in data["assertions"]:
             loc = row["locator"]
-            corpus = next(s["corpus"] for s in data["selectors"] if s["id"] == row["selector_id"])
+            selector = selectors[row["selector_id"]]
+            corpus = selector["corpus"]
             self.assertEqual(loc["path"], f"src/ontotf/mappings/{corpus}.xml")
             self.assertEqual(loc["commit"], REV)
             self.assertGreaterEqual(loc["map_index"], 1)
+            key = (corpus, loc["map_index"])
+            self.assertNotIn(key, visited)
+            visited.add(key)
+            root = sources[corpus]
+            xml = root[loc["map_index"] - 1]
+            self.assertEqual(xml.tag, "map")
+            self.assertEqual(row["source"], root.get("source"))
+            self.assertEqual(selector["corpus_version"],
+                             xml.get("corpusVersion", root.get("corpusVersion")))
+            for field in ("kind", "node", "feature", "value"):
+                self.assertEqual(selector[field], xml.get(field))
+            self.assertEqual(selector["from_node"], xml.get("from"))
+            self.assertEqual(selector["to_node"], xml.get("to"))
+            for field in ("relation", "target", "evidence", "note"):
+                self.assertEqual(row[field], xml.get(field))
+        self.assertEqual(len(visited), sum(map(len, sources.values())))
+        self.assertEqual({t["iri"] for t in data["targets"]},
+                         {r["target"] for r in data["assertions"] if r["target"] is not None})
 
     def test_multi_target_guard_direction_wildcard_and_unicode(self):
         rows = [
