@@ -93,6 +93,13 @@ class AgentCatalogTests(unittest.TestCase):
                 result = agent_api.correspondences(
                     "a", "1", target_corpus="b", target_version="1",
                     kind="entity", node="word", feature="id", value="x")
+                direct = agent_api.map_native("a", "1", kind="entity",
+                                              node="word", feature="id", value="x")
+                reverse = agent_api.find_by_target("urn:fixture:1", kind="entity")
+            for row in direct["mappings"] + reverse["mappings"]:
+                self.assertEqual(row["scope"], "entity-candidate")
+                self.assertIs(row["identity_verified"], False)
+                self.assertEqual(row["relation"], "exact")
             self.assertEqual(result["matches"][0]["scope"], "entity-candidate")
             self.assertEqual(result["matches"][0]["relation"], "unverified")
 

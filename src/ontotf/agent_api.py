@@ -20,7 +20,17 @@ _FIELDS = {
 }
 
 
-def _page(rows: tuple, key: str, offset: int, limit: int, encode=asdict) -> dict[str, Any]:
+def _mapping(row: Any) -> dict[str, Any]:
+    data = asdict(row)
+    data["scope"] = "entity-candidate" if row.kind == "entity" else "category"
+    if row.kind == "entity":
+        # Preserve the declared relation to the IRI, but never let a direct
+        # exact row be mistaken for verified cross-corpus individual identity.
+        data["identity_verified"] = False
+    return data
+
+
+def _page(rows: tuple, key: str, offset: int, limit: int, encode=_mapping) -> dict[str, Any]:
     if type(offset) is not int or offset < 0:
         raise ValueError("offset must be a nonnegative integer")
     if type(limit) is not int or not 1 <= limit <= 200:
@@ -140,7 +150,8 @@ def find_by_target(target: str, *, corpus: str | None = None,
 
 
 def _correspondence(row: Any) -> dict[str, Any]:
-    return {**asdict(row), "scope": row.scope, "relation": row.relation}
+    return {"source": _mapping(row.source), "destination": _mapping(row.destination),
+            "target": row.target, "scope": row.scope, "relation": row.relation}
 
 
 def correspondences(source_corpus: str, source_version: str, *,
@@ -174,5 +185,5 @@ def correspondences(source_corpus: str, source_version: str, *,
         matches = catalog.find_correspondences(
             source_corpus, target_corpus, source_version=source_version,
             target_version=target_version, include_approximate=include_approximate, **selector)
-    return {"source_mappings": [asdict(row) for row in origins],
+    return {"source_mappings": [_mapping(row) for row in origins],
             **_page(matches, "matches", offset, limit, _correspondence)}

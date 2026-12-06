@@ -3,7 +3,10 @@ from . import agent_api
 
 
 def build_server():
-    from mcp.server import MCPServer
+    try:
+        from mcp.server import MCPServer
+    except ImportError as exc:
+        raise RuntimeError("Install ontoTF with its MCP extra: pip install 'ontotf[mcp]'") from exc
 
     server = MCPServer(
         "ontotf",
