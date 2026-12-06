@@ -77,13 +77,53 @@ class TargumMorphologyTests(unittest.TestCase):
         self.assertEqual([(m.kind, m.node, m.relation) for m in rows],
                          [("node", "lexeme", "exact")])
         parent = [m for m in self.catalog.load("targum")
-                  if m.kind == "edge" and m.feature == "parent"]
+                  if m.kind == "edge" and m.feature == "parent"
+                  and m.from_node == "word"]
         self.assertEqual({(m.from_node, m.to_node, m.relation, m.target)
                           for m in parent},
                          {("word", "lexeme", "native-only", None),
                           ("word", "word_group", "native-only", None)})
         self.assertEqual(self.catalog.map_native(
             "targum", kind="node", node="word")[0].target, None)
+
+
+    def test_editorial_structure_and_witness_addresses(self):
+        rows = self.catalog.load("targum")
+        node_rows = {m.node: (m.relation, m.target) for m in rows
+                     if m.kind == "node" and not m.feature}
+        f2 = "http://iflastandards.info/ns/lrm/lrmoo/F2_Expression"
+        self.assertEqual(node_rows["text"], ("close", f2))
+        for node in ("book", "chapter", "verse", "segment", "word_group"):
+            self.assertEqual(node_rows[node], ("native-only", None))
+        self.assertEqual(self.catalog.find_by_target(
+            f2, corpus="targum"), ())
+        self.assertEqual([m.node for m in self.catalog.find_by_target(
+            f2, corpus="targum", include_approximate=True)], ["text"])
+        types = {"unmarked_text", "addition", "editorial_deletion",
+                 "interlinear", "variant", "scribal_deletion",
+                 "marked_text", "incomplete", "broken_text", "source",
+                 "marginal", "interlinear_note", "verse_variant"}
+        self.assertEqual({m.value for m in rows
+                          if m.kind == "value" and m.node == "segment"
+                          and m.feature == "type"}, types)
+        for m in rows:
+            if (m.kind == "value" and m.feature in {"type", "view"}):
+                self.assertEqual((m.relation, m.target), ("native-only", None))
+        view, = self.catalog.map_native("targum", kind="value", node="text",
+                                         feature="view", value="full_text")
+        self.assertEqual((view.relation, view.target), ("native-only", None))
+        edges = {(m.feature, m.from_node, m.to_node, m.value,
+                  m.relation, m.target) for m in rows if m.kind == "edge"}
+        self.assertEqual({e for e in edges if e[0] != "parent"}, {
+            ("sibling", "word", "word", None, "native-only", None),
+            ("sibling", "segment", "segment", None, "native-only", None),
+            ("crossref", "verse", "verse", "witness", "native-only", None),
+        })
+        self.assertEqual({(e[1], e[2]) for e in edges if e[0] == "parent"},
+                         {("word", "lexeme"), ("word", "word_group"),
+                          ("segment", "verse"), ("word_group", "segment")})
+        self.assertFalse(any(m.target for m in rows if m.kind == "edge"))
+        self.assertFalse(any(m.kind == "entity" for m in rows))
 
     def test_no_voice_definiteness_or_token_inference(self):
         for feature, values in (
