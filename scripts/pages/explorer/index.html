@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappings · ontoTF</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header><nav aria-label="Main"><a href="../">ontoTF · Overview</a><a href="./" aria-current="page">Mappings</a></nav></header>
+<main>
+<h1>Mapping Explorer</h1>
+<p>Find native corpus annotations and their declared ontology correspondences. Inspect versions, relation direction and source evidence.</p>
+<form id="search-form" role="search">
+<label for="query">Search mappings</label>
+<div class="search"><input id="query" type="search" placeholder="Noun, nmpr, word.sp, or an IRI"><button type="submit">Search</button></div>
+<label class="exact"><input id="exact" type="checkbox"> Exact identifier or native code</label>
+</form>
+<p class="muted" id="snapshot"></p>
+<div id="active" aria-label="Active filters"></div>
+<div class="layout">
+<aside aria-label="Filter results"><details id="filter-panel" open><summary>Filters</summary><div id="facets"></div><button id="apply" type="button" class="mobile">Show results</button></details></aside>
+<section id="results" tabindex="-1" aria-labelledby="results-title">
+<h2 id="results-title">Mappings</h2>
+<p id="status" role="status" aria-live="polite">Loading catalog…</p>
+<div id="list"></div>
+<nav id="pagination" aria-label="Result pages"></nav>
+</section>
+</div>
+<section id="detail" hidden tabindex="-1" aria-labelledby="detail-title"></section>
+<noscript>JavaScript is required for interactive search. <a href="catalog.json">Download the catalog JSON</a>.</noscript>
+</main>
+<footer><a href="catalog.json">Download complete catalog (JSON)</a> · <a href="https://github.com/alexsosn/ontoTF">Source repository</a></footer>
+</body></html>
