@@ -77,6 +77,28 @@ jobs:
       - name: Guard supported Python versions
         run: python -m unittest tests.ci.test_python_support_policy -v
 
+      - name: Guard unconditional PR gate
+        run: python -m unittest tests.ci.test_unconditional_pr_gate -v
+
+      - name: Build exact-head distributable wheel
+        run: python -m build --wheel --outdir dist
+
+      - name: Smoke-test optional MCP from installed wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/ontotf-mcp-venv"
+          python -m venv "$VENV"
+          WHEEL="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -type f -name 'ontotf-*.whl' -print -quit)"
+          test -n "$WHEEL"
+          "$VENV/bin/python" -m pip install "$WHEEL[mcp]"
+          WORK="$RUNNER_TEMP/ontotf-mcp-work"
+          mkdir -p "$WORK"
+          cp "$GITHUB_WORKSPACE/scripts/acceptance/agent_mcp.py" "$WORK/agent_mcp.py"
+          cd "$WORK"
+          unset PYTHONPATH PYTHONHOME
+          "$VENV/bin/python" -I agent_mcp.py
+
       # Fast independent semantic/runtime architecture checks first, before
       # the long full-suite run. Invalid contracts should fail quickly.
       - name: Run TF-native architecture guards
@@ -118,9 +140,6 @@ jobs:
           python scripts/coverage/build_i017_pseudepigrapha_v1.py --check
           python scripts/coverage/build_i018_oracc_current.py --check
           python scripts/coverage/build_i019_tlhdig_current.py --check
-
-      - name: Build exact-head distributable wheel
-        run: python -m build --wheel --outdir dist
 
       - name: Verify frozen seven-corpus coverage files inside wheel
         if: matrix.python-version == '3.12'
@@ -193,18 +212,3 @@ jobs:
           ONTOTF_ACCEPTANCE_FORBID_ROOT="$GITHUB_WORKSPACE" \
             "$VENV/bin/python" -I real_extrabiblical.py --tf-dir "$SOURCE"
 
-      - name: Smoke-test optional MCP from installed wheel
-        if: matrix.python-version == '3.12'
-        run: |
-          set -euo pipefail
-          VENV="$RUNNER_TEMP/ontotf-mcp-venv"
-          python -m venv "$VENV"
-          WHEEL="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -type f -name 'ontotf-*.whl' -print -quit)"
-          test -n "$WHEEL"
-          "$VENV/bin/python" -m pip install "$WHEEL[mcp]"
-          WORK="$RUNNER_TEMP/ontotf-mcp-work"
-          mkdir -p "$WORK"
-          cp "$GITHUB_WORKSPACE/scripts/acceptance/agent_mcp.py" "$WORK/agent_mcp.py"
-          cd "$WORK"
-          unset PYTHONPATH PYTHONHOME
-          "$VENV/bin/python" -I agent_mcp.py

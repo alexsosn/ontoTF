@@ -46,6 +46,7 @@ class CanonicalPREventTests(unittest.TestCase):
             "Verify frozen seven-corpus coverage files inside wheel",
             "Install reviewed profile wheel in isolated environment",
             "Smoke-test installed wheel on pinned real ExtraBiblical TF",
+            "Smoke-test optional MCP from installed wheel",
         }
         self.assertEqual(
             {step["name"] for step in job["steps"] if step["name"] in smoke_steps},
