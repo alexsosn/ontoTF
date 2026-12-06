@@ -6,6 +6,7 @@ const relations={exact:'Exact',close:'Close',narrower:'Native category narrower 
 const display=(f,v)=>v==='@none'?(f==='ontology'?'No target':'Not specified'):v==='@wildcard'?'Any version (wildcard)':f==='relation'?(relations[v]??v):v;
 const PAGE=25;
 let state=readState(location.search),index,data,detailTrigger=null;
+const expandedFacets=new Set(['corpus','ontology','relation']);
 const button=(value,fn)=>{const b=el('button',value,{type:'button'});b.addEventListener('click',fn);return b};
 const url=patch=>writeState({...state,...patch})||'./';
 function change(patch,{replace=false,focus=false}={}){
@@ -21,7 +22,7 @@ function row(dl,k,v){dl.append(el('dt',k),el('dd',v==null?'Not recorded':String(
 function targetLine(r){return (r.a.target===null?'No target':r.t.ontology+': '+localId(r.a.target))+' — '+(relations[r.a.relation]??r.a.relation)}
 function renderDetail(group){
   const d=$('detail');d.replaceChildren();d.hidden=false;document.querySelector('.layout').hidden=true;
-  const back=button('Back to results',()=>{change({detail:''});const a=detailTrigger&&document.getElementById(detailTrigger);(a??$('results')).focus()});d.append(back,el('h2',nativeLabel(group.selector),{id:'detail-title'}));
+  const back=button('Back to results',()=>{const id=group.selector.id;change({detail:''});(document.getElementById(id)??$('results')).focus()});d.append(back,el('h2',nativeLabel(group.selector),{id:'detail-title'}));
   const s=group.selector,dl=el('dl');
   for(const [k,v] of [['Corpus',s.corpus],['Version',display('version',s.corpus_version??'@wildcard')],['Kind',s.kind],['Node',s.node],['Feature',s.feature],['Value',s.value],['From',s.from_node],['To',s.to_node]])row(dl,k,v);
   d.append(dl);
@@ -46,17 +47,21 @@ function render(){
   const result=search(index,state),max=Math.max(1,Math.ceil(result.groups.length/PAGE));
   if(state.page>max){state.page=max;history.replaceState(null,'',url({}));}
   $('query').value=state.q;$('exact').checked=state.exact;
+  const showingDetail=Boolean(state.detail&&index.all.has(state.detail));
+  $('search-form').hidden=showingDetail;$('active').hidden=showingDetail;
   const active=$('active');active.replaceChildren();
   for(const f of FACETS)for(const v of state[f])active.append(button(labels[f]+': '+display(f,v)+' ×',()=>change({[f]:state[f].filter(x=>x!==v),page:1,detail:''})));
   if(state.q||state.exact||FACETS.some(f=>state[f].length))active.append(button('Clear all',()=>change(readState(''))));
   const fs=$('facets');fs.replaceChildren();
   for(const f of FACETS){
-    const field=el('fieldset');field.append(el('legend',labels[f]));
+    const section=el('details');section.open=expandedFacets.has(f)||state[f].length>0;section.append(el('summary',labels[f]));
+    section.addEventListener('toggle',()=>{if(section.isConnected){if(section.open)expandedFacets.add(f);else expandedFacets.delete(f)}});
+    const field=el('fieldset',null,{'aria-label':labels[f]});
     for(const [v,count] of Object.entries(result.facets[f])){
       const label=el('label'),input=el('input',null,{type:'checkbox'});input.checked=state[f].includes(v);
-      input.addEventListener('change',()=>{change({[f]:input.checked?[...state[f],v]:state[f].filter(x=>x!==v),page:1,detail:''});const next=[...$('facets').querySelectorAll('input')].find(x=>x.dataset.f===f&&x.dataset.v===v);next?.focus()});
+      input.addEventListener('change',()=>{change({q:$('query').value,[f]:input.checked?[...state[f],v]:state[f].filter(x=>x!==v),page:1,detail:''});const next=[...$('facets').querySelectorAll('input')].find(x=>x.dataset.f===f&&x.dataset.v===v);next?.focus()});
       input.dataset.f=f;input.dataset.v=v;label.append(input,el('span',display(f,v)),el('small',count));field.append(label);
-    }fs.append(field);
+    }section.append(field);fs.append(section);
   }
   $('status').textContent=result.groups.length+' native selectors · '+result.assertionCount+' matching declarations'+(result.groups.length?' · Page '+state.page+' of '+max:'');
   const list=$('list');list.replaceChildren();
@@ -79,7 +84,7 @@ function render(){
 $('search-form').addEventListener('submit',e=>{e.preventDefault();if(index)change({q:$('query').value,exact:$('exact').checked,page:1,detail:''},{focus:true})});
 $('exact').addEventListener('change',()=>{if(index)change({q:$('query').value,exact:$('exact').checked,page:1,detail:''})});
 $('apply').addEventListener('click',()=>{$('filter-panel').open=false;$('results').focus()});
-window.addEventListener('popstate',()=>{if(index){state=readState(location.search);render()}});
+window.addEventListener('popstate',()=>{if(index){const previous=state.detail;state=readState(location.search);render();if(previous&&!state.detail)(document.getElementById(previous)??$('results')).focus()}});
 if(matchMedia('(max-width:680px)').matches)$('filter-panel').open=false;
 try{
   const response=await fetch('catalog.json');if(!response.ok)throw Error('HTTP '+response.status);
