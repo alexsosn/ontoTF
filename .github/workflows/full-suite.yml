@@ -192,3 +192,19 @@ jobs:
           unset PYTHONPATH PYTHONHOME
           ONTOTF_ACCEPTANCE_FORBID_ROOT="$GITHUB_WORKSPACE" \
             "$VENV/bin/python" -I real_extrabiblical.py --tf-dir "$SOURCE"
+
+      - name: Smoke-test optional MCP from installed wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/ontotf-mcp-venv"
+          python -m venv "$VENV"
+          WHEEL="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -type f -name 'ontotf-*.whl' -print -quit)"
+          test -n "$WHEEL"
+          "$VENV/bin/python" -m pip install "$WHEEL[mcp]"
+          WORK="$RUNNER_TEMP/ontotf-mcp-work"
+          mkdir -p "$WORK"
+          cp "$GITHUB_WORKSPACE/scripts/acceptance/agent_mcp.py" "$WORK/agent_mcp.py"
+          cd "$WORK"
+          unset PYTHONPATH PYTHONHOME
+          "$VENV/bin/python" -I agent_mcp.py

@@ -1,8 +1,11 @@
 """Agent-facing contract, grounded in the installed XML catalog."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from ontotf import agent_api
-from ontotf.xml_mappings import MappingError
+from ontotf.xml_mappings import MappingCatalog, MappingError
 
 NOUN = "http://purl.org/olia/olia.owl#Noun"
 
@@ -75,6 +78,23 @@ class AgentCatalogTests(unittest.TestCase):
             agent_api.browse_mappings("syriac", kind="typo")
         with self.assertRaises(MappingError):
             agent_api.browse_mappings("syriac", corpus_version="2099")
+
+    def test_shared_entity_iri_never_becomes_identity(self):
+        # A synthetic fixture tests transport of the existing catalog contract;
+        # it does not assert the existence of any real cross-corpus entity links.
+        with TemporaryDirectory() as directory:
+            for corpus in ("a", "b"):
+                Path(directory, f"{corpus}.xml").write_text(
+                    f'<mappings corpus="{corpus}" source="fixture" corpusVersion="1">'
+                    '<map kind="entity" node="word" feature="id" value="x" '
+                    'relation="exact" target="urn:fixture:1"/></mappings>', encoding="utf-8")
+            catalog = MappingCatalog(directory)
+            with patch.object(agent_api, "MappingCatalog", return_value=catalog):
+                result = agent_api.correspondences(
+                    "a", "1", target_corpus="b", target_version="1",
+                    kind="entity", node="word", feature="id", value="x")
+            self.assertEqual(result["matches"][0]["scope"], "entity-candidate")
+            self.assertEqual(result["matches"][0]["relation"], "unverified")
 
     def test_invalid_selector_rejected(self):
         with self.assertRaises(ValueError):
