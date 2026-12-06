@@ -41,6 +41,13 @@ def main():
                     page.get_by_role("button", name="Clear all").click()
                     expect(page.locator("#status")).to_contain_text(
                         f'{data["manifest"]["counts"]["selectors"]} native selectors')
+                    page.locator("#size").select_option("50")
+                    expect(page.locator("#list article")).to_have_count(50)
+                    page.locator("#sort").select_option("native")
+                    assert "sort=native" in page.url and "size=50" in page.url
+                    page.reload()
+                    expect(page.locator("#sort")).to_have_value("native")
+                    expect(page.locator("#size")).to_have_value("50")
                     page.locator("#query").fill("word.sp = nmpr")
                     page.get_by_role("button", name="Search", exact=True).click()
                     page.locator("#exact").check()
