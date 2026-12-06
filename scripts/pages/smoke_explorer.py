@@ -33,7 +33,12 @@ def main():
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.goto(base)
-                    page.get_by_role("link", name="Browse mappings").click()
+                    contextual = page.locator('.ontology-cell a[href*="corpus=bhsa"][href*="ontology=OLiA"]').first
+                    expect(contextual).to_be_visible()
+                    contextual.click()
+                    expect(page.locator("#active")).to_contain_text("Corpus: bhsa")
+                    expect(page.locator("#active")).to_contain_text("Ontology: OLiA")
+                    page.get_by_role("button", name="Clear all").click()
                     expect(page.locator("#status")).to_contain_text(
                         f'{data["manifest"]["counts"]["selectors"]} native selectors')
                     page.locator("#query").fill("word.sp = nmpr")
@@ -54,10 +59,12 @@ def main():
                     expect(page.locator("#detail")).to_contain_text("Source XML")
                     page.reload()
                     expect(page.locator("#detail")).to_be_visible()
+                    assert not page.locator("#search-form").is_visible()
                     page.screenshot(path=args.screenshots / f"explorer-detail-{width}-{mode}.png")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.get_by_role("button", name="Back to results").click()
                     expect(link).to_be_visible()
+                    expect(link).to_be_focused()
                     page.screenshot(path=args.screenshots / f"explorer-results-{width}-{mode}.png")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     page.goto(base + "/mappings/?q=__no_such_mapping__")
