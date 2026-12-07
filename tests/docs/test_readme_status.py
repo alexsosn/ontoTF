@@ -56,11 +56,10 @@ class ReadmeStatusContractTests(unittest.TestCase):
                 self.assertNotIn(overclaim, self.lowered)
         self.assertIn("explicitly reviewed", self.lowered)
 
-    def test_real_corpora_and_pypi_are_not_falsely_claimed(self):
+    def test_real_corpus_acceptance_is_scoped(self):
         self.assertIn("api doubles", self.lowered)
         self.assertIn("not actual downloaded corpora", self.lowered)
         self.assertIn("not bundled", self.lowered)
-        self.assertIn("no pypi publication of the renamed package is claimed", self.lowered)
         self.assertNotIn("tests.i008._fixtures", self.readme)
         self.assertNotIn("FakeLoadedApi", self.readme)
 
@@ -73,7 +72,9 @@ class ReadmeStatusContractTests(unittest.TestCase):
 
     def test_current_install_and_maintainer_links(self):
         self.assertIn("python -m pip install -e .", self.readme)
-        self.assertIn("use documentation at that tag for its installation and API examples", self.readme)
+        self.assertRegex(self.readme, r"python -m pip install ['\"]?ontotf(?:[=<>~'\"\s]|$)")
+        self.assertIn("https://pypi.org/project/ontotf/", self.readme)
+        self.assertIn("See the documentation at that tag for its installation and API examples", self.readme)
         self.assertIn("https://github.com/alexsosn/ontoTF/releases/tag/v0.1.1", self.readme)
         self.assertIn("metadata-only", self.lowered)
         self.assertIn("https://github.com/alexsosn/ontoTF/issues", self.readme)

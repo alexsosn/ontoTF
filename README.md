@@ -2,14 +2,13 @@
 
 [Mapping progress dashboard](https://alexsosn.github.io/ontoTF/) (development XML catalog; available after Pages deployment). The tracker reports distinct versioned selectors, exact/qualified/nonpositive dispositions, corpus × ontology counts and schema denominators from pinned source inventories. Schema coverage means at least one positive mapping, not exhaustive value coverage. The historical P-004 work plan is displayed separately. See [tracker build and deployment](scripts/pages/README.md).
 
-> **Architecture migration (2026-10-12):** The [researcher-first XML contract](docs/architecture/researcher-first-xml-contract.xml) and [removal plan](docs/architecture/researcher-first-removal-plan.xml) supersede the earlier batch-release design. The published v0.1.1 wheel still uses legacy resources. The development source implements an auto-discovered XML catalog (the current corpus roster comes from the XML files, not a hard-coded list); that XML functionality has not yet shipped in a tagged wheel. New contributions edit only `src/ontotf/mappings/<corpus>.xml`.
+ontoTF is a Python semantic interoperability layer for Text-Fabric and Context-Fabric corpora. The **0.2.0rc1 prerelease** ships the XML mapping catalog, evidence-bearing category lookup and exact selectors for already-loaded corpora. [PyPI package](https://pypi.org/project/ontotf/0.2.0rc1/) · [GitHub prerelease](https://github.com/alexsosn/ontoTF/releases/tag/v0.2.0rc1) · [Verification](docs/releases/v0.2.0rc1.md)
 
+The [researcher-first XML contract](docs/architecture/researcher-first-xml-contract.xml) and [removal plan](docs/architecture/researcher-first-removal-plan.xml) describe the transition from the earlier batch-release design. The XML catalog discovers corpora from the mapping files. New contributions edit the corpus file at `src/ontotf/mappings/<corpus>.xml`.
 
-> **Next wheel candidate:** Source-built distributions from this branch are versioned **0.2.0rc1**. See [candidate scope and exact-head release gates](docs/releases/v0.2.0rc1.md). This candidate has **not** been published to GitHub Releases or PyPI, and the documented published v0.1.1 remains a different, narrower contract. The real ExtraBiblical installed-wheel smoke has passed on a prior exact head; the candidate itself still requires its own final-head CI, reviewer verification and a downloaded-asset cold install.
+## Historical v0.1.1 release
 
-ontoTF is a Python semantic interoperability layer for Text-Fabric / Context-Fabric corpora. The last historical release (under the previous package name) is **v0.1.1**, a metadata-only packaging patch over the first semantic release, **v0.1.0**. The supported semantic contract remains one reviewed common ontology concept across three pinned corpus versions without guessing semantics from similar-looking feature names.
-
-## What is shipped
+The v0.1.1 release under the previous distribution name was a metadata-only packaging patch over v0.1.0.
 
 One exact shared target: [OLiA Noun](http://purl.org/olia/olia.owl#Noun). Reviewed production profiles exist for:
 
@@ -26,18 +25,18 @@ Public library APIs include source and cross-artifact validation (`validate_sema
 **Trust boundary:** a production profile is authorized only for its exact reviewed parent manifest. The executor uses a current compiled IR, evaluates dependencies from the already-loaded TF API and resolves the request afresh before native selection; a caller-supplied plan or public hash cannot authorize execution on its own. Mismatched or unverified corpus data fail closed.
 
 
-## Development source after v0.1.1
+## Versioned linguistic profiles
 
-The published **v0.1.1** wheel remains the historical exact OLiA Noun slice described above. The current development source adds separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions. These development capabilities are **not part of the published v0.1.1 wheel**.
+The package also includes separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions.
 
 The expanded exact semantic atoms are OLiA `ProperNoun`, `Masculine`, `Feminine`, `Singular`, `Plural`, and `Dual`, while retaining broad `Noun`. Load them with `load_production_linguistic_bundles()` (or the singular-corpus loader) rather than the compatibility `load_production_noun_bundle(s)` APIs, which intentionally remain bound to profile 0.1.0.
 
-Development source also exposes `SemanticConjunctionRequest` and `execute_exact_conjunction` for exact AND queries over independently reviewed semantic atoms. For example, `Noun AND Plural AND Feminine` is resolved separately for every atom and corpus, then intersected on the shared reviewed word-node domain; `ProperNoun AND Feminine` uses `sp=nmpr` in BHSA/ExtraBiblical but `ls=prop` in Syriac. Every atom retains its own mapping, projection, evidence, review, prerequisite, and plan fingerprints. Conjunction fails closed if an atom cannot resolve exactly or if the participating plans do not share one component and node type in that corpus.
+The package exposes `SemanticConjunctionRequest` and `execute_exact_conjunction` for exact AND queries over independently reviewed semantic atoms. For example, `Noun AND Plural AND Feminine` is resolved separately for every atom and corpus, then intersected on the shared reviewed word-node domain; `ProperNoun AND Feminine` uses `sp=nmpr` in BHSA/ExtraBiblical but `ls=prop` in Syriac. Every atom retains its own mapping, projection, evidence, review, prerequisite, and plan fingerprints. Conjunction fails closed if an atom cannot resolve exactly or if the participating plans do not share one component and node type in that corpus.
 
 That 0.2.0 conjunction functionality is intentionally bounded: it does not add `CommonNoun`, nominal state, verbal-stem **ontology equivalence**, negation/OR, or a generic boolean query language. The later 0.3.0 Verb release and native-only stem dispositions are described separately below.
 
 
-## Current development coverage (not part of v0.1.1)
+## Versioned Verb profiles and coverage snapshots
 
 The source tree also includes separately versioned **0.3.0 OLiA Verb** profiles for BHSA, Syriac, and ExtraBiblical. Each independently reviewed positive projection is limited to its pinned `word.sp=verb` category, represented by `http://purl.org/olia/olia.owl#Verb`; it does **not** equate verbal stems, tense, voice, lexemes, or words between corpora. Use `load_production_verb_bundle(corpus_id)` explicitly. The historical Noun and 0.2.0 linguistic profile loaders retain their original versioned behavior.
 
@@ -45,9 +44,9 @@ P-004's separately reviewed native coverage successors now account for **35 of 2
 
 The historical [I-026 work queue](docs/research/data/generated/i026/p004-work-queue.json) intentionally remains pinned to baseline manifests. Development now publishes a separate versioned [P-004 current production queue](docs/research/data/generated/i027d/p004-current-work-queue.json), regenerated by `python scripts/coverage/build_i027d_current_queue.py --check` from an explicit [seven-corpus manifest selection](docs/research/data/i027d/p004-current-manifest-selection.json). That snapshot preserves the **934 semantic items / 15 technical exclusions** and existing workstream ownership; it does not automatically select later releases or promote unreviewed research to production.
 
-## XML cross-corpus lookup (current main branch)
+## XML cross-corpus lookup
 
-The source checkout reads `src/ontotf/mappings/<corpus>.xml` directly. It does not generate a release profile for each new mapping. For example:
+The installed catalog reads the corpus XML files shipped in the package. For example:
 
 ```python
 from ontotf import find_across_corpora, find_by_target, find_correspondences, list_corpora
@@ -106,11 +105,11 @@ An XML `kind="edge"` selector accepts optional `from`, `to` and `value` attribut
 
 Use `map_native(corpus, kind="edge", feature=..., from_node=..., to_node=..., value=...)` for exact selector lookup. Reverse ontology lookup requires `kind="edge"`. Cross-corpus edge correspondence preserves whole-edge versus value-specific granularity; it does not infer a reverse, transitive, or individual identity relationship. `resolve_edges(api, mapping, corpus_version=...)` executes an exact positive mapping against a loaded TF API and returns sorted directed native endpoint pairs. It requires an explicitly compatible version for pinned mappings, rejects value constraints on unvalued features and does not execute cross-version node maps. Approximate/native-only/ambiguous declarations are not executable.
 
-To add a new corpus or a reviewed category, edit its authoritative `src/ontotf/mappings/<corpus>.xml`; no per-corpus registration or generated release ledger is required. A **wheel built from the current development source** packages the same XML mapping files. The published `v0.1.1` wheel predates this XML runtime.
+To add a new corpus or a reviewed category, edit its authoritative `src/ontotf/mappings/<corpus>.xml`. Wheels package these XML files directly.
 
-## BHSA native word-to-lexeme lookup (development source only)
+## BHSA native word-to-lexeme lookup
 
-The pinned [BHSA 2021](https://github.com/ETCBC/bhsa/tree/4db00e2157915495e1a4d3d57e41223df24775da) Text-Fabric corpus contains **426,590 word slots** and **9,230 lexeme nodes**. Each `lex` node covers its occurrences through `oslots`. The official ETCBC [lexicon program](https://github.com/ETCBC/bhsa/blob/4db00e2157915495e1a4d3d57e41223df24775da/programs/lexicon.py) uses `L.u(word, otype="lex")` to find the lexical node. The new development-source API provides this lookup without equating lexical entries by shared spelling or English gloss.
+The pinned [BHSA 2021](https://github.com/ETCBC/bhsa/tree/4db00e2157915495e1a4d3d57e41223df24775da) Text-Fabric corpus contains **426,590 word slots** and **9,230 lexeme nodes**. Each `lex` node covers its occurrences through `oslots`. The official ETCBC [lexicon program](https://github.com/ETCBC/bhsa/blob/4db00e2157915495e1a4d3d57e41223df24775da/programs/lexicon.py) uses `L.u(word, otype="lex")` to find the lexical node.
 
 Load your own **exact pinned TF 2021 source**, including the lexical features, before calling:
 
@@ -145,7 +144,7 @@ See the [pinned lexical occurrence audit](docs/research/current-lexical-attestat
 
 For TLHdig, use the actual `lexeme`, `analyses` and `selected` edges; do not treat lex-node slot anchors as occurrences or count unselected analyses as established attestations. For ORACC, use the incoming `word_lex` edges; compound occurrences can link to several entries. No FrAC vocabulary has been admitted to the production catalog.
 
-## Real-source installed-wheel acceptance (development CI)
+## Real-source installed-wheel acceptance
 
 The exact-head release smoke now builds a **fresh wheel**, installs it into a
 separate Python environment together with Text-Fabric 13.1.1, and runs
@@ -161,30 +160,35 @@ category discovery, negative native-only categories and wrong-version rejection.
 To repeat the semantic portion with independently acquired pinned files:
 
 ```bash
-python -m pip install -e . 'text-fabric==13.1.1'
+python -m pip install 'ontotf==0.2.0rc1' 'text-fabric==13.1.1'
 python scripts/acceptance/real_extrabiblical.py --tf-dir /path/to/extrabiblical/tf/0.2
 ```
 
 This is one full **real source TF corpus slice**, not real multi-corpus token
 alignment or a test of all nine upstream corpora. The script's source-version
 argument and expected counts are not proof that arbitrary local bytes come from
-that revision; CI uses commit-pinned download paths. The published v0.1.1 wheel
-predates the XML runtime, so this release smoke applies to a wheel built from
-the current source.
+that revision; CI uses commit-pinned download paths. The same check passed
+after a fresh install from PyPI. [Release verification](docs/releases/v0.2.0rc1.md)
 
-## Agent access (development)
+## Agent access
 
 The optional [ontoTF MCP server](docs/agent-mcp.md) exposes the installed XML catalog to agents over local stdio. Use it alongside Context-Fabric MCP for evidence-bearing native mapping discovery before querying actual corpora.
 
 ## Installation
 
-Python 3.12 or newer (Python 3.14 recommended; CI tests 3.12–3.15). Install the current development package from this checkout:
+Use Python 3.12 or newer. CI tests Python 3.12–3.15. Install the prerelease from PyPI:
+
+```sh
+python -m pip install 'ontotf==0.2.0rc1'
+```
+
+For development, install from a checkout:
 
 ```sh
 python -m pip install -e .
 ```
 
-The examples below use `import ontotf`. Existing serialized identifiers of the historical JSON runtime retain their original spellings for compatibility with reviewed artifacts and digests; they are not distribution or import names. The XML catalog does not depend on these identifiers. For local-corpus execution, separately install [Text-Fabric](https://github.com/annotation/text-fabric) (`python -m pip install text-fabric`). No PyPI publication of the renamed package is claimed. The [historical v0.1.1 release](https://github.com/alexsosn/ontoTF/releases/tag/v0.1.1) retains its original distribution and import name and its original Python >=3.10 requirement; use documentation at that tag for its installation and API examples.
+The examples use `import ontotf`. Existing serialized identifiers of the historical JSON runtime retain their original spellings for compatibility with reviewed artifacts and digests. For local-corpus execution, separately install [Text-Fabric](https://github.com/annotation/text-fabric) (`python -m pip install text-fabric`). The [historical v0.1.1 release](https://github.com/alexsosn/ontoTF/releases/tag/v0.1.1) retains its original distribution and import name and its original Python >=3.10 requirement. See the documentation at that tag for its installation and API examples.
 
 Corpus files are **not bundled**. ontoTF does not download, load or update BHSA, Syriac or ExtraBiblical; you must obtain source corpora independently and respect their licenses. The separately bundled pinned OLiA ontology is CC BY 3.0 with its `ATTRIBUTION.txt` and `LICENSE.data`; ontoTF-authored code and mapping/profile metadata are MIT. BHSA corpus data have distinct CC BY-NC 4.0 terms.
 
