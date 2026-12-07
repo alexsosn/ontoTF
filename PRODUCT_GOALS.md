@@ -12,9 +12,9 @@ Text-Fabric researchers should be able to discover defensible cross-corpus corre
 4. Clearly distinguish exact semantic correspondence from missing evidence, native-only values, ambiguity and unsupported categories.
 5. Add a new corpus or mapping by editing a single reviewed XML mapping file and verify that installed package lookup discovers it without new Python adapters, per-mapping workflow or release ledger.
 
-## Minimum usable next release
+## Minimum usable release
 
-Publish a verified installed-wheel version of the current researcher-first XML catalog API; demonstrate real corpus loading, category lookup, reverse lookup, exact node selection and negative native-only behavior outside the source checkout. Published v0.1.1 remains a historical narrower contract until an actual new release is available. Expanded seven-model coverage is progressive research, not a precondition to shipping the useful existing XML capability.
+Release an installable XML catalog and verify real corpus loading, category lookup, reverse lookup, exact node selection and native-only behavior outside the source checkout. The first verified prerelease is [0.2.0rc1](docs/releases/v0.2.0rc1.md). Expanded seven-model coverage remains progressive research.
 
 ## Non-goals and immediate priorities
 
