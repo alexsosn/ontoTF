@@ -27,7 +27,7 @@ Public library APIs include source and cross-artifact validation (`validate_sema
 
 ## Versioned linguistic profiles
 
-The package also includes separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions.
+Version 0.1.1 shipped the original Noun profiles. The 0.2.0rc1 prerelease also includes separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions.
 
 The expanded exact semantic atoms are OLiA `ProperNoun`, `Masculine`, `Feminine`, `Singular`, `Plural`, and `Dual`, while retaining broad `Noun`. Load them with `load_production_linguistic_bundles()` (or the singular-corpus loader) rather than the compatibility `load_production_noun_bundle(s)` APIs, which intentionally remain bound to profile 0.1.0.
 
