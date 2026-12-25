@@ -61,10 +61,16 @@ def main():
                         {"q": "word.sp = nmpr", "exact": 1, "corpus": "bhsa", "version": "2021"}))
                     link = page.locator("#" + selector["id"])
                     expect(link).to_be_visible()
+                    expect(page.locator("#status")).to_contain_text("1 native selector ·")
+                    expect(page.locator(".skip")).to_have_attribute("href", "#results")
                     link.click()
                     expect(page.locator("#detail")).to_be_visible()
                     expect(page.locator("#detail")).to_contain_text("ProperNoun")
                     expect(page.locator("#detail")).to_contain_text("Source XML")
+                    # Edge endpoints do not apply to a node value.
+                    expect(page.locator("#detail dt")).to_have_text(
+                        ["Corpus", "Version", "Kind", "Node", "Feature", "Value"])
+                    expect(page.locator(".skip")).to_have_attribute("href", "#detail")
                     page.reload()
                     expect(page.locator("#detail")).to_be_visible()
                     assert not page.locator("#search-form").is_visible()

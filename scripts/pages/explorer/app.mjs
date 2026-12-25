@@ -4,6 +4,7 @@ const el=(tag,value,attrs={})=>{const n=document.createElement(tag);if(value!=nu
 const labels={corpus:'Corpus',version:'Declared TF/catalog version',kind:'Mapping kind',node:'Node scope',feature:'Feature / guard',ontology:'Ontology',relation:'Relation'};
 const relations={exact:'Exact',close:'Close',narrower:'Native category narrower than target',broader:'Native category broader than target',related:'Related',ambiguous:'Unresolved candidate', 'native-only':'Native-only',unsupported:'Unsupported'};
 const display=(f,v)=>v==='@none'?(f==='ontology'?'No target':'Not specified'):v==='@wildcard'?'Any version (wildcard)':f==='relation'?(relations[v]??v):v;
+const plural=(n,noun)=>n+' '+noun+(n===1?'':'s');
 let state=readState(location.search),index,data;
 const expandedFacets=new Set(['corpus','ontology','relation']);
 const button=(value,fn)=>{const b=el('button',value,{type:'button'});b.addEventListener('click',fn);return b};
@@ -18,13 +19,17 @@ function external(value,href){
   try{const u=new URL(href);if(['http:','https:'].includes(u.protocol))return el('a',value,{href:u.href});}catch{}
   return el('span',value);
 }
-function row(dl,k,v){dl.append(el('dt',k),el('dd',v==null?'Not recorded':String(v)))}
+function row(dl,k,v){dl.append(el('dt',k),el('dd',v==null?'Not specified':String(v)))}
 function targetLine(r){return (r.a.target===null?'No target':r.t.ontology+': '+localId(r.a.target))+' — '+(relations[r.a.relation]??r.a.relation)}
 function renderDetail(group){
   const d=$('detail');d.replaceChildren();d.hidden=false;document.querySelector('.layout').hidden=true;
   const back=button('Back to results',()=>{if(history.state?.fromList){history.back();return}const id=group.selector.id;change({detail:''},{replace:true});(document.getElementById(id)??$('results')).focus()});d.append(back,el('h2',nativeLabel(group.selector),{id:'detail-title'}),button('Copy link',()=>copyText(location.href,'copy-status')));
   const s=group.selector,dl=el('dl');
-  for(const [k,v] of [['Corpus',s.corpus],['Version',display('version',s.corpus_version??'@wildcard')],['Kind',s.kind],['Node',s.node],['Feature',s.feature],['Value',s.value],['From',s.from_node],['To',s.to_node]])row(dl,k,v);
+  for(const [k,v] of [['Corpus',s.corpus],['Version',display('version',s.corpus_version??'@wildcard')],['Kind',s.kind],['Node',s.node],['Feature',s.feature],['Value',s.value],['From',s.from_node],['To',s.to_node]]){
+    // Omit fields that do not apply; keep an open scope or endpoint visible.
+    const open=s.kind==='edge'?['From','To']:['feature','value'].includes(s.kind)?['Node']:[];
+    if(v!=null||open.includes(k))row(dl,k,v);
+  }
   d.append(dl);
   if(s.kind==='node'&&s.feature!==null)d.append(el('p','Guard: only nodes with populated '+s.feature+'.'));
   if(s.kind==='entity')d.append(el('p','Individual-entity declaration; no identity verification is implied by this view.'));
@@ -49,7 +54,7 @@ function render(){
   if(state.page>max){state.page=max;history.replaceState(history.state,'',url({}));}
   $('query').value=state.q;$('exact').checked=state.exact;$('sort').value=state.sort;$('size').value=String(state.size);
   const showingDetail=Boolean(state.detail&&index.all.has(state.detail));
-  $('search-form').hidden=showingDetail;$('active').hidden=showingDetail;
+  document.querySelector('.skip').setAttribute('href',showingDetail?'#detail':'#results');$('search-form').hidden=showingDetail;$('active').hidden=showingDetail;
   const active=$('active');active.replaceChildren();
   for(const f of FACETS)for(const v of state[f])active.append(button(labels[f]+': '+display(f,v)+' ×',()=>change({[f]:state[f].filter(x=>x!==v),page:1,detail:''})));
   if(state.q||state.exact||FACETS.some(f=>state[f].length))active.append(button('Clear all',()=>change(readState(''))));
@@ -64,7 +69,7 @@ function render(){
       input.dataset.f=f;input.dataset.v=v;label.append(input,el('span',display(f,v)),el('small',count));field.append(label);
     }section.append(field);fs.append(section);
   }
-  $('status').textContent=result.groups.length+' native selectors · '+result.assertionCount+' matching declarations'+(result.groups.length?' · Page '+state.page+' of '+max:'');
+  $('status').textContent=plural(result.groups.length,'native selector')+' · '+plural(result.assertionCount,'matching declaration')+(result.groups.length?' · Page '+state.page+' of '+max:'');
   const list=$('list');list.replaceChildren();
   if(!result.groups.length)list.append(el('p','No matching declarations. Try removing filters or changing the search. Absence of a declaration does not establish absence in the corpus.'));
   for(const g of result.groups.slice((state.page-1)*pageSize,state.page*pageSize)){
