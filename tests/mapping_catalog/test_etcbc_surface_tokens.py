@@ -7,6 +7,7 @@ from pathlib import Path
 from ontotf.xml_mappings import MappingCatalog, MappingError, resolve_nodes
 
 TOKEN = "http://purl.org/olia/olia.owl#Token"
+TX12 = "http://www.cidoc-crm.org/extensions/crmtex/TX12_Grapheme_Sequence"
 # Frozen R-005 evidence: corpus, TF version, surface feature, source pin,
 # observed non-null source-feature values, total native word slots.
 CASES = (
@@ -26,6 +27,7 @@ class EtcSourceTokensTests(unittest.TestCase):
                     corpus, kind="node", node="word", feature=feature,
                     corpus_version=version,
                 )
+                rows = tuple(row for row in rows if row.relation == "exact")
                 self.assertEqual(len(rows), 1)
                 self.assertEqual(
                     (rows[0].relation, rows[0].target, rows[0].corpus_version),
@@ -45,6 +47,21 @@ class EtcSourceTokensTests(unittest.TestCase):
                 ), ())
                 self.assertGreater(count, 0)
                 self.assertLessEqual(count, total)
+
+    def test_syrnt_written_sequence_is_qualified_and_not_executable(self):
+        catalog = MappingCatalog()
+        rows = catalog.map_native(
+            "syrnt", kind="node", node="word", feature="word", corpus_version="0.1",
+        )
+        self.assertIn(("exact", TOKEN), {(row.relation, row.target) for row in rows})
+        qualified, = (row for row in rows if row.target == TX12)
+        self.assertEqual(qualified.relation, "close")
+        self.assertEqual(catalog.find_by_target(TX12, corpus="syrnt", kind="node"), ())
+        self.assertIn(qualified, catalog.find_by_target(
+            TX12, corpus="syrnt", kind="node", include_approximate=True,
+        ))
+        with self.assertRaisesRegex(MappingError, "requires an exact category"):
+            resolve_nodes(None, qualified, corpus_version="0.1")
 
     def test_release_census_agrees_with_each_pinned_source_selector(self):
         repo_root = Path(__file__).resolve().parents[2]
@@ -84,9 +101,9 @@ class EtcSourceTokensTests(unittest.TestCase):
         api = API()
         for corpus, version, feature, _, _, _ in CASES:
             with self.subTest(corpus=corpus):
-                row = catalog.map_native(
+                row, = (row for row in catalog.map_native(
                     corpus, kind="node", node="word", feature=feature, corpus_version=version
-                )[0]
+                ) if row.relation == "exact" and row.target == TOKEN)
                 self.assertEqual(
                     resolve_nodes(api, row, corpus_version=version), (1, 4),
                 )

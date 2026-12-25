@@ -5,13 +5,13 @@ from pathlib import Path
 
 
 class I015DocumentationTests(unittest.TestCase):
-    def test_readme_distinguishes_published_release_from_development_noun_layer(self):
+    def test_readme_distinguishes_historical_noun_profiles_from_linguistic_profiles(self):
         readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
         required = (
-            "Development source after v0.1.1",
+            "Version 0.1.1 shipped the original Noun profiles.",
+            "0.2.0 linguistic profiles",
             "load_production_linguistic_bundles()",
             "execute_exact_conjunction",
-            "not part of the published v0.1.1 wheel",
             "ProperNoun",
             "Masculine",
             "Feminine",

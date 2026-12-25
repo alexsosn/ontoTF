@@ -46,6 +46,7 @@ class CanonicalPREventTests(unittest.TestCase):
             "Verify frozen seven-corpus coverage files inside wheel",
             "Install reviewed profile wheel in isolated environment",
             "Smoke-test installed wheel on pinned real ExtraBiblical TF",
+            "Smoke-test optional MCP from installed wheel",
         }
         self.assertEqual(
             {step["name"] for step in job["steps"] if step["name"] in smoke_steps},
@@ -55,6 +56,11 @@ class CanonicalPREventTests(unittest.TestCase):
         for step in job["steps"]:
             if step.get("name") in smoke_steps:
                 self.assertEqual(step["if"], "matrix.python-version == '3.12'")
+            elif step["name"] in {
+                "Check release distribution metadata",
+                "Retain tested release distributions",
+            }:
+                self.assertEqual(step["if"], "inputs.release-artifacts && matrix.python-version == '3.12'")
             else:
                 self.assertNotIn("if", step)
             self.assertNotIn("continue-on-error", step)

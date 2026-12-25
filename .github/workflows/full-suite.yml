@@ -8,6 +8,11 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      release-artifacts:
+        description: Build, check and retain a source distribution and its wheel.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -77,6 +82,35 @@ jobs:
       - name: Guard supported Python versions
         run: python -m unittest tests.ci.test_python_support_policy -v
 
+      - name: Guard unconditional PR gate
+        run: python -m unittest tests.ci.test_unconditional_pr_gate -v
+
+      - name: Build exact-head distributable wheel
+        env:
+          BUILD_RELEASE: ${{ inputs.release-artifacts && matrix.python-version == '3.12' }}
+        run: |
+          if [[ "$BUILD_RELEASE" == true ]]; then
+            python -m build --outdir dist
+          else
+            python -m build --wheel --outdir dist
+          fi
+
+      - name: Smoke-test optional MCP from installed wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          VENV="$RUNNER_TEMP/ontotf-mcp-venv"
+          python -m venv "$VENV"
+          WHEEL="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -type f -name 'ontotf-*.whl' -print -quit)"
+          test -n "$WHEEL"
+          "$VENV/bin/python" -m pip install "$WHEEL[mcp]"
+          WORK="$RUNNER_TEMP/ontotf-mcp-work"
+          mkdir -p "$WORK"
+          cp "$GITHUB_WORKSPACE/scripts/acceptance/agent_mcp.py" "$WORK/agent_mcp.py"
+          cd "$WORK"
+          unset PYTHONPATH PYTHONHOME
+          "$VENV/bin/python" -I agent_mcp.py
+
       # Fast independent semantic/runtime architecture checks first, before
       # the long full-suite run. Invalid contracts should fail quickly.
       - name: Run TF-native architecture guards
@@ -118,9 +152,6 @@ jobs:
           python scripts/coverage/build_i017_pseudepigrapha_v1.py --check
           python scripts/coverage/build_i018_oracc_current.py --check
           python scripts/coverage/build_i019_tlhdig_current.py --check
-
-      - name: Build exact-head distributable wheel
-        run: python -m build --wheel --outdir dist
 
       - name: Verify frozen seven-corpus coverage files inside wheel
         if: matrix.python-version == '3.12'
@@ -192,3 +223,19 @@ jobs:
           unset PYTHONPATH PYTHONHOME
           ONTOTF_ACCEPTANCE_FORBID_ROOT="$GITHUB_WORKSPACE" \
             "$VENV/bin/python" -I real_extrabiblical.py --tf-dir "$SOURCE"
+
+      - name: Check release distribution metadata
+        if: inputs.release-artifacts && matrix.python-version == '3.12'
+        run: |
+          python -m pip install twine
+          python -m twine check --strict dist/*
+
+      - name: Retain tested release distributions
+        if: inputs.release-artifacts && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+
