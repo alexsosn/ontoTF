@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ontotf"
 version = "0.2.0rc1"
 description = "Ontological layer for Text-Fabric corpora"
+readme = "docs/releases/pypi.md"
 requires-python = ">=3.12"
 license = "MIT AND CC-BY-3.0"
 license-files = [
@@ -18,6 +19,11 @@ dependencies = [
   "rfc8785>=0.1.4,<0.2",
   "ruamel.yaml>=0.19.1,<0.20",
 ]
+
+[project.urls]
+Repository = "https://github.com/alexsosn/ontoTF"
+Documentation = "https://github.com/alexsosn/ontoTF#readme"
+Issues = "https://github.com/alexsosn/ontoTF/issues"
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
