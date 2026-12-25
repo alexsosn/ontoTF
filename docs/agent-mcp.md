@@ -1,13 +1,15 @@
-# ontoTF agent interface (development)
+# ontoTF agent interface
 
 The optional read-only local stdio MCP server exposes the installed XML catalog. It works alongside, independently of, Context-Fabric MCP. It does not acquire or load corpora, share in-process handles with another server, execute corpus queries or create mapping rows.
 
-From an XML-enabled checkout:
+Install the prerelease with the MCP extra:
 
 ```sh
-python -m pip install '.[mcp]'
+python -m pip install 'ontotf[mcp]==0.2.0rc1'
 ontotf-mcp
 ```
+
+For development, install from the repository with `python -m pip install '.[mcp]'`.
 
 Configure the client to launch the installed `ontotf-mcp` executable over stdio (use its absolute path if the client's PATH differs). An example generic MCP configuration:
 
