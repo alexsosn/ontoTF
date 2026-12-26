@@ -28,7 +28,7 @@ CASES = {
     "tD": {("bhsa", "2021", "hit", "close"), ("bhsa", "2021", "htpa", "close"),
            ("extrabiblical", "0.2", "hit", "close"), ("syrnt", "0.1", "ethpael", "narrower"),
            ("targum", "0.1", "Dt", "narrower")},
-    "tC": {("syrnt", "0.1", "ettaphal", "narrower"), ("targum", "0.1", "Ct", "narrower")},
+    "tC": {("syrnt", "0.1", "ettaphal", "close"), ("targum", "0.1", "Ct", "narrower")},
     "Sh": {("bhsa", "2021", "shaf", "narrower"), ("syrnt", "0.1", "shaphel", "close")},
     "tSh": {("bhsa", "2021", "hsht", "close"), ("extrabiblical", "0.2", "hsht", "close"),
             ("syrnt", "0.1", "eshtaphal", "close")},
@@ -71,6 +71,17 @@ class SemiticStemFamiliesTests(unittest.TestCase):
         self.assertIn("@prefix : <" + NS + "> .", text)
         self.assertEqual(set(re.findall(r"(?m)^:(\w+) a skos:Concept ;", text)),
                          set(CASES))
+
+    def test_added_concepts_cite_literature_and_nitpael_is_under_td(self):
+        text = VOCABULARY.read_text(encoding="utf-8")
+        blocks = dict(re.findall(r"(?ms)^:(\w+) a skos:Concept ;(.*?) \.$", text))
+        for name in ("Sh", "tSh", "Gp", "Dp", "Cp", "tDp", "NtD", "L", "Lp", "tL", "R"):
+            with self.subTest(concept=name):
+                self.assertRegex(blocks[name],
+                                 r'dcterms:bibliographicCitation "[^"]+, (p|pp)\. \d')
+        self.assertNotIn("awaits a page-level citation", text)
+        self.assertIn("skos:broader :tD ;", blocks["NtD"])
+        self.assertNotIn(":NtD", text.split("skos:hasTopConcept", 1)[1].split(";", 1)[0])
 
     def test_correspondence_is_opt_in_and_does_not_cross_families(self):
         catalog = MappingCatalog()
