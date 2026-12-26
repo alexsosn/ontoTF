@@ -1,0 +1,491 @@
+# Comparative morphological concept scheme for the ontoTF pilot (issue #458).
+# This file is authored vocabulary, not a second corpus mapping ledger.
+#
+# Three layers, kept apart on purpose:
+#   1. :scheme            formal stem patterns; corpus mappings point only here.
+#   2. :language-stems    named stems of particular languages, linked to a pattern.
+#   3. :StemRelation      sourced statements of origin or function between stems.
+# A pattern never implies origin or function, and a relation never implies a pattern.
+@prefix : <https://w3id.org/ontotf/semitic-stems#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Comparative Semitic verbal stem-pattern families (ontoTF pilot)"@en ;
+    skos:definition "Comparative categories for morphological affiliation, independent of contextual voice, valency, lexical meaning, and token identity."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> ;
+    skos:hasTopConcept :G, :D, :C, :N, :L, :R, :Q ;
+    skos:scopeNote "Hierarchy here follows form only. A formation that combines two markers has two broader concepts. Shared origin and similar function are stated separately, as :StemRelation resources about the stems of particular languages; they are not asserted by skos:broader or by sharing a concept."@en .
+
+:G a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "G-stem pattern family"@en ;
+    skos:altLabel "Grundstamm family"@en ;
+    skos:notation "G" ;
+    skos:definition "Comparative family based on the morphologically basic verbal stem of a Semitic language, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:example "Hebrew qal; Aramaic peal; Arabic form I"@en ;
+    skos:scopeNote "A native G-family label does not guarantee a surface form without affixes, an active voice, transitivity, or a particular meaning. Membership of a derivative requires separate source evidence. Do not equate G with a token-level voice category."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+
+:D a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "D-stem pattern family"@en ;
+    skos:altLabel "Doppelungsstamm family"@en ;
+    skos:notation "D" ;
+    skos:definition "Comparative family based on the Semitic verbal stem canonically marked by medial radical gemination in strong roots, including explicitly source-identified realizations and derivatives of that family."@en ;
+    skos:example "Hebrew piel; Aramaic pael; Arabic form II"@en ;
+    skos:scopeNote "This family does not require visible doubling in every written form or weak root. It does not assert intensive, causative, factitive, pluractional, or active meaning. The distinct t-stem formations and internal passives require separate source evidence."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+
+# C is defined by form. Its common name, causative stem, is not a claim of meaning.
+:C a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "C-stem pattern family"@en ;
+    skos:notation "C" ;
+    skos:definition "Comparative family of verbal stems with a prefixed derivational formative h, glottal stop or a sibilant, conventionally called the causative stem; includes source-identified derivatives."@en ;
+    skos:example "Hebrew hifil; Aramaic haphel and aphel; Arabic form IV"@en ;
+    skos:scopeNote "A C-family annotation does not entail contextual causation, active voice or a particular valency. H, glottal-stop and Š stems are grouped by form and are not asserted to be one historical stem or to have one function."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+
+:N a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "N-stem pattern family"@en ;
+    skos:notation "N" ;
+    skos:definition "Comparative family characterized by an n derivational formative of the verbal stem, including morphophonemic assimilation of that formative."@en ;
+    skos:example "Hebrew nifal; Akkadian N; Arabic form VII"@en ;
+    skos:scopeNote "Not equivalent to passive or middle voice, and not every stem with an n formative is admitted; combined n/t/D formations require separate assessment."@en ;
+    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+
+:tG a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :G ;
+    skos:prefLabel "t-stem of G"@en ;
+    skos:altLabel "Gt"@en ;
+    skos:notation "tG" ;
+    skos:definition "G-family verbal stem with a derivational t, prefixed or infixed, allowing language-specific morphophonemic changes."@en ;
+    skos:example "Aramaic ethpeel; Ugaritic Gt; Arabic form VIII"@en ;
+    skos:scopeNote "The position of t differs between languages and does not define a separate concept: Kogan and Kouwenberg both reconstruct an original prefix; Kouwenberg regards the prefixed Aramaic and Ethiopic forms of G as later formations on the model of the t-stem of D. No universal reflexive or passive meaning is asserted. Hebrew hitpaqed, without a doubled middle radical, may be a remnant of this formation. A surface t alone does not establish membership."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://www.assyrialivingarchive.org/articles/reference-aramaic/> ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §53g, p. 147" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), pp. 88-89" ] ,
+        [ dcterms:bibliographicCitation "Kouwenberg, The Akkadian Verb and Its Semitic Background (Eisenbrauns, 2010), pp. 377-382" ] .
+
+:tD a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :D ;
+    skos:prefLabel "t-stem of D"@en ;
+    skos:altLabel "Dt"@en ;
+    skos:notation "tD" ;
+    skos:definition "D-family verbal stem with a derivational t, prefixed or infixed, allowing language-specific morphophonemic changes."@en ;
+    skos:example "Hebrew hitpael; Aramaic ethpaal; Arabic form V"@en ;
+    skos:scopeNote "The position of t differs between languages and does not define a separate concept. Distinct from the internally vocalized passive Dp. Neither reflexivity nor reciprocal meaning follows from family membership."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/54._Hithpa%CA%BF%C4%93l> .
+
+:tC a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "t-stem of C"@en ;
+    skos:altLabel "Ct"@en ;
+    skos:notation "tC" ;
+    skos:definition "C-family verbal stem with a derivational t, prefixed or infixed, allowing assimilation, metathesis and language-specific realizations of the causative formative."@en ;
+    skos:example "Aramaic ettaphal; Arabic form X"@en ;
+    skos:scopeNote "Not a general passive or reflexive of any causative verb. Forms with a sibilant are in the narrower concept tSh. In hollow roots Syriac ettaphal also supplants ethpeel, so membership by form does not show derivation from C."@en ;
+    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
+    dcterms:source <https://www.academia.edu/38625030/Syriac> ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Kouwenberg, The Akkadian Verb and Its Semitic Background (Eisenbrauns, 2010), p. 412" ] ,
+        [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §177, p. 125" ] ,
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), §70, p. 317" ] .
+
+:Sh a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "Š-stem pattern"@en ;
+    skos:notation "Š" ;
+    skos:related :Q ;
+    skos:definition "C-family verbal stem whose prefixed formative is š."@en ;
+    skos:scopeNote "Covers the productive stem of languages such as Akkadian and Ugaritic and the mostly lexicalized Aramaic shaphel by form only. It does not say whether an Aramaic verb is inherited or borrowed; the source of the Aramaic forms is debated. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.61, pp. 585-586" ] ,
+        [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §180, p. 130" ] ,
+        [ dcterms:bibliographicCitation "Sokoloff, Outline of Aramaic Diachrony, in Miller-Naudé and Zevit (eds.), Diachrony in Biblical Hebrew (Eisenbrauns, 2012), p. 393" ] .
+
+:tSh a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :Sh, :tC ;
+    skos:prefLabel "Š-stem pattern with t"@en ;
+    skos:notation "Št" ;
+    skos:definition "Š-stem formation with an additional derivational t, whether infixed or prefixed with metathesis."@en ;
+    skos:example "Ugaritic Št; Syriac eštaphal"@en ;
+    skos:scopeNote "The analysis of Biblical Hebrew hištaḥăwā as this formation, from ḥwy, is preferred by Joüon and Muraoka and by Huehnergard; the older alternative is a hitpaʿlel of šḥy, and Kogan and Lëzov leave the question open. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.64, p. 606" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59g, p. 157" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ,
+        [ dcterms:bibliographicCitation "Kogan and Lëzov, Древнееврейский язык, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 352" ] .
+
+:Gp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :G ;
+    skos:prefLabel "Internal passive of G"@en ;
+    skos:notation "Gp" ;
+    skos:definition "G-family formation marked as passive by its vowel pattern, without a derivational t or n."@en ;
+    skos:scopeNote "Includes Aramaic peil and the Hebrew qal passive. In the Masoretic text the perfect looks like pual and the imperfect like hofal, so many forms are coded there. In unvocalized Ugaritic the stem is inferred from context, and some scholars doubt it. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Williams, The Passive Qal Theme in Hebrew, in Wevers and Redford (eds.), Essays on the Ancient Semitic World (University of Toronto Press, 1970), pp. 43-50" ] ,
+        [ dcterms:bibliographicCitation "Sivan, הסביל הפנימי של הבניין הקל בלשונות השמיות המערביות, in Bar-Asher and Cohen (eds.), משאת אהרן (Bialik Institute, 2009), p. 47" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.22, p. 509" ] .
+
+:Dp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :D ;
+    skos:prefLabel "Internal passive of D"@en ;
+    skos:notation "Dp" ;
+    skos:definition "D-family formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew pual. Native pual codes may also contain qal passives and passives of the L and R patterns. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Segal, A Grammar of Mishnaic Hebrew (Clarendon, 1927), §131, p. 63" ] .
+
+:Cp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "Internal passive of C"@en ;
+    skos:notation "Cp" ;
+    skos:definition "C-family formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew hofal. Prefix forms coded hofal may be qal passives. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Williams, The Passive Qal Theme in Hebrew, in Wevers and Redford (eds.), Essays on the Ancient Semitic World (University of Toronto Press, 1970), p. 48" ] .
+
+:tDp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :tD, :Dp ;
+    skos:prefLabel "Internal passive of tD"@en ;
+    skos:notation "tDp" ;
+    skos:definition "t-stem of D marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew hutpaal, attested in only a few forms. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §53h, p. 147" ] .
+
+:NtD a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :tD ;
+    skos:prefLabel "Nitpael pattern"@en ;
+    skos:notation "NtD" ;
+    skos:definition "Realization of the t-stem of D whose suffix conjugation begins with n instead of h."@en ;
+    skos:scopeNote "Characteristic of Mishnaic Hebrew. Segal treats it as one stem with hitpael: n replaces h by analogy with nifal, in the perfect only. It is not a member of the N family. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Segal, A Grammar of Mishnaic Hebrew (Clarendon, 1927), §132, p. 64" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59f, p. 157" ] .
+
+:L a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "L-stem pattern"@en ;
+    skos:notation "L" ;
+    skos:definition "Verbal stem with a long vowel after the first radical, no doubled middle radical and no radical repeated beyond those of the root."@en ;
+    skos:example "Hebrew poel; Arabic form III"@en ;
+    skos:scopeNote "Includes Hebrew poel of strong roots and the like-shaped forms of geminate roots, such as sōbēb. Polel of hollow roots, such as rōmēm, repeats the last radical and belongs to R. This border is formal: some grammars label both types L. Tropper regards the Northwest Semitic forms as a conditioned variant of D, not as the productive L-stem of Arabic and Ethiopic. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59a, p. 157" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.50, pp. 575-576" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 88" ] .
+
+:Lp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :L ;
+    skos:prefLabel "Internal passive of L"@en ;
+    skos:notation "Lp" ;
+    skos:definition "L-stem formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew poal. The evidence is weak: Huehnergard marks the Ugaritic passive of L with a query, and Tropper finds no orthographic proof of it. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.52, p. 583" ] .
+
+:tL a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :L ;
+    skos:prefLabel "t-stem of L"@en ;
+    skos:notation "tL" ;
+    skos:definition "L-stem formation with a derivational t, prefixed or infixed."@en ;
+    skos:example "Hebrew hitpoel; Arabic form VI"@en ;
+    skos:scopeNote "Hebrew hitpoel. The stem is well attested in Arabic and Ethiopic; Huehnergard finds no certain Ugaritic example. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 88" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), pp. 62, 74" ] .
+
+:R a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "Reduplicated stem pattern"@en ;
+    skos:notation "R" ;
+    skos:related :L, :Q ;
+    skos:definition "Verbal formation that repeats one or two radicals of the root, such as polel of hollow roots, pilpel and pealal."@en ;
+    skos:scopeNote "A working group of formal types, not a claim that they are one historical stem. The Proto-Semitic R-stem repeats only the third radical. The origin of polel is disputed, and Blau holds that polel and poel may have arisen together or separately. Sivan uses R only for the type that repeats both radicals and puts polel under L. Many corpora code these forms together with D. No complete native code is mapped to this concept. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, An Introduction to Ugaritic (Hendrickson, 2012), pp. 62, 71" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59, pp. 156-157" ] ,
+        [ dcterms:bibliographicCitation "Blau, Studies in Hebrew Verb Formation, Hebrew Union College Annual 42 (1971), pp. 147-151" ] ,
+        [ dcterms:bibliographicCitation "Sivan, A Grammar of the Ugaritic Language (Brill, 2001), p. 109" ] .
+
+:Q a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "Quadriradical verb pattern"@en ;
+    skos:notation "Q" ;
+    skos:definition "Pattern of verbs whose base has four consonants and which, in Central Semitic, inflect like D with the two middle consonants in place of the doubled one."@en ;
+    skos:example "Syriac haymen, talmed; Targumic šēzib, šaʿbed; Arabic tarǧama"@en ;
+    skos:scopeNote "The base may be a loan, a denominative, an expanded triliteral or a reduplication. It is a pattern of inflection, not a derivational stem of a triliteral root. Grammars and corpora differ on the same verb: Syriac šaʿbed is a shaphel by its prefix and a quadriliteral by its inflection, and reduplicated forms may be counted here or under R. The skos:related links mark this overlap. No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §§180-181, pp. 130-131" ] ,
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), pp. 250-252" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 91" ] ,
+        [ dcterms:bibliographicCitation "Tropper, Ugaritische Grammatik, 2nd ed. (Ugarit-Verlag, 2012), §74.22, p. 509" ] .
+
+:tQ a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :Q ;
+    skos:prefLabel "t-stem of Q"@en ;
+    skos:notation "tQ" ;
+    skos:definition "Quadriradical pattern with a derivational t, inflected like the t-stem of D."@en ;
+    skos:example "Syriac etgargal, ettalmad"@en ;
+    skos:scopeNote "No contextual voice or meaning is asserted."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §§180-181, p. 131" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 91" ] .
+
+# Facets across the hierarchy. A collection groups concepts; it is not a concept.
+
+:t-stems a skos:Collection ;
+    skos:prefLabel "Stems with a derivational t"@en ;
+    skos:member :tG, :tD, :tC, :tSh, :tDp, :NtD, :tL, :tQ .
+
+:internal-passives a skos:Collection ;
+    skos:prefLabel "Stems marked as passive by vowel pattern"@en ;
+    skos:member :Gp, :Dp, :Cp, :tDp, :Lp .
+
+# Stems of particular languages. Only stems used in a sourced relation are listed.
+
+:language-stems a skos:ConceptScheme ;
+    skos:prefLabel "Verbal stems of particular Semitic languages"@en ;
+    skos:scopeNote "Endpoints for :StemRelation. skos:broadMatch gives the formal pattern. A corpus code is not identical with the stem of the same name, because codes may cover more than one pattern."@en .
+
+:hbo-qal-passive a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew qal passive"@en ;
+    skos:broadMatch :Gp .
+
+:hbo-nifal a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew nifal"@en ;
+    skos:broadMatch :N .
+
+:hbo-piel a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew piel"@en ;
+    skos:broadMatch :D .
+
+:hbo-pual a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Hebrew pual"@en ;
+    skos:broadMatch :Dp .
+
+:hbo-hofal a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew hofal"@en ;
+    skos:broadMatch :Cp .
+
+:hbo-hitpael a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Hebrew hitpael"@en ;
+    skos:broadMatch :tD .
+
+:hbo-hitpaqed a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew hitpaqed"@en ;
+    skos:scopeNote "The formal pattern is disputed, so no pattern is asserted here; see the relation."@en .
+
+:hbo-polel a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew polel"@en ;
+    skos:broadMatch :R .
+
+:hbo-hishtahawa a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Biblical Hebrew hištaḥăwā"@en ;
+    skos:scopeNote "The formal pattern is disputed, so no pattern is asserted here; see the relation."@en .
+
+:mishnaic-nitpael a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Mishnaic Hebrew nitpael"@en ;
+    skos:broadMatch :NtD .
+
+:syriac-ethpeel a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Syriac ethpeel"@en ;
+    skos:broadMatch :tG .
+
+:syriac-aphel a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Syriac aphel"@en ;
+    skos:broadMatch :C .
+
+:syriac-ettaphal a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Syriac ettaphal"@en ;
+    skos:broadMatch :tC .
+
+:targumic-aphel a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Targumic Aramaic aphel"@en ;
+    skos:broadMatch :C .
+
+:targumic-ittaphal a skos:Concept ;
+    skos:inScheme :language-stems ;
+    skos:prefLabel "Targumic Aramaic ittaphal"@en ;
+    skos:broadMatch :tC .
+
+# Relations between stems. Each is a statement by the cited sources, with its scope.
+
+:StemRelation a rdfs:Class ;
+    rdfs:label "Stem relation"@en ;
+    rdfs:comment "A sourced statement that one stem is related to another by origin or by function. It does not map tokens or corpus codes and is not transitive."@en .
+
+:fromStem a rdf:Property ; rdfs:domain :StemRelation ; rdfs:range skos:Concept ;
+    rdfs:label "from stem"@en ; rdfs:comment "The stem that is described."@en .
+:toStem a rdf:Property ; rdfs:domain :StemRelation ; rdfs:range skos:Concept ;
+    rdfs:label "to stem"@en ; rdfs:comment "The stem to which it is related, or a formal pattern where the source names no attested stem of the language."@en .
+:relationKind a rdf:Property ; rdfs:domain :StemRelation ; rdfs:range skos:Concept ;
+    rdfs:label "relation kind"@en .
+:disputed a rdf:Property ; rdfs:domain :StemRelation ; rdfs:range xsd:boolean ;
+    rdfs:label "disputed"@en ; rdfs:comment "True if a cited source reports or prefers another analysis; false means only that the cited sources do not."@en .
+
+:kind-origin a skos:Concept ;
+    skos:prefLabel "Origin"@en ;
+    skos:definition "The first stem continues, is formed from or is a remnant of the second."@en .
+:kind-function a skos:Concept ;
+    skos:prefLabel "Function"@en ;
+    skos:definition "The first stem fills or takes over a role of the second, whatever its origin."@en .
+
+:rel-nitpael-pual a :StemRelation ;
+    :fromStem :mishnaic-nitpael ;
+    :toStem :hbo-pual ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Nitpael serves as the passive of piel in place of the finite forms of pual. The pual participle survives."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Segal, A Grammar of Mishnaic Hebrew (Clarendon, 1927), §§131, 140, pp. 63-64, 67" ] .
+
+:rel-nitpael-hitpael a :StemRelation ;
+    :fromStem :mishnaic-nitpael ;
+    :toStem :hbo-hitpael ;
+    :relationKind :kind-origin ;
+    :disputed false ;
+    skos:scopeNote "One stem; n replaced h in the perfect by analogy with nifal."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Segal, A Grammar of Mishnaic Hebrew (Clarendon, 1927), §132, p. 64" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59f, p. 157" ] .
+
+:rel-nifal-qal-passive a :StemRelation ;
+    :fromStem :hbo-nifal ;
+    :toStem :hbo-qal-passive ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Nifal, first reflexive, middle and reciprocal, also came to express the passive of qal as the qal passive went out of use."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Williams, The Passive Qal Theme in Hebrew, in Wevers and Redford (eds.), Essays on the Ancient Semitic World (University of Toronto Press, 1970), pp. 45-46, 50" ] ,
+        [ dcterms:bibliographicCitation "Segal, A Grammar of Mishnaic Hebrew (Clarendon, 1927), §131, p. 63" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §58d, p. 156" ] .
+
+:rel-polel-piel a :StemRelation ;
+    :fromStem :hbo-polel ;
+    :toStem :hbo-piel ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Hollow roots: polel is usually used in the sense of piel and in its place."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Gesenius, Kautzsch and Cowley, Gesenius' Hebrew Grammar, 2nd ed. (Clarendon, 1910), §72m" ] .
+
+:rel-hitpaqed-tG a :StemRelation ;
+    :fromStem :hbo-hitpaqed ;
+    :toStem :tG ;
+    :relationKind :kind-origin ;
+    :disputed true ;
+    skos:scopeNote "Huehnergard: a vestige of the t-stem of qal. Joüon and Muraoka also record a hitpael with lost doubling and a t-stem of the L type."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ,
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §53g, p. 147" ] .
+
+:rel-hishtahawa-sht a :StemRelation ;
+    :fromStem :hbo-hishtahawa ;
+    :toStem :tSh ;
+    :relationKind :kind-origin ;
+    :disputed true ;
+    skos:scopeNote "A survival of the Št pattern, from ḥwy, comparable to Ugaritic tštḥwy. The older analysis is a hitpaʿlel of šḥy."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §59g, p. 157" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ,
+        [ dcterms:bibliographicCitation "Kouwenberg, The Akkadian Verb and Its Semitic Background (Eisenbrauns, 2010), p. 412" ] ,
+        [ dcterms:bibliographicCitation "Kogan and Lëzov, Древнееврейский язык, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 352" ] .
+
+:rel-ettaphal-aphel a :StemRelation ;
+    :fromStem :syriac-ettaphal ;
+    :toStem :syriac-aphel ;
+    :relationKind :kind-origin ;
+    :disputed false ;
+    skos:scopeNote "A new Aramaic formation of prefixed t and the causative with h or a glottal stop, not a continuation of Št."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Kouwenberg, The Akkadian Verb and Its Semitic Background (Eisenbrauns, 2010), p. 412" ] .
+
+:rel-ettaphal-ethpeel a :StemRelation ;
+    :fromStem :syriac-ettaphal ;
+    :toStem :syriac-ethpeel ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Hollow roots only: ettaphal supplants ethpeel. This does not hold for the Targums."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §177, p. 125" ] ,
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), §70, p. 317" ] .
+
+:rel-ittaphal-aphel a :StemRelation ;
+    :fromStem :targumic-ittaphal ;
+    :toStem :targumic-aphel ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Ittaphal is the passive of aphel, also in hollow roots, where the supralinear vocalization keeps it apart from ithpeel."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), §70, p. 317" ] .
+
+:rel-ittaphal-hofal a :StemRelation ;
+    :fromStem :targumic-ittaphal ;
+    :toStem :hbo-hofal ;
+    :relationKind :kind-function ;
+    :disputed false ;
+    skos:scopeNote "Translation: the need for equivalents of Hebrew hofal partly explains why ittaphal is more frequent in the Targums."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), p. 250" ] .
