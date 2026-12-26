@@ -1,5 +1,7 @@
 # ontoTF
 
+[![Cite this repository](https://img.shields.io/badge/cite-this%20repository-blue)](CITATION.cff)
+
 [Mapping progress dashboard](https://alexsosn.github.io/ontoTF/) (development XML catalog; available after Pages deployment). The tracker reports distinct versioned selectors, exact/qualified/nonpositive dispositions, corpus × ontology counts and schema denominators from pinned source inventories. Schema coverage means at least one positive mapping, not exhaustive value coverage. The historical P-004 work plan is displayed separately. See [tracker build and deployment](scripts/pages/README.md).
 
 ontoTF is a Python semantic interoperability layer for Text-Fabric and Context-Fabric corpora. The **0.2.0rc1 prerelease** ships the XML mapping catalog, evidence-bearing category lookup and exact selectors for already-loaded corpora. [PyPI package](https://pypi.org/project/ontotf/0.2.0rc1/) · [GitHub prerelease](https://github.com/alexsosn/ontoTF/releases/tag/v0.2.0rc1) · [Verification](docs/releases/v0.2.0rc1.md)
@@ -271,3 +273,9 @@ The [clean-wheel acceptance runner](scripts/acceptance/v01_noun.py) tests the co
 ## Development and architecture
 
 The foundation also provides strict JSON/YAML source loading, JSON Schema contracts, RFC 8785/JCS canonicalization, semantic/evidence/review digest validation, and exact parent identity for files, directories and `.tf` payloads. Common ontology mapping authority is explicitly reviewed rather than inferred from labels. [AGENTS.md](AGENTS.md) defines the research/plan/TDD/adversarial-review loop; [P-003 architecture](docs/plans/P-003-common-ontology-semantic-adapter.md) documents the broader design. [GitHub Issues](https://github.com/alexsosn/ontoTF/issues) tracks remaining work.
+
+## Citing ontoTF
+
+To cite ontoTF, use **Cite this repository** on GitHub, which reads [CITATION.cff](CITATION.cff). Also record the ontoTF version you used.
+
+Cite your sources separately: the corpus and its version, and the ontology whose categories you used. The bundled OLiA ontology is third-party data under CC BY 3.0.
