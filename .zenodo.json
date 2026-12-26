@@ -1,0 +1,27 @@
+{
+  "title": "ontoTF: an ontological layer for Text-Fabric corpora",
+  "upload_type": "software",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Sosnovshchenko, Oleksandr",
+      "orcid": "0009-0004-3846-8829"
+    }
+  ],
+  "description": "<p>A Python semantic interoperability layer for Text-Fabric and Context-Fabric corpora, with a catalog of mappings from corpus features to linguistic ontologies.</p><p>The MIT license covers ontoTF's code and authored mapping metadata. The bundled OLiA Reference Model is third-party data under <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a>. Corpora are not included and keep their own licenses.</p>",
+  "license": "MIT",
+  "notes": "Bundled third-party data: OLiA, Ontologies of Linguistic Annotation, Reference Model (owl/core/olia.owl), https://github.com/acoli-repo/olia, revision d3bd4f1aef9047b33186bfb2a1795401f3f1a4a6, CC BY 3.0. If you use ontoTF, also cite the corpora and ontologies that supplied your data.",
+  "keywords": [
+    "Text-Fabric",
+    "ontology",
+    "linguistic annotation",
+    "digital humanities"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/acoli-repo/olia/tree/d3bd4f1aef9047b33186bfb2a1795401f3f1a4a6",
+      "relation": "hasPart",
+      "scheme": "url"
+    }
+  ]
+}

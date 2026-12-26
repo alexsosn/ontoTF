@@ -1,6 +1,6 @@
 """Researcher-facing presentation of the existing progress report."""
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from scripts.pages.scoped_progress import ONTOLOGIES
 
@@ -285,7 +285,7 @@ details{margin-top:.7rem}summary{cursor:pointer;color:var(--link);font-size:.875
 .research-row{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,3fr);gap:1rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
 .ontology-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
 .ontology-cell{background:var(--panel);background:color-mix(in srgb,var(--exact) var(--strength),var(--panel));border:1px solid var(--line);border-radius:5px;padding:.55rem;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.ontology-cell strong{font-size:1.1rem}.ontology-cell h4{font-size:.75rem;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.explorer-link{display:block;font-size:.75rem;margin-top:.4rem;overflow-wrap:anywhere}.ontology-cell strong{font-size:1.1rem}.ontology-cell h4{font-size:.75rem;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .ontology-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}.ontology-info{border-top:1px solid var(--line);padding:.6rem 0}.ontology-info p{font-size:.875rem;margin:.25rem 0}.ontology-info details{margin:.25rem 0}.unknown{font-size:.85rem}.warning{color:var(--warn)}
 footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.85rem}
 @media(max-width:900px){.ontology-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.matrix-header{display:none}.ontology-row{grid-template-columns:1fr;gap:.45rem}.ontology-cell h4{position:static;clip-path:none;width:auto;height:auto;overflow:visible}}
@@ -315,6 +315,20 @@ def morphology_summary(scoped):
     return '<div class="morph-summary">' + "".join(panels) + '</div>' if panels else ""
 
 
+def explorer_link(corpus, model=None):
+    """Navigate declarations, not the measured applicability denominator."""
+    params = {"corpus": corpus}
+    if model is not None:
+        params["ontology"] = model
+    label = "Browse declarations"
+    accessible = label + " for " + NAMES.get(corpus, corpus)
+    if model is not None:
+        accessible += " and " + model
+    accessible += " (all declared versions)"
+    return ('<a class="explorer-link" href="mappings/?' + h(urlencode(params))
+            + '" aria-label="' + h(accessible) + '">' + label + '</a>')
+
+
 def render(report):
     corpora = report["corpora"]
     commit = report["commit"]
@@ -328,7 +342,7 @@ def render(report):
         scoped = c.get("scoped")
         values = scoped["node_values"] if scoped else None
         rows.append('<article class="corpus"><div class="corpus-head"><div><h3>'
-                    + name(c) + '</h3>' + corpus_source(c, metadata)
+                    + name(c) + '</h3>' + corpus_source(c, metadata) + explorer_link(c['corpus'])
                     + '</div>' + labeled("Source-value coverage", coverage_bar(values))
                     + labeled("Annotation coverage", annotation_bar(values))
                     + '</div>' + (morphology_summary(scoped) if c['corpus'] == 'tlhdig-tf' else '')
@@ -345,13 +359,13 @@ def render(report):
                 22 * (stat["exact"] + stat["qualified"]) / stat["eligible"]
             )
             cells.append(f'<div class="ontology-cell" style="--strength:{strength:.5g}%"><h4>'
-                         + h(model) + '</h4>' + ontology_cell(stat, detailed=False) + '</div>')
+                         + h(model) + '</h4>' + ontology_cell(stat, detailed=False) + explorer_link(c['corpus'], model) + '</div>')
         matrix.append('<article class="ontology-row"><h3>' + name(c)
                       + '</h3><div class="ontology-grid">' + "".join(cells) + '</div></article>')
     return ("""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapping progress · ontoTF</title><style>""" + STYLE + """</style></head>
-<body><main><header><strong>ontoTF</strong><nav><a href="#coverage">Corpora</a>
+<body><main><header><strong>ontoTF</strong><nav><a href="mappings/">Browse mappings</a><a href="#coverage">Corpora</a>
 <a href="#ontologies">Ontologies</a><a href="#models">Ontology guide</a><a href="#research">Research gaps</a><a href="#method">Method</a></nav></header>
 <h1>Mapping progress</h1><p class="muted">Semantic coverage of Text-Fabric corpora in the current development catalog.</p>
 <div class="snapshot">""" + (

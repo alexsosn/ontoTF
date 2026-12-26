@@ -241,7 +241,16 @@ class ScopedProgressTests(unittest.TestCase):
         for name in ("tlhdig-tf", "pseudepigrapha", "assyrian-royal-inscriptions"):
             self.assertGreater(c[name]["applicability"]["classification"]["node_features"]["excluded"], 0)
         self.assertEqual(c["tlhdig-tf"]["scoped"]["edge_values"]["reviewed"], 4)
-        for corpus in c.values():
+        # A mapping-only corpus is discoverable before its loaded census and
+        # applicability policy exist. Keep unknown coverage distinct from zero.
+        self.assertIn("targum", c)
+        self.assertIsNone(c["targum"]["scoped"])
+        self.assertIsNone(c["targum"]["applicability"])
+        self.assertEqual({name for name, corpus in c.items()
+                          if corpus["applicability"] is None}, {"targum"})
+        for name, corpus in c.items():
+            if name == "targum":
+                continue
             for kind, stat in corpus["applicability"]["classification"].items():
                 self.assertEqual(stat["candidates"], stat["routed"] + stat["excluded"] + stat["unclassified"], (corpus["corpus"], kind))
             for model, stat in corpus["applicability"]["ontologies"].items():

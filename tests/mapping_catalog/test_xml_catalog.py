@@ -485,6 +485,7 @@ class XMLMappingContractTests(unittest.TestCase):
                  "category", "exact"),
                 ("syrnt", "lexeme", target, "category", "exact"),
                 ("bhsa", "lex", target, "category", "exact"),
+                ("targum", "lexeme", target, "category", "exact"),
             },
         )
         # A lexeme grouping is not a selected word's morphology, a shared
@@ -570,6 +571,7 @@ class XMLMappingContractTests(unittest.TestCase):
                 ("assyrian-royal-inscriptions", "lex", "category", "exact", target),
                 ("tlhdig-tf", "lex", "category", "exact", target),
                 ("syrnt", "lexeme", "category", "exact", target),
+                ("targum", "lexeme", "category", "exact", target),
             },
         )
         # BHSA lex0 without final disambiguators is NOT a lexeme ID;
