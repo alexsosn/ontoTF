@@ -127,7 +127,7 @@ class TargumMorphologyTests(unittest.TestCase):
 
     def test_no_voice_definiteness_or_token_inference(self):
         for feature, values in (
-            ("sp", {"unknown"}), ("vs", DOMAINS["vs"]),
+            ("sp", {"unknown"}), ("vs", {"DD", "PO", "POT"}),
             ("st", DOMAINS["st"] - {"construct"}),
             ("realization", DOMAINS["realization"]),
         ):

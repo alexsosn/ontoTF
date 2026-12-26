@@ -1,27 +1,48 @@
 """Comparative stem family pilot: qualified discovery, never exact execution."""
+from pathlib import Path
+import re
 import unittest
 
 from ontotf.xml_mappings import MappingCatalog, MappingError, resolve_nodes
 
 
 NS = "https://w3id.org/ontotf/semitic-stems#"
+VOCABULARY = Path(__file__).resolve().parents[2] / "docs/research/semitic-stem-patterns.ttl"
+# A close row covers a code that also contains other patterns.
 CASES = {
-    "G": {("bhsa", "2021", "qal"), ("bhsa", "2021", "peal"),
-          ("extrabiblical", "0.2", "qal"), ("syrnt", "0.1", "peal"),
-          ("syriac", "0.9", "pe"), ("syriac", "0.92", "pe")},
-    "D": {("bhsa", "2021", "piel"), ("bhsa", "2021", "pael"),
-          ("extrabiblical", "0.2", "piel"), ("syrnt", "0.1", "pael"),
-          ("syriac", "0.9", "pa"), ("syriac", "0.92", "pa")},
-    "C": {("bhsa", "2021", "hif"), ("bhsa", "2021", "haf"),
-          ("bhsa", "2021", "afel"), ("extrabiblical", "0.2", "hif"),
-          ("syrnt", "0.1", "aphel"), ("syriac", "0.9", "af"),
-          ("syriac", "0.92", "af")},
-    "N": {("bhsa", "2021", "nif"), ("extrabiblical", "0.2", "nif")},
-    "tG": {("bhsa", "2021", "htpe"), ("bhsa", "2021", "etpe"),
-           ("syrnt", "0.1", "ethpeal")},
-    "tD": {("bhsa", "2021", "hit"), ("bhsa", "2021", "htpa"),
-           ("extrabiblical", "0.2", "hit"), ("syrnt", "0.1", "ethpael")},
-    "tC": {("syrnt", "0.1", "ettaphal")},
+    "G": {("bhsa", "2021", "qal", "narrower"), ("bhsa", "2021", "peal", "narrower"),
+          ("extrabiblical", "0.2", "qal", "narrower"), ("syrnt", "0.1", "peal", "narrower"),
+          ("syriac", "0.9", "pe", "narrower"), ("syriac", "0.92", "pe", "narrower"),
+          ("targum", "0.1", "G", "narrower")},
+    "D": {("bhsa", "2021", "piel", "close"), ("bhsa", "2021", "pael", "close"),
+          ("extrabiblical", "0.2", "piel", "close"), ("syrnt", "0.1", "pael", "narrower"),
+          ("syriac", "0.9", "pa", "close"), ("syriac", "0.92", "pa", "close"),
+          ("targum", "0.1", "D", "narrower")},
+    "C": {("bhsa", "2021", "hif", "narrower"), ("bhsa", "2021", "haf", "narrower"),
+          ("bhsa", "2021", "afel", "narrower"), ("extrabiblical", "0.2", "hif", "narrower"),
+          ("syrnt", "0.1", "aphel", "narrower"), ("syriac", "0.9", "af", "narrower"),
+          ("syriac", "0.92", "af", "narrower"), ("targum", "0.1", "C", "narrower")},
+    "N": {("bhsa", "2021", "nif", "narrower"), ("extrabiblical", "0.2", "nif", "narrower")},
+    "tG": {("bhsa", "2021", "htpe", "narrower"), ("bhsa", "2021", "etpe", "narrower"),
+           ("syrnt", "0.1", "ethpeal", "narrower"), ("targum", "0.1", "Gt", "narrower")},
+    "tD": {("bhsa", "2021", "hit", "close"), ("bhsa", "2021", "htpa", "close"),
+           ("extrabiblical", "0.2", "hit", "close"), ("syrnt", "0.1", "ethpael", "narrower"),
+           ("targum", "0.1", "Dt", "narrower")},
+    "tC": {("syrnt", "0.1", "ettaphal", "narrower"), ("targum", "0.1", "Ct", "narrower")},
+    "Sh": {("bhsa", "2021", "shaf", "narrower"), ("syrnt", "0.1", "shaphel", "close")},
+    "tSh": {("bhsa", "2021", "hsht", "close"), ("extrabiblical", "0.2", "hsht", "close"),
+            ("syrnt", "0.1", "eshtaphal", "close")},
+    "Gp": {("bhsa", "2021", "peil", "narrower"), ("bhsa", "2021", "pasq", "close"),
+           ("extrabiblical", "0.2", "pasq", "close")},
+    "Dp": {("bhsa", "2021", "pual", "close"), ("extrabiblical", "0.2", "pual", "close")},
+    "Cp": {("bhsa", "2021", "hof", "close"), ("extrabiblical", "0.2", "hof", "close")},
+    "tDp": {("bhsa", "2021", "hotp", "close")},
+    "NtD": {("bhsa", "2021", "nit", "close"), ("extrabiblical", "0.2", "nit", "close")},
+    "L": {("bhsa", "2021", "poel", "narrower")},
+    "Lp": {("bhsa", "2021", "poal", "close")},
+    "tL": {("bhsa", "2021", "htpo", "close")},
+    # Polel, pilpel etc. have no homogeneous code in these corpora.
+    "R": set(),
 }
 
 
@@ -32,18 +53,24 @@ class SemiticStemFamiliesTests(unittest.TestCase):
             with self.subTest(family=family):
                 self.assertEqual(catalog.find_by_target(NS + family), ())
                 rows = catalog.find_by_target(NS + family, include_approximate=True)
-                self.assertEqual({(r.corpus, r.corpus_version, r.value) for r in rows},
+                self.assertEqual({(r.corpus, r.corpus_version, r.value, r.relation) for r in rows},
                                  expected)
                 self.assertEqual(len(rows), len(expected))
                 for r in rows:
-                    self.assertEqual((r.kind, r.node, r.feature, r.relation),
-                                     ("value", "word", "vs", "narrower"))
+                    self.assertEqual((r.kind, r.node, r.feature),
+                                     ("value", "word", "vs"))
                     self.assertTrue(r.evidence)
                     self.assertIn(r, catalog.map_native(
                         r.corpus, node="word", feature="vs", value=r.value,
                         corpus_version=r.corpus_version))
                     with self.assertRaisesRegex(MappingError, "requires an exact"):
                         resolve_nodes(None, r, corpus_version=r.corpus_version)
+
+    def test_vocabulary_defines_exactly_the_tested_concepts(self):
+        text = VOCABULARY.read_text(encoding="utf-8")
+        self.assertIn("@prefix : <" + NS + "> .", text)
+        self.assertEqual(set(re.findall(r"(?m)^:(\w+) a skos:Concept ;", text)),
+                         set(CASES))
 
     def test_correspondence_is_opt_in_and_does_not_cross_families(self):
         catalog = MappingCatalog()
@@ -78,9 +105,10 @@ class SemiticStemFamiliesTests(unittest.TestCase):
     def test_na_and_unreviewed_derivatives_remain_nonpositive(self):
         catalog = MappingCatalog()
         for corpus, version, values in (
-            ("bhsa", "2021", ("NA", "etpa", "hof", "hsht", "nit", "pual")),
-            ("extrabiblical", "0.2", ("NA", "peal", "pael", "etpe", "hof", "nit")),
-            ("syrnt", "0.1", ("NA", "eshtaphal", "ethaphal", "paiel")),
+            ("bhsa", "2021", ("NA", "etpa", "tif")),
+            ("extrabiblical", "0.2", ("NA", "peal", "pael", "etpe", "peil")),
+            ("syrnt", "0.1", ("NA", "ethaphal", "paiel", "palpel", "saphel")),
+            ("targum", "0.1", ("DD", "PO", "POT")),
         ):
             for value in values:
                 with self.subTest(corpus=corpus, value=value):

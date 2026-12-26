@@ -9,7 +9,8 @@
     skos:definition "Comparative categories for morphological affiliation, independent of contextual voice, valency, lexical meaning, and token identity."@en ;
     dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
     dcterms:source <https://www.academia.edu/38625030/Syriac> ;
-    skos:hasTopConcept :G, :D, :C, :N .
+    skos:hasTopConcept :G, :D, :C, :N, :L, :R, :NtD ;
+    skos:scopeNote "Hierarchy here follows form only. Shared origin and similar function are separate relations between the stems of particular languages; they are not asserted by skos:broader or by sharing a concept."@en .
 
 :G a skos:Concept ;
     skos:inScheme :scheme ;
@@ -32,14 +33,14 @@
     dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
     dcterms:source <https://www.academia.edu/38625030/Syriac> .
 
-# C is a comparative family, not a universal contextual causative meaning.
+# C is defined by form. Its common name, causative stem, is not a claim of meaning.
 :C a skos:Concept ;
     skos:inScheme :scheme ;
     skos:topConceptOf :scheme ;
     skos:prefLabel "C-stem pattern family"@en ;
     skos:notation "C" ;
-    skos:definition "Comparative family of the traditionally causative verbal stem, characterized in different Semitic languages by corresponding derivational formatives such as h, glottal stop or a sibilant; includes source-identified derivatives."@en ;
-    skos:scopeNote "A C-family annotation does not entail contextual causation, active voice or a particular valency. Language-specific H and Š realizations and internal passives are not asserted identical."@en ;
+    skos:definition "Comparative family of verbal stems with a prefixed derivational formative h, glottal stop or a sibilant, conventionally called the causative stem; includes source-identified derivatives."@en ;
+    skos:scopeNote "A C-family annotation does not entail contextual causation, active voice or a particular valency. H, glottal-stop and Š stems are grouped by form and are not asserted to be one historical stem or to have one function."@en ;
     dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
     dcterms:source <https://www.academia.edu/38625030/Syriac> .
 
@@ -81,3 +82,102 @@
     skos:scopeNote "Not a general passive or reflexive of any causative verb; normally infixed Št patterns and exceptional sibilant formations require separate review."@en ;
     dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
     dcterms:source <https://www.academia.edu/38625030/Syriac> .
+
+:Sh a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "Š-stem pattern"@en ;
+    skos:notation "Š" ;
+    skos:definition "C-family verbal stem whose prefixed formative is š."@en ;
+    skos:scopeNote "Covers the productive stem of languages such as Akkadian and Ugaritic and the mostly lexicalized Aramaic shaphel by form only. It does not say whether an Aramaic verb is inherited, borrowed or a back-formation. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:tSh a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :Sh ;
+    skos:prefLabel "Š-stem pattern with t"@en ;
+    skos:notation "Št" ;
+    skos:definition "Š-stem formation with an additional derivational t, whether infixed or prefixed with metathesis."@en ;
+    skos:scopeNote "The analysis of Biblical Hebrew hištaḥăwā as this formation, from ḥwy, is disputed; the alternative is a hitpael of šḥy. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:Gp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :G ;
+    skos:prefLabel "Internal passive of G"@en ;
+    skos:notation "Gp" ;
+    skos:definition "G-family formation marked as passive by its vowel pattern, without a derivational t or n."@en ;
+    skos:scopeNote "Includes Aramaic peil and the Hebrew qal passive. Forms are often ambiguous with Dp and Cp in Hebrew. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:Dp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :D ;
+    skos:prefLabel "Internal passive of D"@en ;
+    skos:notation "Dp" ;
+    skos:definition "D-family formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew pual. Native pual codes may also contain qal passives and passives of the L and R patterns. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:Cp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :C ;
+    skos:prefLabel "Internal passive of C"@en ;
+    skos:notation "Cp" ;
+    skos:definition "C-family formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew hofal. Prefix forms coded hofal may be qal passives. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:tDp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :tD ;
+    skos:prefLabel "Internal passive of tD"@en ;
+    skos:notation "tDp" ;
+    skos:definition "Prefix-t formation of D marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew hutpaal, attested in only a few forms. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:NtD a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "Nitpael pattern"@en ;
+    skos:notation "NtD" ;
+    skos:definition "Verbal stem with initial n, derivational t and doubled middle radical."@en ;
+    skos:scopeNote "Characteristic of post-biblical Hebrew. The concept describes form and does not assert how the pattern arose, or that it belongs to the N family. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:L a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "L-stem pattern"@en ;
+    skos:notation "L" ;
+    skos:definition "Verbal stem with a long vowel after the first radical and no doubled middle radical."@en ;
+    skos:scopeNote "For strong roots, such as Hebrew poel. Polel of hollow and geminate roots belongs to R. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:Lp a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :L ;
+    skos:prefLabel "Internal passive of L"@en ;
+    skos:notation "Lp" ;
+    skos:definition "L-stem formation marked as passive by its vowel pattern."@en ;
+    skos:scopeNote "Hebrew poal. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:tL a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :L ;
+    skos:prefLabel "Prefix-t derivative of L"@en ;
+    skos:notation "tL" ;
+    skos:definition "L-stem formation with a derivational t prefix."@en ;
+    skos:scopeNote "Hebrew hitpoel. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
+
+:R a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "Reduplicated stem pattern"@en ;
+    skos:notation "R" ;
+    skos:definition "Verbal stem that repeats one or two radicals, such as polel, pilpel and pealal."@en ;
+    skos:scopeNote "Many corpora code these forms together with D. No complete native code is mapped to this concept. No contextual voice or meaning is asserted."@en ;
+    skos:editorialNote "Definition awaits a page-level citation to a reference grammar."@en .
