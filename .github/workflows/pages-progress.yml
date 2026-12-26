@@ -11,6 +11,7 @@ on:
       - 'tests/mapping_catalog/test_progress_tracker.py'
       - 'tests/mapping_catalog/test_scoped_progress.py'
       - 'tests/mapping_catalog/test_valued_edges.py'
+      - 'tests/mapping_catalog/test_explorer_data.py'
       - '.github/workflows/pages-progress.yml'
       - 'pyproject.toml'
   pull_request:
@@ -23,6 +24,7 @@ on:
       - 'tests/mapping_catalog/test_progress_tracker.py'
       - 'tests/mapping_catalog/test_scoped_progress.py'
       - 'tests/mapping_catalog/test_valued_edges.py'
+      - 'tests/mapping_catalog/test_explorer_data.py'
       - '.github/workflows/pages-progress.yml'
   workflow_dispatch:
 
@@ -44,7 +46,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e .
-      - run: python -m unittest tests.mapping_catalog.test_progress_tracker tests.mapping_catalog.test_scoped_progress tests.mapping_catalog.test_valued_edges -v
+      - run: python -m unittest tests.mapping_catalog.test_progress_tracker tests.mapping_catalog.test_scoped_progress tests.mapping_catalog.test_valued_edges tests.mapping_catalog.test_explorer_data -v
+      - name: Benchmark actual Mapping Explorer catalog
+        run: python -m scripts.pages.explorer_data --out /tmp/ontotf-explorer/catalog.json
       - run: python -m scripts.pages.build_progress --out _site
       - name: Browser smoke test (desktop, tablet, mobile)
         if: github.event_name == 'pull_request'
