@@ -27,7 +27,7 @@ CASES = {
            ("syrnt", "0.1", "ethpeal", "narrower"), ("targum", "0.1", "Gt", "narrower")},
     "tD": {("bhsa", "2021", "hit", "close"), ("bhsa", "2021", "htpa", "close"),
            ("extrabiblical", "0.2", "hit", "close"), ("syrnt", "0.1", "ethpael", "narrower"),
-           ("targum", "0.1", "Dt", "narrower")},
+           ("targum", "0.1", "Dt", "narrower"), ("bhsa", "2021", "etpa", "close")},
     "tC": {("syrnt", "0.1", "ettaphal", "close"), ("targum", "0.1", "Ct", "narrower")},
     "Sh": {("bhsa", "2021", "shaf", "narrower"), ("syrnt", "0.1", "shaphel", "close")},
     "tSh": {("bhsa", "2021", "hsht", "close"), ("extrabiblical", "0.2", "hsht", "close"),
@@ -38,9 +38,15 @@ CASES = {
     "Cp": {("bhsa", "2021", "hof", "close"), ("extrabiblical", "0.2", "hof", "close")},
     "tDp": {("bhsa", "2021", "hotp", "close")},
     "NtD": {("bhsa", "2021", "nit", "close"), ("extrabiblical", "0.2", "nit", "close")},
-    "L": {("bhsa", "2021", "poel", "narrower")},
+    "L": {("bhsa", "2021", "poel", "narrower"), ("targum", "0.1", "PO", "close")},
     "Lp": {("bhsa", "2021", "poal", "close")},
-    "tL": {("bhsa", "2021", "htpo", "close")},
+    "tL": {("bhsa", "2021", "htpo", "close"), ("targum", "0.1", "POT", "close")},
+    "Q": {("targum", "0.1", "DD", "close")} | {
+        ("syrnt", "0.1", code, "narrower")
+        for code in ("paiel", "palpel", "pamel", "parel", "saphel", "taphel")},
+    "tQ": {("syrnt", "0.1", code, "narrower")
+           for code in ("estaphal", "ethaphal", "ethpaial", "ethpali", "ethpalpal",
+                        "ethpalpal2", "ethparal", "ethpaual")},
     # Polel, pilpel etc. have no homogeneous code in these corpora.
     "R": set(),
 }
@@ -75,13 +81,50 @@ class SemiticStemFamiliesTests(unittest.TestCase):
     def test_added_concepts_cite_literature_and_nitpael_is_under_td(self):
         text = VOCABULARY.read_text(encoding="utf-8")
         blocks = dict(re.findall(r"(?ms)^:(\w+) a skos:Concept ;(.*?) \.$", text))
-        for name in ("Sh", "tSh", "Gp", "Dp", "Cp", "tDp", "NtD", "L", "Lp", "tL", "R"):
+        for name in ("Sh", "tSh", "Gp", "Dp", "Cp", "tDp", "NtD", "L", "Lp", "tL", "R", "Q", "tQ"):
             with self.subTest(concept=name):
                 self.assertRegex(blocks[name],
                                  r'dcterms:bibliographicCitation "[^"]+, (p|pp)\. \d')
         self.assertNotIn("awaits a page-level citation", text)
         self.assertIn("skos:broader :tD ;", blocks["NtD"])
         self.assertNotIn(":NtD", text.split("skos:hasTopConcept", 1)[1].split(";", 1)[0])
+
+    def test_mixed_formations_have_both_parents_and_facets(self):
+        text = VOCABULARY.read_text(encoding="utf-8")
+        blocks = dict(re.findall(r"(?ms)^:(\w+) a skos:Concept ;(.*?) \.$", text))
+        parents = {name: set(re.findall(r":(\w+)", "".join(
+            re.findall(r"skos:broader ([^;]+);", body)))) for name, body in blocks.items()}
+        self.assertEqual(parents["tSh"], {"Sh", "tC"})
+        self.assertEqual(parents["tDp"], {"tD", "Dp"})
+        self.assertEqual(parents["tQ"], {"Q"})
+        members = {name: set(re.findall(r":(\w+)", body)) for name, body in re.findall(
+            r"(?ms)^:([\w-]+) a skos:Collection ;.*?skos:member ([^;.]+)", text)}
+        self.assertEqual(members, {
+            "t-stems": {"tG", "tD", "tC", "tSh", "tDp", "NtD", "tL", "tQ"},
+            "internal-passives": {"Gp", "Dp", "Cp", "tDp", "Lp"}})
+
+    def test_stem_relations_are_sourced_and_separate_from_the_hierarchy(self):
+        text = VOCABULARY.read_text(encoding="utf-8")
+        defined = set(re.findall(r"(?m)^:([\w-]+) a skos:Concept ;", text))
+        relations = dict(re.findall(r"(?ms)^:(rel-[\w-]+) a :StemRelation ;(.*?) \.$", text))
+        self.assertTrue(relations)
+        kinds = set()
+        for name, body in relations.items():
+            with self.subTest(relation=name):
+                ends = re.findall(r":(?:fromStem|toStem) :([\w-]+)", body)
+                self.assertEqual(len(ends), 2)
+                self.assertLessEqual(set(ends), defined)
+                kind, = re.findall(r":relationKind :([\w-]+)", body)
+                kinds.add(kind)
+                self.assertRegex(body, r":disputed (true|false) ;")
+                self.assertRegex(body, r'dcterms:bibliographicCitation "[^"]+, (pp?\. |§)\d')
+        self.assertEqual(kinds, {"kind-origin", "kind-function"})
+
+    def test_native_quadriradical_code_reaches_the_other_aramaic_corpus(self):
+        matches = MappingCatalog().find_correspondences(
+            "targum", "syrnt", node="word", feature="vs", value="DD",
+            source_version="0.1", target_version="0.1", include_approximate=True)
+        self.assertIn("paiel", {match.destination.value for match in matches})
 
     def test_correspondence_is_opt_in_and_does_not_cross_families(self):
         catalog = MappingCatalog()
@@ -116,10 +159,9 @@ class SemiticStemFamiliesTests(unittest.TestCase):
     def test_na_and_unreviewed_derivatives_remain_nonpositive(self):
         catalog = MappingCatalog()
         for corpus, version, values in (
-            ("bhsa", "2021", ("NA", "etpa", "tif")),
+            ("bhsa", "2021", ("NA", "tif")),
             ("extrabiblical", "0.2", ("NA", "peal", "pael", "etpe", "peil")),
-            ("syrnt", "0.1", ("NA", "ethaphal", "paiel", "palpel", "saphel")),
-            ("targum", "0.1", ("DD", "PO", "POT")),
+            ("syrnt", "0.1", ("NA",)),
         ):
             for value in values:
                 with self.subTest(corpus=corpus, value=value):
