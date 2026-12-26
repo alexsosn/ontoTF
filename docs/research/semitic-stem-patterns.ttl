@@ -16,8 +16,9 @@
 :scheme a skos:ConceptScheme ;
     skos:prefLabel "Comparative Semitic verbal stem-pattern families (ontoTF pilot)"@en ;
     skos:definition "Comparative categories for morphological affiliation, independent of contextual voice, valency, lexical meaning, and token identity."@en ;
-    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
-    dcterms:source <https://www.academia.edu/38625030/Syriac> ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 64-65" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), pp. 86-91" ] ;
     skos:hasTopConcept :G, :D, :C, :N, :L, :R, :Q ;
     skos:scopeNote "Hierarchy here follows form only. A formation that combines two markers has two broader concepts. Shared origin and similar function are stated separately, as :StemRelation resources about the stems of particular languages; they are not asserted by skos:broader or by sharing a concept."@en .
 
@@ -30,7 +31,9 @@
     skos:definition "Comparative family based on the morphologically basic verbal stem of a Semitic language, including explicitly source-identified realizations and derivatives of that family."@en ;
     skos:example "Hebrew qal; Aramaic peal; Arabic form I"@en ;
     skos:scopeNote "A native G-family label does not guarantee a surface form without affixes, an active voice, transitivity, or a particular meaning. Membership of a derivative requires separate source evidence. Do not equate G with a token-level voice category."@en ;
-    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 64" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 86" ] .
 
 :D a skos:Concept ;
     skos:inScheme :scheme ;
@@ -41,8 +44,9 @@
     skos:definition "Comparative family based on the Semitic verbal stem canonically marked by medial radical gemination in strong roots, including explicitly source-identified realizations and derivatives of that family."@en ;
     skos:example "Hebrew piel; Aramaic pael; Arabic form II"@en ;
     skos:scopeNote "This family does not require visible doubling in every written form or weak root. It does not assert intensive, causative, factitive, pluractional, or active meaning. The distinct t-stem formations and internal passives require separate source evidence."@en ;
-    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
-    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 64" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), pp. 86-87" ] .
 
 # C is defined by form. Its common name, causative stem, is not a claim of meaning.
 :C a skos:Concept ;
@@ -53,8 +57,9 @@
     skos:definition "Comparative family of verbal stems with a prefixed derivational formative h, glottal stop or a sibilant, conventionally called the causative stem; includes source-identified derivatives."@en ;
     skos:example "Hebrew hifil; Aramaic haphel and aphel; Arabic form IV"@en ;
     skos:scopeNote "A C-family annotation does not entail contextual causation, active voice or a particular valency. H, glottal-stop and Š stems are grouped by form and are not asserted to be one historical stem or to have one function."@en ;
-    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> ;
-    dcterms:source <https://www.academia.edu/38625030/Syriac> .
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 64" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 87" ] .
 
 :N a skos:Concept ;
     skos:inScheme :scheme ;
@@ -64,7 +69,9 @@
     skos:definition "Comparative family characterized by an n derivational formative of the verbal stem, including morphophonemic assimilation of that formative."@en ;
     skos:example "Hebrew nifal; Akkadian N; Arabic form VII"@en ;
     skos:scopeNote "Not equivalent to passive or middle voice, and not every stem with an n formative is admitted; combined n/t/D formations require separate assessment."@en ;
-    dcterms:source <https://www.routledge.com/The-Semitic-Languages/Huehnergard-Pat-El/p/book/9780429025563> .
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), p. 90" ] .
 
 :tG a skos:Concept ;
     skos:inScheme :scheme ;
@@ -75,8 +82,8 @@
     skos:definition "G-family verbal stem with a derivational t, prefixed or infixed, allowing language-specific morphophonemic changes."@en ;
     skos:example "Aramaic ethpeel; Ugaritic Gt; Arabic form VIII"@en ;
     skos:scopeNote "The position of t differs between languages and does not define a separate concept: Kogan and Kouwenberg both reconstruct an original prefix; Kouwenberg regards the prefixed Aramaic and Ethiopic forms of G as later formations on the model of the t-stem of D. No universal reflexive or passive meaning is asserted. Hebrew hitpaqed, without a doubled middle radical, may be a remnant of this formation. A surface t alone does not establish membership."@en ;
-    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
-    dcterms:source <https://www.assyrialivingarchive.org/articles/reference-aramaic/> ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ;
     dcterms:source
         [ dcterms:bibliographicCitation "Joüon and Muraoka, A Grammar of Biblical Hebrew (Pontificio Istituto Biblico, 2006), §53g, p. 147" ] ,
         [ dcterms:bibliographicCitation "Huehnergard, Hebrew as a Semitic Language, in Encyclopedia of Hebrew Language and Linguistics (Brill, 2013), p. 530" ] ;
@@ -93,8 +100,9 @@
     skos:definition "D-family verbal stem with a derivational t, prefixed or infixed, allowing language-specific morphophonemic changes."@en ;
     skos:example "Hebrew hitpael; Aramaic ethpaal; Arabic form V"@en ;
     skos:scopeNote "The position of t differs between languages and does not define a separate concept. Distinct from the internally vocalized passive Dp. Neither reflexivity nor reciprocal meaning follows from family membership."@en ;
-    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
-    dcterms:source <https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/54._Hithpa%CA%BF%C4%93l> .
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ,
+        [ dcterms:bibliographicCitation "Kogan, Семитские языки, in Языки мира: Семитские языки. Аккадский язык. Северозападносемитские языки (Academia, 2009), pp. 88-89" ] .
 
 :tC a skos:Concept ;
     skos:inScheme :scheme ;
@@ -105,8 +113,8 @@
     skos:definition "C-family verbal stem with a derivational t, prefixed or infixed, allowing assimilation, metathesis and language-specific realizations of the causative formative."@en ;
     skos:example "Aramaic ettaphal; Arabic form X"@en ;
     skos:scopeNote "Not a general passive or reflexive of any causative verb. Forms with a sibilant are in the narrower concept tSh. In hollow roots Syriac ettaphal also supplants ethpeel, so membership by form does not show derivation from C."@en ;
-    dcterms:source <https://www.academia.edu/38609344/2019_The_Semitic_Languages_2nd_ed> ;
-    dcterms:source <https://www.academia.edu/38625030/Syriac> ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 65" ] ;
     dcterms:source
         [ dcterms:bibliographicCitation "Kouwenberg, The Akkadian Verb and Its Semitic Background (Eisenbrauns, 2010), p. 412" ] ,
         [ dcterms:bibliographicCitation "Nöldeke, Compendious Syriac Grammar, trans. Crichton (Williams and Norgate, 1904), §177, p. 125" ] ,

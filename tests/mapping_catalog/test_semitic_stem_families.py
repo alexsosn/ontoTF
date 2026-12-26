@@ -78,14 +78,15 @@ class SemiticStemFamiliesTests(unittest.TestCase):
         self.assertEqual(set(re.findall(r"(?m)^:(\w+) a skos:Concept ;", text)),
                          set(CASES))
 
-    def test_added_concepts_cite_literature_and_nitpael_is_under_td(self):
+    def test_all_concepts_cite_literature_and_nitpael_is_under_td(self):
         text = VOCABULARY.read_text(encoding="utf-8")
         blocks = dict(re.findall(r"(?ms)^:(\w+) a skos:Concept ;(.*?) \.$", text))
-        for name in ("Sh", "tSh", "Gp", "Dp", "Cp", "tDp", "NtD", "L", "Lp", "tL", "R", "Q", "tQ"):
+        for name in CASES:
             with self.subTest(concept=name):
                 self.assertRegex(blocks[name],
                                  r'dcterms:bibliographicCitation "[^"]+, (p|pp)\. \d')
         self.assertNotIn("awaits a page-level citation", text)
+        self.assertNotIn("dcterms:source <", text)
         self.assertIn("skos:broader :tD ;", blocks["NtD"])
         self.assertNotIn(":NtD", text.split("skos:hasTopConcept", 1)[1].split(";", 1)[0])
 
