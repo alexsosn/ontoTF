@@ -1,10 +1,10 @@
 # ontoTF
 
-[![Cite this repository](https://img.shields.io/badge/cite-this%20repository-blue)](CITATION.cff)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665240.svg)](https://doi.org/10.5281/zenodo.25665240)
 
 [Mapping progress dashboard](https://alexsosn.github.io/ontoTF/) (development XML catalog; available after Pages deployment). The tracker reports distinct versioned selectors, exact/qualified/nonpositive dispositions, corpus × ontology counts and schema denominators from pinned source inventories. Schema coverage means at least one positive mapping, not exhaustive value coverage. The historical P-004 work plan is displayed separately. See [tracker build and deployment](scripts/pages/README.md).
 
-ontoTF is a Python semantic interoperability layer for Text-Fabric and Context-Fabric corpora. The **0.2.0rc1 prerelease** ships the XML mapping catalog, evidence-bearing category lookup and exact selectors for already-loaded corpora. [PyPI package](https://pypi.org/project/ontotf/0.2.0rc1/) · [GitHub prerelease](https://github.com/alexsosn/ontoTF/releases/tag/v0.2.0rc1) · [Verification](docs/releases/v0.2.0rc1.md)
+ontoTF is a Python semantic interoperability layer for Text-Fabric and Context-Fabric corpora. The **0.2.0rc2 prerelease** ships the XML mapping catalog, evidence-bearing category lookup and exact selectors for already-loaded corpora. [PyPI package](https://pypi.org/project/ontotf/0.2.0rc2/) · [GitHub prerelease](https://github.com/alexsosn/ontoTF/releases/tag/v0.2.0rc2) · [Verification](docs/releases/v0.2.0rc2.md)
 
 The [researcher-first XML contract](docs/architecture/researcher-first-xml-contract.xml) and [removal plan](docs/architecture/researcher-first-removal-plan.xml) describe the transition from the earlier batch-release design. The XML catalog discovers corpora from the mapping files. New contributions edit the corpus file at `src/ontotf/mappings/<corpus>.xml`.
 
@@ -29,7 +29,7 @@ Public library APIs include source and cross-artifact validation (`validate_sema
 
 ## Versioned linguistic profiles
 
-Version 0.1.1 shipped the original Noun profiles. The 0.2.0rc1 prerelease also includes separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions.
+Version 0.1.1 shipped the original Noun profiles. The 0.2.0 prereleases also include separately versioned **0.2.0 linguistic profiles** for the same pinned BHSA, Syriac, and ExtraBiblical corpus revisions.
 
 The expanded exact semantic atoms are OLiA `ProperNoun`, `Masculine`, `Feminine`, `Singular`, `Plural`, and `Dual`, while retaining broad `Noun`. Load them with `load_production_linguistic_bundles()` (or the singular-corpus loader) rather than the compatibility `load_production_noun_bundle(s)` APIs, which intentionally remain bound to profile 0.1.0.
 
@@ -162,15 +162,15 @@ category discovery, negative native-only categories and wrong-version rejection.
 To repeat the semantic portion with independently acquired pinned files:
 
 ```bash
-python -m pip install 'ontotf==0.2.0rc1' 'text-fabric==13.1.1'
+python -m pip install 'ontotf==0.2.0rc2' 'text-fabric==13.1.1'
 python scripts/acceptance/real_extrabiblical.py --tf-dir /path/to/extrabiblical/tf/0.2
 ```
 
 This is one full **real source TF corpus slice**, not real multi-corpus token
-alignment or a test of all nine upstream corpora. The script's source-version
+alignment or a test of all ten upstream corpora. The script's source-version
 argument and expected counts are not proof that arbitrary local bytes come from
 that revision; CI uses commit-pinned download paths. The same check passed
-after a fresh install from PyPI. [Release verification](docs/releases/v0.2.0rc1.md)
+after a fresh install from PyPI. [Release verification](docs/releases/v0.2.0rc2.md)
 
 ## Agent access
 
@@ -181,7 +181,7 @@ The optional [ontoTF MCP server](docs/agent-mcp.md) exposes the installed XML ca
 Use Python 3.12 or newer. CI tests Python 3.12–3.15. Install the prerelease from PyPI:
 
 ```sh
-python -m pip install 'ontotf==0.2.0rc1'
+python -m pip install 'ontotf==0.2.0rc2'
 ```
 
 For development, install from a checkout:
@@ -276,6 +276,6 @@ The foundation also provides strict JSON/YAML source loading, JSON Schema contra
 
 ## Citing ontoTF
 
-To cite ontoTF, use **Cite this repository** on GitHub, which reads [CITATION.cff](CITATION.cff). Also record the ontoTF version you used.
+To cite ontoTF, use **Cite this repository** on GitHub, which reads [CITATION.cff](CITATION.cff). Its DOI, [10.5281/zenodo.25665240](https://doi.org/10.5281/zenodo.25665240), always leads to the latest release. To cite the exact version you used, take its DOI from the Zenodo page; for ontoTF 0.2.0rc2 it is [10.5281/zenodo.25665241](https://doi.org/10.5281/zenodo.25665241).
 
 Cite your sources separately: the corpus and its version, and the ontology whose categories you used. The bundled OLiA ontology is third-party data under CC BY 3.0.

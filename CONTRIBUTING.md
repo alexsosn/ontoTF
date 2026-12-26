@@ -1,6 +1,6 @@
 # Contributing to ontoTF
 
-Read the [XML contract](docs/architecture/researcher-first-xml-contract.xml) and [removal plan](docs/architecture/researcher-first-removal-plan.xml) before contributing to the mapping catalog. Use a current checkout to test your edits. Researchers can install the published catalog from [PyPI](https://pypi.org/project/ontotf/0.2.0rc1/).
+Read the [XML contract](docs/architecture/researcher-first-xml-contract.xml) and [removal plan](docs/architecture/researcher-first-removal-plan.xml) before contributing to the mapping catalog. Use a current checkout to test your edits. Researchers can install the published catalog from [PyPI](https://pypi.org/project/ontotf/0.2.0rc2/).
 
 ## Mapping contribution (current development workflow)
 

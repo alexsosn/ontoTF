@@ -5,7 +5,7 @@ The optional read-only local stdio MCP server exposes the installed XML catalog.
 Install the prerelease with the MCP extra:
 
 ```sh
-python -m pip install 'ontotf[mcp]==0.2.0rc1'
+python -m pip install 'ontotf[mcp]==0.2.0rc2'
 ontotf-mcp
 ```
 
