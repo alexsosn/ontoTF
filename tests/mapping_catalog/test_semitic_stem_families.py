@@ -4,7 +4,7 @@ import unittest
 from ontotf.xml_mappings import MappingCatalog, MappingError, resolve_nodes
 
 
-NS = "https://raw.githubusercontent.com/alexsosn/ontoTF/main/docs/research/semitic-stem-patterns.ttl#"
+NS = "https://w3id.org/ontotf/semitic-stems#"
 CASES = {
     "G": {("bhsa", "2021", "qal"), ("bhsa", "2021", "peal"),
           ("extrabiblical", "0.2", "qal"), ("syrnt", "0.1", "peal"),

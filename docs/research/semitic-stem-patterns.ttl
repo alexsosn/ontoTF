@@ -1,6 +1,6 @@
 # Comparative morphological concept scheme for the ontoTF pilot (issue #458).
 # This file is authored vocabulary, not a second corpus mapping ledger.
-@prefix : <https://raw.githubusercontent.com/alexsosn/ontoTF/main/docs/research/semitic-stem-patterns.ttl#> .
+@prefix : <https://w3id.org/ontotf/semitic-stems#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
