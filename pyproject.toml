@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ontotf"
-version = "0.2.0rc1"
+version = "0.2.0rc2"
 description = "Ontological layer for Text-Fabric corpora"
 readme = "docs/releases/pypi.md"
 requires-python = ">=3.12"
