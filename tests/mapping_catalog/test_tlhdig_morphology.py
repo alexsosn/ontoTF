@@ -12,17 +12,19 @@ EXACT = {"ADV":"Adverb", "POSP":"Postposition", "CNJ":"Conjunction",
          "INS":"InstrumentalCase", "ALL":"AllativeCase"}
 QUALIFIED = {
     "2SG.IMP": {"Second":"narrower", "Singular":"narrower",
-                 "ImperativeVerb":"narrower", "ImperativeMood":"narrower"},
-    "3SG.PRS": {"Third":"narrower", "Singular":"narrower", "Present":"close"},
+                 "ImperativeVerb":"narrower", "ImperativeMood":"narrower",
+                 "FiniteVerb":"narrower"},
+    "3SG.PRS": {"Third":"narrower", "Singular":"narrower", "Present":"close",
+                "FiniteVerb":"narrower"},
     "3SG.PRS.MP": {"Third":"narrower", "Singular":"narrower", "Present":"close",
-                   "MediopassiveVoice":"close"},
+                   "MediopassiveVoice":"close", "FiniteVerb":"narrower"},
     "D/L.SG": {"Singular":"narrower"},
     "ACC.SG.C": {"Accusative":"narrower", "Singular":"narrower", "CommonGender":"close"},
     "PTCP.NOM.SG.C": {"Participle":"narrower", "Nominative":"narrower",
                       "Singular":"narrower", "CommonGender":"close"},
     "GEN.SG": {"GenitiveCase":"narrower", "Singular":"narrower"},
 }
-NATIVE = ("NEG", "PREV", "STF", "{ a → 3SG.PRS} { b → 2SG.IMP}",
+NATIVE = ("PREV", "STF", "{ a → 3SG.PRS} { b → 2SG.IMP}",
           "{ a → …:ABL} { b → …:INS}",
           "{ a → GEN.SG} { b → GEN.PL} { c → D/L.PL}")
 
@@ -37,7 +39,9 @@ class TLHdigMorphologyTests(unittest.TestCase):
     def test_exact_single_labels(self):
         for value, cls in EXACT.items():
             with self.subTest(value=value):
-                row, = self.rows(value)
+                row, *more = self.rows(value)
+                self.assertEqual([(r.relation, r.target) for r in more],
+                                 [("narrower", OLIA + "Numeral")] if value == "QUANcar" else [])
                 self.assertEqual((row.relation, row.target), ("exact", OLIA + cls))
                 self.assertIn(PIN, row.evidence)
                 self.assertEqual(row.corpus_version, VERSION)
@@ -93,9 +97,9 @@ class TLHdigMorphologyTests(unittest.TestCase):
         rows = [r for r in self.catalog.load(CORPUS) if r.kind == "value"
                 and r.node == "analysis" and r.feature == "morph"]
         self.assertEqual({r.value for r in rows if r.value in expected}, set(expected))
-        self.assertEqual(len([r for r in rows if r.value in expected]), 121)
+        self.assertEqual(len([r for r in rows if r.value in expected]), 144)
         self.assertTrue(all(r.corpus_version == VERSION and PIN in r.evidence for r in rows))
-        self.assertEqual(sum(r.relation == "exact" for r in rows), 7)
+        self.assertEqual(sum(r.relation == "exact" for r in rows), 8)
 
     def test_second_batch_common_alternative_properties_only(self):
         cases = {
@@ -103,8 +107,9 @@ class TLHdigMorphologyTests(unittest.TestCase):
             "{ a → PTCP.NOM.PL.N} { b → PTCP.ACC.PL.N} { c → PTCP.STF}": {"Participle": "narrower"},
             "{ a → NOM.COLL.C} { b → ACC.COLL.C}": {"CommonGender": "close"},
             "{ a → NOM.PL.C} { b → ACC.PL.C}": {"Plural": "narrower", "CommonGender": "close"},
-            "{ a → 2SG.PST} { b → 3SG.PST}": {"Singular": "narrower", "Past": "close"},
-            "{ a → 3SG.PRS} { b → 3SG.PST} { c → 3PL.PRS}": {"Third": "narrower"},
+            "{ a → 2SG.PST} { b → 3SG.PST}": {"Singular": "narrower", "Past": "close",
+                                                "FiniteVerb": "narrower"},
+            "{ a → 3SG.PRS} { b → 3SG.PST} { c → 3PL.PRS}": {"Third": "narrower", "FiniteVerb": "narrower"},
         }
         for value, expected in cases.items():
             with self.subTest(value=value):

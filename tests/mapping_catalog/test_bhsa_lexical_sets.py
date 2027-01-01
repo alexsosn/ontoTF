@@ -30,6 +30,11 @@ class BHSAObservedLexicalSetTests(unittest.TestCase):
             for code in OBSERVED:
                 with self.subTest(node=node, value=code):
                     m = c.map_native("bhsa", node=node, feature="ls", value=code)
+                    if code in ("card", "ordn"):
+                        # Both are also kinds of the general Numeral.
+                        extra, = [r for r in m if r.target == OLIA + "Numeral"]
+                        self.assertEqual(extra.relation, "narrower")
+                        m = tuple(r for r in m if r != extra)
                     self.assertEqual(len(m), 1)
                     row = m[0]
                     self.assertIn(PIN, row.evidence)

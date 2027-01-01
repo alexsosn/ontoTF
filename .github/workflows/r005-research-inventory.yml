@@ -218,9 +218,9 @@ jobs:
             edge_values: ""
           - id: cuc
             repo: DT-UCPH/cuc
-            pin: ad69400f5446e1c8217af01659c7c10ab00c015b
-            version: "0.2.8"
-            values: "side emen cert cont language sign usign trailer_emen"
+            pin: 4ae4c9312a161e938c9173c718d359d84721ca8c
+            version: "0.4.0"
+            values: "boundary_kind cert cont emen language line_mark line_mark_cert numbering sign sign_source source_edition surface surface_cert synthetic tablet_language trailer_emen type usign"
             edge_values: ""
           - id: pseudepigrapha
             repo: alexsosn/Pseudepigrapha-TF
@@ -472,7 +472,7 @@ jobs:
                    "glosses": sorted(glosses[k])} for k in labels}, sort_keys=True))
           PY
       - name: Execute current version mappings on loaded TF
-        if: matrix.id == 'syriac' || matrix.id == 'pseudepigrapha'
+        if: matrix.id == 'syriac' || matrix.id == 'pseudepigrapha' || matrix.id == 'cuc'
         env:
           ID: ${{ matrix.id }}
           VERSION: ${{ matrix.version }}
@@ -491,8 +491,27 @@ jobs:
               assert len(resolve_nodes(api, row, corpus_version=version)) == 119855
               row, = c.map_native(corpus, kind="node", node="word", feature="g_cons_utf8", corpus_version=version)
               assert len(resolve_nodes(api, row, corpus_version=version)) == 406610
-              row, = c.map_native(corpus, node="word", feature="ls", value="demo", corpus_version=version)
-              assert row.relation == "narrower"
+              row, = c.map_native(corpus, node="word", feature="sp", value="nega", corpus_version=version)
+              assert len(resolve_nodes(api, row, corpus_version=version)) == 7318
+              rows = c.map_native(corpus, node="word", feature="ls", value="demo", corpus_version=version)
+              assert {r.relation for r in rows} == {"narrower", "close"}
+              row = rows[0]
+          elif corpus == "cuc":
+              letter = "http://purl.org/olia/olia.owl#Letter"
+              rows = [r for r in c.find_by_target(letter, corpus=corpus) if r.corpus_version == version]
+              by_feature = {}
+              for r in rows:
+                  by_feature.setdefault(r.feature, []).extend(resolve_nodes(api, r, corpus_version=version))
+              # The source's own type and the per-letter selectors pick the same slots.
+              assert len(by_feature["type"]) == 83154
+              assert sorted(by_feature["sign"]) == sorted(by_feature["type"])
+              assert set(by_feature["usign"]) < set(by_feature["type"])
+              row, = [r for r in c.map_native(corpus, kind="node", node="word", feature="g_cons", corpus_version=version) if r.relation == "exact"]
+              tokens = resolve_nodes(api, row, corpus_version=version)
+              assert len(tokens) == 31823
+              assert {api.F.type.v(n) for n in tokens} == {"lexical", "unreadable", "logogram"}
+              row, = c.map_native(corpus, node="sign", feature="sign", value="A", corpus_version=version)
+              assert row.relation == "native-only"
           else:
               row, = c.map_native(corpus, kind="node", node="word", feature="g_word_utf8", corpus_version=version)
               assert len(resolve_nodes(api, row, corpus_version=version)) == 920460

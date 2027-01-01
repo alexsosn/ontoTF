@@ -7,8 +7,9 @@ from ontotf.xml_mappings import MappingCatalog, MappingError, resolve_nodes
 
 OLIA = "http://purl.org/olia/olia.owl#StatusConstructus"
 PIN = "9a56288e6777bad6328856acf055c780e65dd5d9"
-EXPECTED = {"a": ("native-only", None), "c": ("exact", OLIA),
-            "e": ("native-only", None), "NA": ("native-only", None)}
+FORMS = "https://w3id.org/ontotf/semitic-inflection#"
+EXPECTED = {"a": ("close", FORMS + "AbsoluteState"), "c": ("exact", OLIA),
+            "e": ("close", FORMS + "EmphaticState"), "NA": ("native-only", None)}
 
 
 class ExtraBiblicalConstructStateTests(unittest.TestCase):
@@ -65,16 +66,20 @@ class ExtraBiblicalConstructStateTests(unittest.TestCase):
             "extrabiblical", kind="entity", node="word", feature="st",
             value="c"), ())
 
-    def test_unknown_absolute_and_emphatic_do_not_forge_equivalences(self):
+    def test_absolute_and_emphatic_never_join_exactly_or_as_construct(self):
         cat = MappingCatalog()
-        for value in ("NA", "a", "e"):
-            with self.subTest(value=value):
-                self.assertEqual(cat.find_correspondences(
-                    "extrabiblical", "bhsa", node="word", feature="st",
-                    value=value, include_approximate=True), ())
-                self.assertEqual(cat.find_correspondences(
-                    "extrabiblical", "syriac", node="word", feature="st",
-                    value=value, include_approximate=True, target_version="0.9"), ())
+        for value, code in (("NA", {}), ("a", {"bhsa": "a", "syriac": "abs"}),
+                            ("e", {"bhsa": "e", "syriac": "emph"})):
+            for corpus, version in (("bhsa", None), ("syriac", "0.9")):
+                with self.subTest(value=value, corpus=corpus):
+                    query = dict(node="word", feature="st", value=value,
+                                 target_version=version)
+                    self.assertEqual(cat.find_correspondences(
+                        "extrabiblical", corpus, **query), ())
+                    self.assertEqual(
+                        [m.destination.value for m in cat.find_correspondences(
+                            "extrabiblical", corpus, include_approximate=True, **query)],
+                        [code[corpus]] if code else [])
 
     def test_execute_exact_native_selector_with_version_guard(self):
         cat = MappingCatalog()

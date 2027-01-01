@@ -28,6 +28,13 @@ EXACT = {
 }
 VALUES = set(EXACT) | {"prps"}
 
+# Qualified classes held beside the general one.
+ALSO = {
+    "prps": {("narrower", "Pronoun"), ("narrower", "PersReflPronoun")},
+    "subs": {("close", "CommonNoun")},
+    "inrg": {("related", "InterrogativeAdverb")},
+}
+
 
 class BHSALexemePartOfSpeechTests(unittest.TestCase):
     def test_pinned_feature_exists_on_both_source_node_types(self):
@@ -50,16 +57,15 @@ class BHSALexemePartOfSpeechTests(unittest.TestCase):
         catalog = MappingCatalog()
         rows = [r for r in catalog.load("bhsa")
                 if r.kind == "value" and r.node == "lex" and r.feature == "sp"]
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 18)
         self.assertEqual({r.value for r in rows}, VALUES)
         for value in VALUES:
             with self.subTest(code=value):
                 mappings = catalog.map_native(
                     "bhsa", node="lex", feature="sp", value=value,
                     corpus_version="2021")
-                expected = ({("exact", OLIA + name) for name in EXACT[value]}
-                            if value in EXACT else
-                            {("narrower", OLIA + "Pronoun")})
+                expected = {("exact", OLIA + name) for name in EXACT.get(value, ())}
+                expected |= {(rel, OLIA + name) for rel, name in ALSO.get(value, ())}
                 self.assertEqual({(r.relation, r.target) for r in mappings},
                                  expected)
                 self.assertTrue(all(r.corpus_version == "2021"
@@ -116,8 +122,10 @@ class BHSALexemePartOfSpeechTests(unittest.TestCase):
         for corpus, kind in (("bhsa", "lex"), ("bhsa", "word"),
                              ("extrabiblical", "word")):
             with self.subTest(corpus=corpus, node=kind):
-                row, = catalog.map_native(
+                rows = catalog.map_native(
                     corpus, node=kind, feature="sp", value="prps")
+                self.assertEqual({(r.relation, r.target.removeprefix(OLIA)) for r in rows}, ALSO["prps"])
+                row, = [r for r in rows if r.target == OLIA + "Pronoun"]
                 self.assertEqual((row.relation, row.target),
                                  ("narrower", OLIA + "Pronoun"))
                 self.assertIn(BHSA_PIN if corpus == "bhsa" else EXTRA_PIN,
@@ -172,10 +180,10 @@ class BHSALexemePartOfSpeechTests(unittest.TestCase):
         with self.assertRaisesRegex(MappingError, "loaded corpus version"):
             resolve_nodes(API(), exact, corpus_version="2025")
         # Qualified crosswalk discovery never silently executes as exact.
-        personal, = catalog.map_native(
-            "bhsa", node="lex", feature="sp", value="prps")
-        with self.assertRaisesRegex(MappingError, "exact"):
-            resolve_nodes(API(), personal, corpus_version="2021")
+        for personal in catalog.map_native(
+                "bhsa", node="lex", feature="sp", value="prps"):
+            with self.assertRaisesRegex(MappingError, "exact"):
+                resolve_nodes(API(), personal, corpus_version="2021")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,14 @@ QUALIFIED = {
     },
 }
 
+# Further classes of the same selector, beside the one listed above.
+ALSO = {
+    "extrabiblical": {"card": ("narrower", "Numeral"), "ordn": ("narrower", "Numeral")},
+    "syriac": {"card": ("narrower", "Numeral"), "ordn": ("narrower", "Numeral"),
+               "demo": ("close", "DemonstrativePronoun"),
+               "prin": ("close", "InterrogativePronoun")},
+}
+
 
 class ETCBCObservedLexicalSetsTests(unittest.TestCase):
     def test_complete_pinned_observed_domain_with_source_specific_semantics(self):
@@ -58,21 +66,23 @@ class ETCBCObservedLexicalSetsTests(unittest.TestCase):
             rows = [r for r in catalog.load(corpus)
                     if r.kind == "value" and r.node == "word"
                     and r.feature == "ls" and r.corpus_version == version]
-            self.assertEqual(len(rows), len(OBSERVED[corpus]))
+            self.assertEqual(len(rows), len(OBSERVED[corpus]) + len(ALSO[corpus]))
             self.assertEqual({r.value for r in rows}, OBSERVED[corpus])
             for value in OBSERVED[corpus]:
                 with self.subTest(corpus=corpus, code=value):
                     m = catalog.map_native(
                         corpus, node="word", feature="ls", value=value, corpus_version=version
                     )
-                    self.assertEqual(len(m), 1)
-                    self.assertIn(PIN[corpus], m[0].evidence)
+                    self.assertTrue(all(PIN[corpus] in r.evidence for r in m))
                     cls = EXACT[corpus].get(value)
                     parent = QUALIFIED.get(corpus, {}).get(value)
                     expected = (("exact", OLIA + cls) if cls
                                 else ("narrower", OLIA + parent) if parent
                                 else ("native-only", None))
-                    self.assertEqual((m[0].relation, m[0].target), expected)
+                    also = ALSO[corpus].get(value)
+                    self.assertEqual(
+                        {(r.relation, r.target) for r in m},
+                        {expected} | ({(also[0], OLIA + also[1])} if also else set()))
 
     def test_positive_cross_language_category_not_word_identity(self):
         catalog = MappingCatalog()
@@ -107,10 +117,10 @@ class ETCBCObservedLexicalSetsTests(unittest.TestCase):
                      else {"gntl": "Adjective"})
             for code, target in codes.items():
                 with self.subTest(corpus=corpus, code=code):
-                    row, = catalog.map_native(
+                    row, = [r for r in catalog.map_native(
                         corpus, node="word", feature="ls", value=code,
                         corpus_version=version,
-                    )
+                    ) if r.target == OLIA + target]
                     self.assertEqual(
                         (row.relation, row.target), ("narrower", OLIA + target),
                     )
@@ -125,10 +135,11 @@ class ETCBCObservedLexicalSetsTests(unittest.TestCase):
                         resolve_nodes(object(), row, corpus_version=version)
         # 'demo' includes XDD> 'each other' (9 occurrences); never pretend
         # all 3,575 native demo annotations are demonstrative pronouns.
-        row, = catalog.map_native(
+        demo = catalog.map_native(
             "syriac", corpus_version="0.9", node="word", feature="ls", value="demo",
         )
-        self.assertNotEqual(row.target, OLIA + "DemonstrativePronoun")
+        self.assertEqual({r.relation for r in demo
+                          if r.target == OLIA + "DemonstrativePronoun"}, {"close"})
         # OLiA explicitly distinguishes the broad personal/reflexive
         # category from its narrower irreflexive PersonalPronoun.
         pers, = catalog.map_native(

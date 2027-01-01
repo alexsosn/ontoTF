@@ -47,7 +47,8 @@ async def run():
             assert "bb0eaa7" in match["destination"]["evidence"], match
             negative = await call(session, "ontotf_correspondences", {
                 **arguments, "source_corpus": "syriac", "source_version": "0.9",
-                "target_corpus": "bhsa", "target_version": "2021", "value": "inrg",
+                "target_corpus": "bhsa", "target_version": "2021",
+                "feature": "ls", "value": "focp",
             })
             assert negative["total"] == 0, negative
             assert negative["source_mappings"][0]["relation"] == "native-only", negative

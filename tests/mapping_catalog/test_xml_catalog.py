@@ -45,7 +45,7 @@ class XMLMappingContractTests(unittest.TestCase):
         self.assertTrue(any(r.target.endswith("#ProperNoun")
                             and r.destination.feature == "ls"
                             and r.destination.value == "prop" for r in proper))
-        self.assertEqual(map_native("syriac", corpus_version="0.9", node="word", feature="sp", value="inrg")[0].relation, "native-only")
+        self.assertEqual(map_native("syriac", corpus_version="0.9", node="word", feature="sp", value="inrg")[0].relation, "close")
         self.assertFalse(find_correspondences("syriac", "bhsa", node="word", feature="sp", value="inrg", source_version="0.9"))
         construct = find_correspondences(
             "bhsa", "syriac", node="word", feature="st", value="c", target_version="0.9")
@@ -76,7 +76,7 @@ class XMLMappingContractTests(unittest.TestCase):
     def test_bhsa_nonfinite_verbal_forms_share_only_general_olia_categories(self):
         # ETCBC/bhsa@4db00e2 docs/features/vt.md calls infa/infc
         # infinitives and ptca/ptcp participles. The subtype survives in
-        # the returned native selector; no subtype/tense/voice is fabricated.
+        # the returned native selector. Only ptcp is called passive there.
         target_base = "http://purl.org/olia/olia.owl#"
         source_forms = {
             "infa": "Infinitive", "infc": "Infinitive",
@@ -87,7 +87,8 @@ class XMLMappingContractTests(unittest.TestCase):
                 rows = map_native("bhsa", node="word", feature="vt", value=value)
                 self.assertEqual(
                     [(row.relation, row.target) for row in rows],
-                    [("exact", target_base + concept)],
+                    [("exact", target_base + concept)]
+                    + ([("narrower", target_base + "PassiveVoice")] if value == "ptcp" else []),
                 )
                 matches = find_correspondences(
                     "bhsa", "syriac", node="word", feature="vt", value=value,
@@ -111,11 +112,13 @@ class XMLMappingContractTests(unittest.TestCase):
             )
         # No reinterpretation of Biblical Hebrew finite forms as modern
         # tense or aspect categories.
-        for native in ("perf", "impf", "wayq"):
+        forms = "https://w3id.org/ontotf/semitic-inflection#"
+        for native, form in (("perf", "SuffixConjugation"), ("impf", "PrefixConjugation"),
+                             ("wayq", "ConsecutivePreterite")):
             self.assertEqual(
                 [(row.relation, row.target) for row in
                  map_native("bhsa", node="word", feature="vt", value=native)],
-                [("native-only", None)],
+                [("narrower", target_base + "FiniteVerb"), ("narrower", forms + form)],
             )
             self.assertEqual(
                 find_correspondences(
@@ -512,10 +515,11 @@ class XMLMappingContractTests(unittest.TestCase):
                     "tlhdig-tf", node="analysis",
                     feature="pos", value=code
                 )
-                self.assertEqual(len(rows), 1)
+                base = "http://purl.org/olia/olia.owl#"
                 self.assertEqual(
-                    (rows[0].relation, rows[0].target),
-                    ("exact", "http://purl.org/olia/olia.owl#" + name)
+                    [(r.relation, r.target) for r in rows],
+                    [("exact", base + name)]
+                    + ([] if code == "QUANmul" else [("narrower", base + "Numeral")])
                 )
                 self.assertTrue(rows[0].evidence)
 
@@ -544,7 +548,7 @@ class XMLMappingContractTests(unittest.TestCase):
             ),
             ()
         )
-        for code in ("ADV POSP PREV", "POSP ADV PREV", "PREV", "NEG"):
+        for code in ("ADV POSP PREV", "POSP ADV PREV", "PREV"):
             self.assertEqual(
                 [r.relation for r in catalog.map_native(
                     "tlhdig-tf", node="analysis", feature="pos", value=code
@@ -651,6 +655,8 @@ class XMLMappingContractTests(unittest.TestCase):
             ("ls", "card"): "CardinalNumber",
             ("ls", "ordn"): "OrdinalNumber",
         }
+        also = {"impv": "FiniteVerb", "ptcp": "PassiveVoice",
+                "card": "Numeral", "ordn": "Numeral"}
         for (feature, value), cls in candidates.items():
             with self.subTest(feature=feature, value=value):
                 rows = catalog.map_native(
@@ -659,7 +665,8 @@ class XMLMappingContractTests(unittest.TestCase):
                 )
                 self.assertEqual(
                     [(r.relation, r.target) for r in rows],
-                    [("exact", base + cls)],
+                    [("exact", base + cls)]
+                    + ([("narrower", base + also[value])] if value in also else []),
                 )
         for value in ("NA", "perf", "impf", "wayq"):
             with self.subTest(conservative=value):
@@ -668,7 +675,8 @@ class XMLMappingContractTests(unittest.TestCase):
                         "extrabiblical", node="word",
                         feature="vt", value=value
                     )],
-                    ["native-only"],
+                    # Finiteness and form only: no tense or aspect class.
+                    ["native-only"] if value == "NA" else ["narrower", "narrower"],
                 )
         self.assertEqual(
             {(r.destination.corpus, r.destination.feature,

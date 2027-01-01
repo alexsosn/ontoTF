@@ -21,6 +21,9 @@ TARGETS = {
 }
 for name in ("CN", "LN", "MN", "ON", "QN", "WN"):
     TARGETS[name] = ("narrower", "ProperNoun")
+# A second, close class on tags whose first class is checked above or elsewhere.
+ALSO = {"N": "CommonNoun", "GN": "PlaceNoun", "SN": "PlaceNoun", "WN": "PlaceNoun", "QN": "PlaceNoun"}
+
 
 class OraccCompletePosTests(unittest.TestCase):
     def test_actual_observed_domains_have_one_disposition_each(self):
@@ -36,6 +39,10 @@ class OraccCompletePosTests(unittest.TestCase):
                     self.assertEqual(scope["value_domain"], "complete_observed")
                     rows = [r for r in catalog.load(CORPUS) if r.kind == "value"
                             and r.node == node and r.feature == feature]
+                    also = {(r.value, r.relation, r.target) for r in rows
+                            if r.target in (BASE + "CommonNoun", BASE + "PlaceNoun")}
+                    self.assertEqual(also, {(v, "close", BASE + t) for v, t in ALSO.items()})
+                    rows = [r for r in rows if (r.value, r.relation, r.target) not in also]
                     self.assertEqual(len(rows), len(scope["values"]))
                     self.assertEqual({r.value for r in rows}, set(scope["values"]))
                     for row in rows:

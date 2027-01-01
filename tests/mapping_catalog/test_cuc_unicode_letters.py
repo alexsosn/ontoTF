@@ -57,7 +57,7 @@ class CUCUgariticUnicodeLetterTests(unittest.TestCase):
         catalog = MappingCatalog()
         rows = [r for r in catalog.load("cuc")
                 if r.kind == "value" and r.node == "sign"
-                and r.feature == "usign"]
+                and r.feature == "usign" and r.corpus_version == VERSION]
         # One source whitespace value is intentionally absent because the
         # XML selector validator forbids whitespace-only native values.
         self.assertEqual(len(rows), 65)
@@ -92,8 +92,8 @@ class CUCUgariticUnicodeLetterTests(unittest.TestCase):
 
     def test_both_scripts_are_orthographic_categories_not_sign_identities(self):
         catalog = MappingCatalog()
-        grouped = catalog.find_by_target(
-            OLIA_LETTER, corpus="cuc", kind="value")
+        grouped = [r for r in catalog.find_by_target(
+            OLIA_LETTER, corpus="cuc", kind="value") if r.corpus_version == VERSION]
         self.assertEqual(len(grouped), 60)
         self.assertEqual(
             {feature: sum(row.feature == feature for row in grouped)
@@ -107,11 +107,12 @@ class CUCUgariticUnicodeLetterTests(unittest.TestCase):
             value=LETTERS[0]), ())
         self.assertEqual(catalog.find_correspondences(
             "cuc", "bhsa", node="sign", feature="usign",
-            value=LETTERS[0]), ())
+            value=LETTERS[0], source_version=VERSION), ())
 
     def test_exact_unicode_letter_selects_sign_nodes_only(self):
         mapping, = (m for m in MappingCatalog().map_native(
-            "cuc", node="sign", feature="usign", value=LETTERS[0])
+            "cuc", node="sign", feature="usign", value=LETTERS[0],
+            corpus_version=VERSION)
                     if m.target == OLIA_LETTER)
         class API:
             class F:
@@ -135,7 +136,8 @@ class CUCUgariticUnicodeLetterTests(unittest.TestCase):
         with self.assertRaisesRegex(MappingError, "loaded corpus version"):
             resolve_nodes(API(), mapping, corpus_version="0.2.7")
         negative, = MappingCatalog().map_native(
-            "cuc", node="sign", feature="usign", value=WORD_DIVIDER)
+            "cuc", node="sign", feature="usign", value=WORD_DIVIDER,
+            corpus_version=VERSION)
         with self.assertRaisesRegex(MappingError, "exact"):
             resolve_nodes(API(), negative, corpus_version=VERSION)
 
@@ -143,7 +145,8 @@ class CUCUgariticUnicodeLetterTests(unittest.TestCase):
         catalog = MappingCatalog()
         target = "http://purl.org/olia/olia.owl#GraphicalSeparator"
         self.assertEqual(catalog.find_by_target(target, corpus="cuc"), ())
-        rows = catalog.find_by_target(target, corpus="cuc", include_approximate=True)
+        rows = [r for r in catalog.find_by_target(target, corpus="cuc", include_approximate=True)
+                if r.corpus_version == VERSION]
         self.assertEqual({(r.node, r.feature, r.value, r.relation) for r in rows},
                          {("sign", "sign", ".", "narrower"),
                           ("sign", "usign", WORD_DIVIDER, "narrower")})

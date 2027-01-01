@@ -36,3 +36,17 @@ A complete value domain does not establish that the cross-feature linguistic pre
 ### Migration implementation
 
 Syriac 0.92 lexical review passed in job 140018970413: cjad 1461 advb (four lexemes), demo 4537 pron (including 10 XDD>), gntl 1369 adjv (124 lexemes), pers 8489 pron (12 lexemes), pinr 20 advb (one lexeme), prin 2229 pron (six lexemes), quot 4818 verb (>MR), vbex 5154 verb (HWJ). All previous qualified relations remain qualified; no new exact inference. The new data has 709 word nodes without Unicode surface text. Version-scoped rows retain the historical evidence and update current counts. The current applicability and source status are updated together with the actual census. CUC remains on 0.2.8 until upstream #47 merges.
+
+### CUC 0.4.0 migration
+
+Upstream PR #47 is merged and [release v0.4.0](https://github.com/DT-UCPH/cuc/releases/tag/v0.4.0) is tagged at `4ae4c9312a161e938c9173c718d359d84721ca8c`. Loaded census: 177132 signs, 33012 words, 456 tablets, 1417 boundaries, 3 aliases. The 0.2.8 rows are kept with `corpusVersion="0.2.8"`; queries that match both versions need an explicit version.
+
+The 0.2.8 selectors were not copied. Joining `sign`, `usign`, `type` and `g_cons` on the loaded corpus changed these decisions:
+
+- The new `type` feature separates 83154 readable letters from 28 Sumerogram characters and 47 numerals. The capitals `A`, `B`, `D` and so on belong to the Sumerograms of KTU 4.38, so they are native-only, not letters.
+- `Ṯ` (15 slots) was unresolved in 0.2.8. The source now types it as a readable letter and calls it the Hurrian `Ṯ`, so it is a letter in 0.4.0 only. It does not mark language: 2 of the 15 slots are in words labelled Ugaritic.
+- `sign="."` covers 536 word dividers and 5 dots inside Sumerograms. It is only close to a graphical separator; `type=divider` is narrower.
+- `g_cons` is present on 31823 words: 29279 lexical, 2539 unreadable, 5 logograms. The other 1189 word nodes (gaps, numerals, editorial units, dividers) are not selected as tokens.
+- `language` follows the edition's statement about the text. It is not an analysis of each word and stays native-only.
+
+Not reviewed yet: `emen`, `trailer_emen`, `surface`, `line_mark`, `numbering`, `sign_source`, the boundary-to-line edges, and the node types `tablet`, `column` and `line`.

@@ -1,24 +1,59 @@
 {
   "archive_sha256": null,
-  "catalog_version": "0.2.8",
+  "catalog_version": "0.4.0",
   "corpus_id": "cuc",
   "domain_policy": {
     "edge_value_features": [],
     "empty_string_and_none_records_are_not_domain_members": true,
     "limit_per_scope": 512,
     "node_value_features": [
+      "boundary_kind",
       "cert",
       "cont",
       "emen",
       "language",
-      "side",
+      "line_mark",
+      "line_mark_cert",
+      "numbering",
       "sign",
+      "sign_source",
+      "source_edition",
+      "surface",
+      "surface_cert",
+      "synthetic",
+      "tablet_language",
       "trailer_emen",
+      "type",
       "usign"
     ],
     "observed_values_are_not_ontology_applicability": true
   },
-  "edge_features": {},
+  "edge_features": {
+    "boundary_next": {
+      "categorical_values_requested": false,
+      "pairs": [
+        {
+          "count": 1073,
+          "from": "boundary",
+          "to": "line"
+        }
+      ],
+      "value_type": "str",
+      "valued": false
+    },
+    "boundary_prev": {
+      "categorical_values_requested": false,
+      "pairs": [
+        {
+          "count": 1200,
+          "from": "boundary",
+          "to": "line"
+        }
+      ],
+      "value_type": "str",
+      "valued": false
+    }
+  },
   "evidence_kind": "loaded_tf_scoped_artifact",
   "excluded_warp_features": {
     "edge": [
@@ -29,26 +64,91 @@
     ]
   },
   "node_features": {
-    "alt": {
+    "after": {
       "categorical_values_requested": false,
-      "empty_records": 145938,
+      "empty_records": 0,
       "scopes": {
         "sign": {
-          "count": 79
+          "count": 15990
+        }
+      },
+      "value_type": "str"
+    },
+    "alt": {
+      "categorical_values_requested": false,
+      "empty_records": 175584,
+      "scopes": {
+        "sign": {
+          "count": 130
+        }
+      },
+      "value_type": "str"
+    },
+    "boundary_kind": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "boundary": {
+          "count": 1417,
+          "value_domain": "complete_observed",
+          "values": {
+            "break": 571,
+            "ruling": 846
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "boundary_source": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "boundary": {
+          "count": 1417
+        }
+      },
+      "value_type": "str"
+    },
+    "catalogue_alias": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "alias": {
+          "count": 3
+        }
+      },
+      "value_type": "str"
+    },
+    "catalogue_alias_source": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "alias": {
+          "count": 3
+        }
+      },
+      "value_type": "str"
+    },
+    "catalogue_target": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "alias": {
+          "count": 3
         }
       },
       "value_type": "str"
     },
     "cert": {
       "categorical_values_requested": true,
-      "empty_records": 68802,
+      "empty_records": 85262,
       "scopes": {
         "sign": {
-          "count": 77215,
+          "count": 90452,
           "value_domain": "complete_observed",
           "values": {
-            "False": 23551,
-            "True": 53664
+            "False": 26433,
+            "True": 64019
           }
         }
       },
@@ -59,20 +159,20 @@
       "empty_records": 0,
       "scopes": {
         "column": {
-          "count": 334
+          "count": 534
         }
       },
       "value_type": "str"
     },
     "cont": {
       "categorical_values_requested": true,
-      "empty_records": 145915,
+      "empty_records": 175698,
       "scopes": {
         "sign": {
-          "count": 102,
+          "count": 16,
           "value_domain": "complete_observed",
           "values": {
-            "continued": 102
+            "continued": 16
           }
         }
       },
@@ -80,28 +180,58 @@
     },
     "emen": {
       "categorical_values_requested": true,
-      "empty_records": 93786,
+      "empty_records": 111091,
       "scopes": {
         "sign": {
-          "count": 52231,
+          "count": 64623,
           "value_domain": "complete_observed",
           "values": {
-            "excised": 396,
-            "missing": 123,
-            "redundant": 72,
-            "remark": 43,
-            "restored": 51597
+            "excised": 447,
+            "missing": 142,
+            "redundant": 85,
+            "remark": 70,
+            "restored": 63879
           }
+        }
+      },
+      "value_type": "str"
+    },
+    "erratum": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 41
+        }
+      },
+      "value_type": "str"
+    },
+    "fragment": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "column": {
+          "count": 4
         }
       },
       "value_type": "str"
     },
     "g_cons": {
       "categorical_values_requested": false,
-      "empty_records": 528,
+      "empty_records": 1189,
       "scopes": {
         "word": {
-          "count": 27242
+          "count": 31823
+        }
+      },
+      "value_type": "str"
+    },
+    "ktu": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "tablet": {
+          "count": 75
         }
       },
       "value_type": "str"
@@ -111,10 +241,12 @@
       "empty_records": 0,
       "scopes": {
         "word": {
-          "count": 27770,
+          "count": 32752,
           "value_domain": "complete_observed",
           "values": {
-            "Ugaritic": 27770
+            "Akkadian": 130,
+            "Hurrian": 681,
+            "Ugaritic": 31941
           }
         }
       },
@@ -125,29 +257,80 @@
       "empty_records": 0,
       "scopes": {
         "line": {
-          "count": 7616
+          "count": 9554
         }
       },
       "value_type": "int"
     },
-    "side": {
-      "categorical_values_requested": true,
-      "empty_records": 27,
+    "line_label": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
       "scopes": {
         "line": {
-          "count": 7589,
+          "count": 9554
+        }
+      },
+      "value_type": "str"
+    },
+    "line_mark": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 24,
           "value_domain": "complete_observed",
           "values": {
-            "le.e.": 1228,
-            "low.e.": 392,
-            "low.e. ": 2,
-            "obv.": 12,
-            "rev.": 5163,
-            "rev.\t": 43,
-            "rev. ": 183,
-            "rev.?": 24,
-            "up.e.": 542
+            "tick": 24
           }
+        }
+      },
+      "value_type": "str"
+    },
+    "line_mark_cert": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 24,
+          "value_domain": "complete_observed",
+          "values": {
+            "False": 2,
+            "True": 22
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "number": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 30
+        }
+      },
+      "value_type": "int"
+    },
+    "numbering": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 3439,
+          "value_domain": "complete_observed",
+          "values": {
+            "relative": 3439
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "rih": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "tablet": {
+          "count": 90
         }
       },
       "value_type": "str"
@@ -157,47 +340,168 @@
       "empty_records": 0,
       "scopes": {
         "sign": {
-          "count": 146017,
+          "count": 175714,
           "value_domain": "complete_observed",
           "values": {
-            " ": 62931,
+            " ": 84092,
             "-": 10,
-            ".": 517,
-            "?": 16,
-            "a": 2161,
-            "b": 4921,
-            "d": 2946,
-            "g": 892,
-            "h": 2187,
-            "i": 1970,
-            "k": 3424,
-            "l": 6358,
-            "m": 6691,
-            "n": 4875,
-            "p": 2233,
-            "q": 1265,
-            "r": 4630,
-            "s": 694,
-            "t": 6067,
-            "u": 732,
-            "w": 2063,
-            "x": 6342,
-            "y": 3731,
-            "z": 296,
-            " ": 5325,
-            "ġ": 534,
-            "ś": 86,
-            "š": 3046,
-            "ʿ": 3059,
-            "ḏ": 123,
-            "ḥ": 1504,
-            "ḫ": 958,
-            "ṣ": 1047,
-            "ṭ": 286,
-            "Ṯ": 1,
-            "ṯ": 1952,
-            "ẓ": 141,
-            "…": 3
+            ".": 541,
+            "1": 14,
+            "2": 14,
+            "3": 5,
+            "5": 3,
+            "6": 9,
+            "8": 1,
+            "?": 56,
+            "A": 5,
+            "B": 3,
+            "D": 1,
+            "G": 2,
+            "I": 1,
+            "K": 3,
+            "L": 2,
+            "N": 1,
+            "R": 2,
+            "U": 3,
+            "Z": 1,
+            "a": 2572,
+            "b": 5912,
+            "d": 3552,
+            "g": 1055,
+            "h": 2358,
+            "i": 2242,
+            "k": 3891,
+            "l": 7343,
+            "m": 7673,
+            "n": 6239,
+            "p": 2630,
+            "q": 1428,
+            "r": 5535,
+            "s": 866,
+            "t": 6775,
+            "u": 861,
+            "w": 2284,
+            "x": 7298,
+            "y": 4291,
+            "z": 347,
+            "½": 1,
+            "Ì": 1,
+            "Í": 1,
+            "Ù": 1,
+            "ġ": 634,
+            "ś": 99,
+            "š": 3562,
+            "ʾ": 3,
+            "ʿ": 3603,
+            "ḏ": 301,
+            "ḥ": 1716,
+            "Ḫ": 1,
+            "ḫ": 1238,
+            "ṣ": 1149,
+            "ṭ": 321,
+            "Ṯ": 15,
+            "ṯ": 2493,
+            "ẓ": 166,
+            "…": 488
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "sign_index": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "sign": {
+          "count": 3
+        }
+      },
+      "value_type": "int"
+    },
+    "sign_source": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "sign": {
+          "count": 21,
+          "value_domain": "complete_observed",
+          "values": {
+            "s̄": 14,
+            "ẖ": 7
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "source_edition": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "tablet": {
+          "count": 90,
+          "value_domain": "complete_observed",
+          "values": {
+            "RIH II": 90
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "surface": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 9554,
+          "value_domain": "complete_observed",
+          "values": {
+            "edge": 1,
+            "face": 81,
+            "le.e.": 23,
+            "low.e.": 241,
+            "obv.": 6733,
+            "r.e.": 2,
+            "rev.": 2418,
+            "up.e.": 55
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "surface_cert": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 9554,
+          "value_domain": "complete_observed",
+          "values": {
+            "False": 97,
+            "True": 9457
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "surface_source": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "line": {
+          "count": 585
+        }
+      },
+      "value_type": "str"
+    },
+    "synthetic": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "sign": {
+          "count": 1418,
+          "value_domain": "complete_observed",
+          "values": {
+            "True": 1418
           }
         }
       },
@@ -208,7 +512,17 @@
       "empty_records": 0,
       "scopes": {
         "tablet": {
-          "count": 279
+          "count": 456
+        }
+      },
+      "value_type": "str"
+    },
+    "tablet@rih": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "tablet": {
+          "count": 456
         }
       },
       "value_type": "str"
@@ -223,30 +537,93 @@
       },
       "value_type": "str"
     },
+    "tablet_language": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "tablet": {
+          "count": 453,
+          "value_domain": "complete_observed",
+          "values": {
+            "Akkadian": 2,
+            "Akkadian and Ugaritic": 1,
+            "Hurrian": 14,
+            "Hurrian and Ugaritic": 4,
+            "Ugaritic": 432
+          }
+        }
+      },
+      "value_type": "str"
+    },
     "trailer": {
       "categorical_values_requested": false,
-      "empty_records": 13870,
+      "empty_records": 17025,
       "scopes": {
         "word": {
-          "count": 13900
+          "count": 15987
         }
       },
       "value_type": "str"
     },
     "trailer_emen": {
       "categorical_values_requested": true,
-      "empty_records": 24881,
+      "empty_records": 31279,
       "scopes": {
         "word": {
-          "count": 2889,
+          "count": 1733,
           "value_domain": "complete_observed",
           "values": {
-            "excised": 22,
-            "missing": 5,
-            "redundant": 13,
-            "remark": 1,
-            "restored": 2848
+            "excised": 6,
+            "missing": 3,
+            "redundant": 14,
+            "restored": 1710
           }
+        }
+      },
+      "value_type": "str"
+    },
+    "type": {
+      "categorical_values_requested": true,
+      "empty_records": 0,
+      "scopes": {
+        "sign": {
+          "count": 177132,
+          "value_domain": "complete_observed",
+          "values": {
+            "cons": 83154,
+            "divider": 536,
+            "editorial": 554,
+            "empty": 1418,
+            "gap": 49449,
+            "logogram": 28,
+            "logogram_sep": 5,
+            "number": 47,
+            "sep": 34643,
+            "unreadable": 7298
+          }
+        },
+        "word": {
+          "count": 33012,
+          "value_domain": "complete_observed",
+          "values": {
+            "divider": 2,
+            "editorial": 103,
+            "gap": 1037,
+            "lexical": 29279,
+            "logogram": 5,
+            "numeric": 47,
+            "unreadable": 2539
+          }
+        }
+      },
+      "value_type": "str"
+    },
+    "uafter": {
+      "categorical_values_requested": false,
+      "empty_records": 0,
+      "scopes": {
+        "sign": {
+          "count": 15990
         }
       },
       "value_type": "str"
@@ -256,45 +633,69 @@
       "empty_records": 0,
       "scopes": {
         "sign": {
-          "count": 146017,
+          "count": 175714,
           "value_domain": "complete_observed",
           "values": {
-            " ": 68256,
+            " ": 84092,
             "-": 10,
-            "?": 17,
-            "x": 6342,
-            "…": 3,
-            "𐎀": 2161,
-            "𐎁": 4921,
-            "𐎂": 892,
-            "𐎃": 958,
-            "𐎄": 2946,
-            "𐎅": 2187,
-            "𐎆": 2063,
-            "𐎇": 296,
-            "𐎈": 1504,
-            "𐎉": 286,
-            "𐎊": 3731,
-            "𐎋": 3424,
-            "𐎌": 3046,
-            "𐎍": 6358,
-            "𐎎": 6691,
-            "𐎏": 123,
-            "𐎐": 4875,
-            "𐎑": 141,
-            "𐎒": 694,
-            "𐎓": 3059,
-            "𐎔": 2233,
-            "𐎕": 1047,
-            "𐎖": 1265,
-            "𐎗": 4630,
-            "𐎘": 1952,
-            "𐎙": 534,
-            "𐎚": 6067,
-            "𐎛": 1970,
-            "𐎜": 732,
-            "𐎝": 86,
-            "𐎟": 517
+            ".": 5,
+            "1": 14,
+            "2": 14,
+            "3": 5,
+            "5": 3,
+            "6": 9,
+            "8": 1,
+            "?": 56,
+            "A": 5,
+            "B": 3,
+            "D": 1,
+            "G": 2,
+            "I": 1,
+            "K": 3,
+            "L": 2,
+            "N": 1,
+            "R": 2,
+            "U": 3,
+            "Z": 1,
+            "x": 7298,
+            "½": 1,
+            "Ì": 1,
+            "Í": 1,
+            "Ù": 1,
+            "Ḫ": 1,
+            "…": 488,
+            "𐎀": 2575,
+            "𐎁": 5912,
+            "𐎂": 1055,
+            "𐎃": 1238,
+            "𐎄": 3552,
+            "𐎅": 2358,
+            "𐎆": 2284,
+            "𐎇": 347,
+            "𐎈": 1716,
+            "𐎉": 321,
+            "𐎊": 4291,
+            "𐎋": 3891,
+            "𐎌": 3562,
+            "𐎍": 7343,
+            "𐎎": 7673,
+            "𐎏": 301,
+            "𐎐": 6239,
+            "𐎑": 166,
+            "𐎒": 866,
+            "𐎓": 3603,
+            "𐎔": 2630,
+            "𐎕": 1149,
+            "𐎖": 1428,
+            "𐎗": 5535,
+            "𐎘": 2493,
+            "𐎘⃝": 15,
+            "𐎙": 634,
+            "𐎚": 6775,
+            "𐎛": 2242,
+            "𐎜": 861,
+            "𐎝": 99,
+            "𐎟": 536
           }
         }
       },
@@ -302,26 +703,28 @@
     },
     "utrailer": {
       "categorical_values_requested": false,
-      "empty_records": 13870,
+      "empty_records": 17025,
       "scopes": {
         "word": {
-          "count": 13900
+          "count": 15987
         }
       },
       "value_type": "str"
     }
   },
   "node_types": {
-    "column": 334,
-    "line": 7616,
-    "sign": 146017,
-    "tablet": 279,
-    "word": 27770
+    "alias": 3,
+    "boundary": 1417,
+    "column": 534,
+    "line": 9554,
+    "sign": 177132,
+    "tablet": 456,
+    "word": 33012
   },
   "repository": "DT-UCPH/cuc",
-  "revision": "ad69400f5446e1c8217af01659c7c10ab00c015b",
+  "revision": "4ae4c9312a161e938c9173c718d359d84721ca8c",
   "schema_version": 2,
   "slot_type": "sign",
-  "tf_files_sha256": "41d6e149e5f8069f57777064476e18433a77a81e56153da515a226a95d8fd09b",
-  "tf_version": "0.2.8"
+  "tf_files_sha256": "78daefb32de341a651761c37fd4027e2ab2a189d58404ac211bfe5b19115c2bd",
+  "tf_version": "0.4.0"
 }
