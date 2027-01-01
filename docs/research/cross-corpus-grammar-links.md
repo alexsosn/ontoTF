@@ -44,11 +44,11 @@ OLiA has no suitable class for these forms, so they meet in a small vocabulary w
 | PrefixConjugation | `vt=impf` | `vt=impf` | `vt=ipf` | `vt=imperfect` | – | narrower |
 | ConsecutivePreterite | `vt=wayq` | `vt=wayq` | – | – | – | narrower |
 
-- States are only close. BHSA `st=a` includes 27557 words with a pronominal suffix, and Syriac uses the absolute state far less freely than Hebrew does.
+- States are only close. BHSA `st=a` includes 27558 words with a pronominal suffix, and Syriac uses the absolute state far less freely than Hebrew does.
 - The word forms agree with the labels. All 15158 Syriac `ipf` words (0.92) begin with `N`, `T` or `>`. Of 60218 Syriac `emph` words, 60217 end in alef; so do all 9 ExtraBiblical `e` words. All 865 BHSA `e` words are Aramaic.
 - The Hebrew *wayyiqtol* has its own narrower concept, so a query does not return a Syriac imperfect for it. The two still meet at FiniteVerb.
 - Still unmapped: Syriac `st=c`, which the source does not explain, Syriac `st=unknown`, and Targum `absolute or construct` (48722 words). The Targum features have no conjugation.
-- The vocabulary address `https://w3id.org/ontotf/semitic-inflection` does not resolve yet; neither does the one for stems.
+- The address `https://w3id.org/ontotf/semitic-stems` resolves to the stem vocabulary (checked 2027-01-01). `https://w3id.org/ontotf/semitic-inflection` does not resolve yet: its redirect has to be added at w3id.org once this file is on `main`.
 
 ## Rejected
 
