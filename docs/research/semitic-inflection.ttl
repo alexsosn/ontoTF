@@ -1,0 +1,86 @@
+# Comparative concepts for Semitic noun states and finite conjugations.
+# This file is authored vocabulary, not a second corpus mapping ledger.
+#
+# Concepts are defined by form. They do not state tense, aspect, mood or
+# definiteness, because the same form has different uses in Hebrew, Aramaic
+# and Syriac. The construct state is absent on purpose: the corpora already
+# meet at OLiA StatusConstructus. Verbal stems are in semitic-stem-patterns.ttl.
+@prefix : <https://w3id.org/ontotf/semitic-inflection#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Comparative Semitic noun states and conjugations (ontoTF pilot)"@en ;
+    skos:definition "Comparative categories of inflectional form for nouns and finite verbs, independent of contextual meaning and token identity."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard and Pat-El, Introduction to the Semitic languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 16-17" ] ;
+    skos:hasTopConcept :AbsoluteState, :EmphaticState, :SuffixConjugation, :PrefixConjugation .
+
+:AbsoluteState a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "absolute state"@en ;
+    skos:altLabel "nonbound state"@en, "status absolutus"@la ;
+    skos:definition "Form of a nominal that is not marked as bound to a following dependent and, in languages that have an emphatic state, does not carry the emphatic ending."@en ;
+    skos:example "Hebrew bayit 'house' beside construct bēt-; Syriac fsg bišɔ 'bad' beside construct bišat and emphatic bištɔ"@en ;
+    skos:scopeNote "Not a claim of indefiniteness: a Hebrew noun in this state may be definite or indefinite. In Syriac the form is mostly limited to predicative and adverbial use, so equal labels do not mean equal use. Grammars treat a noun before a pronominal suffix as a separate, pronominal state or as a kind of construct; a corpus may still label it absolute."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard and Pat-El, Introduction to the Semitic languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 16-17" ] ,
+        [ dcterms:bibliographicCitation "Edzard, Biblical Hebrew, in Weninger (ed.), The Semitic Languages: An International Handbook (De Gruyter Mouton, 2011), p. 491" ] ,
+        [ dcterms:bibliographicCitation "Pat-El, Syriac, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 660-661" ] ,
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), §38, p. 188" ] .
+
+:EmphaticState a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "emphatic state"@en ;
+    skos:altLabel "determined state"@en, "status emphaticus"@la ;
+    skos:definition "Form of an Aramaic nominal that carries the ending which goes back to a suffixed definite article."@en ;
+    skos:example "Syriac ʔarʕɔ 'earth, the earth'; Syriac fsg bištɔ 'bad'"@en ;
+    skos:scopeNote "Not a claim of definiteness: in Syriac this is the ordinary citation form and may be definite or indefinite. A Hebrew noun with the prefixed article is not in this state."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard and Pat-El, Introduction to the Semitic languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 16" ] ,
+        [ dcterms:bibliographicCitation "Muraoka, Classical Syriac: A Basic Grammar with a Chrestomathy, 2nd ed. (Harrassowitz, 2005), §18, p. 22" ] ,
+        [ dcterms:bibliographicCitation "Dalman, Grammatik des jüdisch-palästinischen Aramäisch, 2nd ed. (Hinrichs, 1905), §38, p. 188" ] .
+
+:SuffixConjugation a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "suffix conjugation"@en ;
+    skos:altLabel "perfect"@en, "qatal"@en ;
+    skos:notation "SC" ;
+    skos:definition "Finite verbal form in which suffixes alone mark person, gender and number."@en ;
+    skos:example "Hebrew lāmad 'he learned'; Syriac qṭal 'he killed'"@en ;
+    skos:scopeNote "Not a tense: the form typically refers to the past but can refer to the present or future. The Hebrew consecutive perfect is included, because it has the same form. The name perfect is not OLiA Perfect."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard and Pat-El, Introduction to the Semitic languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 17" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 63" ] ,
+        [ dcterms:bibliographicCitation "Edzard, Biblical Hebrew, in Weninger (ed.), The Semitic Languages: An International Handbook (De Gruyter Mouton, 2011), p. 508" ] ,
+        [ dcterms:bibliographicCitation "Pat-El, Syriac, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 663" ] .
+
+:PrefixConjugation a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:topConceptOf :scheme ;
+    skos:prefLabel "prefix conjugation"@en ;
+    skos:altLabel "imperfect"@en, "yiqtol"@en ;
+    skos:notation "PC" ;
+    skos:definition "Finite verbal form in which prefixes mark person and suffixes mark gender and number."@en ;
+    skos:example "Hebrew yilmad 'he will learn'; Syriac neqṭol 'he will kill'"@en ;
+    skos:scopeNote "Not a tense or aspect: long, short and other prefixed forms are not told apart here, and a jussive that a corpus does not separate is included. The Hebrew consecutive form is a narrower concept and corpora are mapped to it directly. The name imperfect is not OLiA Imperfect."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Huehnergard and Pat-El, Introduction to the Semitic languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 16-17" ] ,
+        [ dcterms:bibliographicCitation "Huehnergard, Proto-Semitic, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 62" ] ,
+        [ dcterms:bibliographicCitation "Edzard, Biblical Hebrew, in Weninger (ed.), The Semitic Languages: An International Handbook (De Gruyter Mouton, 2011), p. 508" ] ,
+        [ dcterms:bibliographicCitation "Pat-El, Syriac, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), p. 663" ] .
+
+:ConsecutivePreterite a skos:Concept ;
+    skos:inScheme :scheme ;
+    skos:broader :PrefixConjugation ;
+    skos:prefLabel "consecutive preterite"@en ;
+    skos:altLabel "wayyiqtol"@en, "waw-consecutive imperfect"@en ;
+    skos:definition "Prefix-conjugation form that continues the old short preterite and is joined to a preceding conjunction w-, used for consecutive actions in narrative."@en ;
+    skos:example "Hebrew way-yilmad 'and he learned'"@en ;
+    skos:scopeNote "Found in Hebrew, Moabite and the Deir ʕAllā text. Kept apart from the ordinary prefix conjugation so that it is not returned as a counterpart of a Syriac imperfect, which has the opposite typical time reference."@en ;
+    dcterms:source
+        [ dcterms:bibliographicCitation "Edzard, Biblical Hebrew, in Weninger (ed.), The Semitic Languages: An International Handbook (De Gruyter Mouton, 2011), p. 508" ] ,
+        [ dcterms:bibliographicCitation "Wilson-Wright, The Canaanite languages, in Huehnergard and Pat-El (eds.), The Semitic Languages, 2nd ed. (Routledge, 2019), pp. 520-521" ] .

@@ -71,10 +71,11 @@ class CurrentCorpusVersionsTests(unittest.TestCase):
 
     def test_current_qualified_and_native_only_are_not_promoted(self):
         c = MappingCatalog()
-        row, = c.map_native("syriac", node="word", feature="ls", value="demo", corpus_version="0.92")
-        self.assertEqual(row.relation, "narrower")
-        with self.assertRaises(MappingError):
-            resolve_nodes(object(), row, corpus_version="0.92")
+        rows = c.map_native("syriac", node="word", feature="ls", value="demo", corpus_version="0.92")
+        self.assertEqual({r.relation for r in rows}, {"narrower", "close"})
+        for row in rows:
+            with self.assertRaises(MappingError):
+                resolve_nodes(object(), row, corpus_version="0.92")
         row, = c.map_native("pseudepigrapha", kind="node", node="word", corpus_version="1.1")
         self.assertEqual(row.relation, "native-only")
         self.assertEqual(c.find_correspondences("pseudepigrapha", "bhsa",

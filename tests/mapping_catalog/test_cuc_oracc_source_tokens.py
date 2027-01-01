@@ -67,7 +67,7 @@ class CUCOraccSourceTokens(unittest.TestCase):
         for corpus, version, feature, _, _, _ in CASES:
             with self.subTest(corpus=corpus):
                 m, = (row for row in c.map_native(corpus, kind="node", node="word",
-                                 feature=feature) if row.target == TOKEN)
+                                 feature=feature, corpus_version=version) if row.target == TOKEN)
                 self.assertEqual(resolve_nodes(API(), m,
                                                corpus_version=version), (1, 3))
                 with self.assertRaisesRegex(MappingError, "loaded corpus version"):
@@ -75,9 +75,9 @@ class CUCOraccSourceTokens(unittest.TestCase):
 
     def test_cross_corpus_category_join_has_no_word_identity_claim(self):
         c = MappingCatalog()
-        for corpus, _, feature, _, _, _ in CASES:
+        for corpus, version, feature, _, _, _ in CASES:
             found = c.find_correspondences(corpus, "pseudepigrapha",
-                kind="node", node="word", feature=feature)
+                kind="node", node="word", feature=feature, source_version=version)
             self.assertTrue(found)
             self.assertEqual({(m.target, m.scope, m.relation) for m in found},
                              {(TOKEN, "category", "exact")})

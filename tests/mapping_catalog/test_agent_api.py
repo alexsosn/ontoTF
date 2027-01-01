@@ -29,12 +29,14 @@ class AgentCatalogTests(unittest.TestCase):
         self.assertEqual(match["target"], NOUN)
         self.assertIn("4db00e2", match["source"]["evidence"])
         self.assertIn("bb0eaa7", match["destination"]["evidence"])
-        self.assertEqual(result["source_mappings"], [match["source"]])
+        self.assertEqual([(m["relation"], m["target"]) for m in result["source_mappings"]],
+                         [("exact", NOUN), ("close", NOUN.replace("#Noun", "#CommonNoun"))])
+        self.assertEqual(result["source_mappings"][0], match["source"])
 
     def test_native_only_distinct_from_absent_and_wrong_version(self):
         result = agent_api.correspondences(
             "syriac", "0.9", target_corpus="bhsa",
-            node="word", feature="sp", value="inrg")
+            node="word", feature="ls", value="focp")
         self.assertEqual(result["total"], 0)
         self.assertEqual(result["source_mappings"][0]["relation"], "native-only")
         self.assertEqual(agent_api.map_native("syriac", "0.9", node="word",
@@ -70,7 +72,7 @@ class AgentCatalogTests(unittest.TestCase):
 
     def test_browse_and_version_filter(self):
         result = agent_api.browse_mappings("syriac", corpus_version="0.9",
-                                           kind="value", node="word", feature="sp")
+                                           kind="value", node="word", feature="ls")
         self.assertTrue(result["mappings"])
         self.assertTrue(all(m["corpus_version"] == "0.9" for m in result["mappings"]))
         self.assertIn("native-only", {m["relation"] for m in result["mappings"]})

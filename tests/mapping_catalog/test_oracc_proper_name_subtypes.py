@@ -16,6 +16,8 @@ ORACC = "assyrian-royal-inscriptions"
 VERSION = "1.0.0"
 PROPER = "http://purl.org/olia/olia.owl#ProperNoun"
 CODES = ("DN", "GN", "SN", "RN", "EN", "PN", "TN", "WN", "CN", "LN", "MN", "ON", "QN")
+PLACE = "http://purl.org/olia/olia.owl#PlaceNoun"
+PLACE_CODES = ("GN", "SN", "WN", "QN")
 SCOPES = (("word", "pos"), ("word", "epos"), ("lex", "pos"))
 
 
@@ -36,8 +38,10 @@ class OraccProperNameSubtypesTests(unittest.TestCase):
                         ORACC, node=node, feature=feature, value=code,
                         corpus_version=VERSION,
                     )
-                    self.assertEqual(len(rows), 1)
-                    mapping, = rows
+                    places = [r for r in rows if r.target == PLACE]
+                    self.assertEqual([r.relation for r in places],
+                                     ["close"] if code in PLACE_CODES else [])
+                    mapping, = [r for r in rows if r not in places]
                     self.assertEqual((mapping.relation, mapping.target),
                                      ("narrower", PROPER))
                     self.assertIn(

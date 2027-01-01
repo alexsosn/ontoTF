@@ -91,7 +91,7 @@ class ProgressTrackerTests(unittest.TestCase):
         by_name = {c["corpus"]: c for c in report["corpora"]}
         self.assertGreaterEqual(len(by_name), 9)
         self.assertGreater(by_name["bhsa"]["ontologies"]["OLiA"]["selectors"], 100)
-        self.assertEqual(by_name["cuc"]["schema_total"], 21)
+        self.assertEqual(by_name["cuc"]["schema_total"], 50)
         self.assertEqual(by_name["peshitta"]["schema_total"], 13)
         self.assertEqual(by_name["assyrian-royal-inscriptions"]["schema_total"], 93)
         self.assertEqual(by_name["assyrian-royal-inscriptions"]["version"], "1.0.0")
@@ -145,9 +145,12 @@ class ProgressTrackerTests(unittest.TestCase):
         report = build_report(root, "a" * 40)
         by_id = {c["corpus"]: c for c in report["corpora"]}
         meta = report["source_status"]
+        self.assertIn("Current at check", corpus_source(by_id["cuc"], meta))
+        meta = dict(meta, corpora=dict(meta["corpora"], cuc=dict(
+            meta["corpora"]["cuc"], status="update", latest_tf_version="9.9")))
         html = corpus_source(by_id["cuc"], meta)
-        self.assertIn("0.2.8", html)
         self.assertIn("0.4.0", html)
+        self.assertIn("9.9", html)
         self.assertIn("Update available", html)
         self.assertIn("Current at check", corpus_source(by_id["bhsa"], meta))
         c = dict(by_id["cuc"], scoped=dict(by_id["cuc"]["scoped"], revision="new"))

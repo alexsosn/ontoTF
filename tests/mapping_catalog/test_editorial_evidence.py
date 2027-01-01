@@ -35,22 +35,22 @@ class EditorialEvidenceTests(unittest.TestCase):
     def test_cuc_certainty_is_not_proposition_truth(self):
         data = self.inventory("cuc")
         scope = data["node_features"]["cert"]["scopes"]["sign"]
-        self.assertEqual(data["catalog_version"], "0.2.8")
-        self.assertEqual(scope["values"], {"False": 23551, "True": 53664})
-        self.assertEqual(data["node_features"]["cert"]["empty_records"], 68802)
+        self.assertEqual(data["catalog_version"], "0.4.0")
+        self.assertEqual(scope["values"], {"False": 26433, "True": 64019})
+        self.assertEqual(data["node_features"]["cert"]["empty_records"], 85262)
         # I6 is a primitive value class with no published URI in 1.2.1.
         # The feature can be discovered via J5, never its individual values.
-        self.check_candidate("cuc", "CRMinf", INF + "J5_holds_to_be", "related", "0.2.8",
+        self.check_candidate("cuc", "CRMinf", INF + "J5_holds_to_be", "related", "0.4.0",
                              kind="feature", node="sign", feature="cert")
         for value in scope["values"]:
             self.assertFalse(any(r.target == INF + "J5_holds_to_be"
                                  for r in self.catalog.map_native("cuc", node="sign",
-                                    feature="cert", value=value, corpus_version="0.2.8")))
+                                    feature="cert", value=value, corpus_version="0.4.0")))
         self.assertEqual(self.catalog.map_native("cuc", node="sign", feature="cert",
-                                                 value="", corpus_version="0.2.8"), ())
+                                                 value="", corpus_version="0.4.0"), ())
         self.assertFalse(any(r.target == INF + "J5_holds_to_be"
                              for r in self.catalog.map_native("cuc", node="sign",
-                                    feature="emen", value="restored", corpus_version="0.2.8")))
+                                    feature="emen", value="restored", corpus_version="0.4.0")))
 
     def test_editorial_history_properties_do_not_claim_actor_identity(self):
         corpus = "tlhdig-tf"

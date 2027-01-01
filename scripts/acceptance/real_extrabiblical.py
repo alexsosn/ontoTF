@@ -70,17 +70,17 @@ def audit_loaded_api(api) -> dict[str, int]:
         raise ValueError("expected category-only OLiA Noun correspondences")
 
     native_only, = catalog.map_native(
-        "extrabiblical", node="word", feature="sp", value="inrg",
+        "extrabiblical", node="word", feature="ls", value="focp",
         corpus_version=TF_VERSION,
     )
     if native_only.relation != "native-only" or native_only.target is not None:
-        raise ValueError("unresolved source POS promoted to an ontology category")
+        raise ValueError("unresolved source label promoted to an ontology category")
     if catalog.find_correspondences(
-        "extrabiblical", "bhsa", node="word", feature="sp", value="inrg",
+        "extrabiblical", "bhsa", node="word", feature="ls", value="focp",
         include_approximate=True, source_version=TF_VERSION,
         target_version="2021",
     ):
-        raise ValueError("native-only source POS yielded a correspondence")
+        raise ValueError("native-only source label yielded a correspondence")
 
     try:
         ontotf.resolve_nodes(api, token, corpus_version="not-0.2")

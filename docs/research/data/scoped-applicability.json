@@ -740,10 +740,10 @@
       ]
     },
     "cuc": {
-      "revision": "ad69400f5446e1c8217af01659c7c10ab00c015b",
-      "catalog_version": "0.2.8",
-      "source": "https://github.com/DT-UCPH/cuc/blob/ad69400f5446e1c8217af01659c7c10ab00c015b/README.md",
-      "rationale": "Pinned CUC source transcription structure, sign inventory, certainty and editorial emendation fields. CRMtex and CRMinf are relevant review areas; a recorded editorial flag is not an inference event, and a TF sign is not automatically a physical glyph. KTU tablet titles and side designators concern source objects/sections, not verified unique physical object identifiers. Transliteration and alternative readings must remain distinct from physical marks (CRMtex TX1/TX7/TX9). Line-continuation is a graphical/textual annotation; language is a source label. Word node review remains separate from an exact populated-surface guard. Actual sign/usign slot-by-slot comparison supports TX11 review at observed letter-value granularity, including negative review of editorial/layout placeholders; both script views are representations of the same slots, not independent historical grapheme counts. Guarded word transcription views to TX12 remain separately accounted. CUC cert is assessed at property granularity (J5); the source certainty flags remain distinct from truth values and absence of an annotation.",
+      "revision": "4ae4c9312a161e938c9173c718d359d84721ca8c",
+      "catalog_version": "0.4.0",
+      "source": "https://github.com/DT-UCPH/cuc/blob/4ae4c9312a161e938c9173c718d359d84721ca8c/README.md",
+      "rationale": "Pinned CUC source transcription structure, sign inventory, certainty and editorial emendation fields. CRMtex and CRMinf are relevant review areas; a recorded editorial flag is not an inference event, and a TF sign is not automatically a physical glyph. KTU tablet titles and side designators concern source objects/sections, not verified unique physical object identifiers. Transliteration and alternative readings must remain distinct from physical marks (CRMtex TX1/TX7/TX9). Line-continuation is a graphical/textual annotation; language is a source label. Word node review remains separate from an exact populated-surface guard. Actual sign/usign slot-by-slot comparison supports TX11 review at observed letter-value granularity, including negative review of editorial/layout placeholders; both script views are representations of the same slots, not independent historical grapheme counts. Guarded word transcription views to TX12 remain separately accounted. CUC cert is assessed at property granularity (J5); the source certainty flags remain distinct from truth values and absence of an annotation. Revalidated on CUC 0.4.0: the type feature defines letters, Sumerogram characters, numerals and gaps; surface replaces side; RIH and KTU numbers are catalogue identifiers.",
       "rules": {
         "OLiA": [
           {
@@ -765,6 +765,16 @@
               "language"
             ],
             "nodes": [
+              "word"
+            ]
+          },
+          {
+            "kind": "value",
+            "features": [
+              "type"
+            ],
+            "nodes": [
+              "sign",
               "word"
             ]
           }
@@ -820,7 +830,7 @@
             "features": [
               "column",
               "line",
-              "side",
+              "surface",
               "tablet",
               "tablet_info"
             ]
@@ -883,10 +893,20 @@
           {
             "kind": "value",
             "features": [
-              "side"
+              "surface"
             ],
             "nodes": [
               "line"
+            ]
+          },
+          {
+            "kind": "feature",
+            "features": [
+              "ktu",
+              "rih"
+            ],
+            "nodes": [
+              "tablet"
             ]
           }
         ],
@@ -918,7 +938,7 @@
             "word"
           ],
           "reason": "Source language label, not an independent grammatical class; language property assessed separately.",
-          "evidence": "https://github.com/DT-UCPH/cuc/blob/ad69400f5446e1c8217af01659c7c10ab00c015b/README.md"
+          "evidence": "https://github.com/DT-UCPH/cuc/blob/4ae4c9312a161e938c9173c718d359d84721ca8c/README.md"
         },
         {
           "kind": "feature",
@@ -927,7 +947,7 @@
             "trailer_emen"
           ],
           "reason": "Editorial status family accounted at individual observed value granularity in CRMinf review; a separate property map is optional.",
-          "evidence": "https://github.com/DT-UCPH/cuc/blob/ad69400f5446e1c8217af01659c7c10ab00c015b/README.md"
+          "evidence": "https://github.com/DT-UCPH/cuc/blob/4ae4c9312a161e938c9173c718d359d84721ca8c/README.md"
         },
         {
           "kind": "value",
@@ -939,6 +959,28 @@
           ],
           "reason": "Certainty flags are source-local encodings, assessed at property granularity against CRMinf J5; I6 has no published URI in 1.2.1. False is not proposition falsity and blank remains unknown. No mandatory mapping of separate literals.",
           "evidence": "https://cidoc-crm.org/extensions/crminf/html/CRMinf_v1.2.1.html"
+        },
+        {
+          "kind": "value",
+          "features": [
+            "tablet_language"
+          ],
+          "nodes": [
+            "tablet"
+          ],
+          "reason": "Source language label of a text, not a grammatical class.",
+          "evidence": "https://github.com/DT-UCPH/cuc/blob/4ae4c9312a161e938c9173c718d359d84721ca8c/docs/release-0.4.0.md"
+        },
+        {
+          "kind": "value",
+          "features": [
+            "boundary_kind"
+          ],
+          "nodes": [
+            "boundary"
+          ],
+          "reason": "Transcription break or drawn ruling, outside linguistic and text-sequence categories.",
+          "evidence": "https://github.com/DT-UCPH/cuc/blob/4ae4c9312a161e938c9173c718d359d84721ca8c/docs/release-0.3.0.md"
         }
       ]
     },

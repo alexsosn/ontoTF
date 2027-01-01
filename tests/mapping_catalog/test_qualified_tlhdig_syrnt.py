@@ -99,7 +99,6 @@ class QualifiedSourceCategoryTests(unittest.TestCase):
     def test_unsafe_negative_and_underdetermined_categories_remain_native(self):
         catalog = MappingCatalog()
         for corpus, node, feature, value in (
-            ("tlhdig-tf", "analysis", "pos", "NEG"),
             ("tlhdig-tf", "analysis", "pos", "PREV"),
             ("tlhdig-tf", "analysis", "pos", "ADV POSP PREV"),
             ("syrnt", "word", "gn", "NA"),

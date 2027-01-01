@@ -204,10 +204,10 @@ class ScopedProgressTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         report = build_report(root, "a"*40)
         self.assertEqual(report["totals"]["scoped_corpora"], 9)
-        self.assertEqual(report["totals"]["scoped"]["node_values"]["total"], 6720)
+        self.assertEqual(report["totals"]["scoped"]["node_values"]["total"], 6800)
         self.assertEqual(report["totals"]["scoped"]["edge_values"]["total"], 4)
-        self.assertEqual(report["totals"]["scoped"]["node_features"]["total"], 740)
-        self.assertEqual(report["totals"]["scoped"]["edge_pairs"]["total"], 73)
+        self.assertEqual(report["totals"]["scoped"]["node_features"]["total"], 766)
+        self.assertEqual(report["totals"]["scoped"]["edge_pairs"]["total"], 75)
         c = {x["corpus"]: x for x in report["corpora"]}
         self.assertEqual(c["bhsa"]["scoped"]["node_values"]["total"], 459)
         self.assertEqual(c["tlhdig-tf"]["scoped"]["edge_values"]["total"], 4)
@@ -215,9 +215,9 @@ class ScopedProgressTests(unittest.TestCase):
         morph = next(d for d in tlh["scoped"]["domains"]
                      if d["node"] == "analysis" and d["feature"] == "morph")
         self.assertEqual((morph["total"], morph["occurrences"]), (4581, 1357004))
-        self.assertEqual((morph["positive"], morph["reviewed"]), (47, 57))
+        self.assertEqual((morph["positive"], morph["reviewed"]), (141, 150))
         self.assertEqual((morph["positive_occurrences"], morph["reviewed_occurrences"]),
-                         (413526, 728190))
+                         (594755, 903472))
         clitic = next(d for d in tlh["scoped"]["domains"]
                       if d["node"] == "analysis" and d["feature"] == "clitic_morph")
         self.assertEqual((clitic["total"], clitic["occurrences"]), (822, 388870))
@@ -230,8 +230,8 @@ class ScopedProgressTests(unittest.TestCase):
                              for row in tlh["scoped"]["unmeasured_values"]))
         self.assertFalse(any(key[:3] == ["value", "analysis", "clitic_morph"]
                              for key in tlh["applicability"]["unclassified_items"]))
-        self.assertEqual(morph["unreviewed"], 4524)
-        self.assertEqual(len(morph["unreviewed_values"]), 4524)
+        self.assertEqual(morph["unreviewed"], 4431)
+        self.assertEqual(len(morph["unreviewed_values"]), 4431)
         self.assertEqual(len(morph["top_unreviewed_values"]), 8)
         self.assertFalse(any(row[:2] == ["analysis", "morph"]
                              for row in tlh["scoped"]["unmeasured_values"]))
@@ -261,7 +261,7 @@ class ScopedProgressTests(unittest.TestCase):
         self.assertIn("Ontology coverage", html)
         self.assertIn("All applicability research is partial", html)
         self.assertIn("Morphological analysis tags", html)
-        self.assertIn("413,526 / 1,357,004", html)
+        self.assertIn("594,755 / 1,357,004", html)
         self.assertIn("Enclitic morphology tags", html)
         self.assertIn("246,255 / 388,870", html)
         self.assertIn("candidate analyses", html)

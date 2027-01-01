@@ -55,24 +55,29 @@ class PhraseDependentPartOfSpeechMappingsTests(unittest.TestCase):
                 rows = [m for m in catalog.load(corpus)
                         if m.kind == "value" and m.node == "word"
                         and m.feature == "pdp"]
-                self.assertEqual(len(rows), 15)
+                self.assertEqual(len(rows), 18)
                 self.assertEqual({r.value for r in rows}, NATIVE_VALUES)
-                conservative = ({"prps", "nega", "inrg"} if
-                                corpus == "extrabiblical" else {"prps"})
                 self.assertEqual(
                     {r.value for r in rows if r.relation != "exact"},
-                    conservative)
+                    {"prps", "subs", "inrg"})
                 for value in NATIVE_VALUES:
                     matches = catalog.map_native(
                         corpus, node="word", feature="pdp", value=value,
                         corpus_version=version)
-                    if corpus == "extrabiblical" and value in {"nega", "inrg"}:
-                        expected = {("native-only", None)}
-                    elif value == "prps":
-                        expected = {("narrower", OLIA + "Pronoun")}
+                    if value == "prps":
+                        expected = {("narrower", OLIA + "Pronoun"),
+                                    ("narrower", OLIA + "PersReflPronoun")}
                     else:
                         expected = {("exact", OLIA + cls)
                                     for cls in POS[value]}
+                    if value == "subs":
+                        expected.add(("close", OLIA + "CommonNoun"))
+                    if value == "inrg":
+                        expected.add(("related", OLIA + "InterrogativeAdverb"))
+                        if corpus == "extrabiblical":
+                            # Only 24 of 90 words are the question particle.
+                            expected.remove(("exact", OLIA + "InterrogativeParticle"))
+                            expected.add(("close", OLIA + "InterrogativeParticle"))
                     self.assertEqual(
                         {(m.relation, m.target) for m in matches}, expected)
                     self.assertTrue(all(
@@ -116,8 +121,9 @@ class PhraseDependentPartOfSpeechMappingsTests(unittest.TestCase):
         catalog = MappingCatalog()
         for corpus in PINS:
             with self.subTest(corpus=corpus):
-                m, = catalog.map_native(
+                m, = [r for r in catalog.map_native(
                     corpus, node="word", feature="pdp", value="prps")
+                    if r.target == OLIA + "Pronoun"]
                 self.assertEqual((m.relation, m.target),
                                  ("narrower", OLIA + "Pronoun"))
                 self.assertNotIn(
@@ -144,20 +150,21 @@ class PhraseDependentPartOfSpeechMappingsTests(unittest.TestCase):
             for r in mapped
         ))
 
-    def test_extra_contextual_negation_and_interrogative_particle_stay_native_only(self):
+    def test_extra_contextual_negation_is_exact_but_interrogatives_are_qualified(self):
         catalog = MappingCatalog()
         for value in ("nega", "inrg"):
             with self.subTest(value=value):
-                self.assertEqual(catalog.find_correspondences(
+                self.assertEqual({(r.destination.feature, r.relation) for r in catalog.find_correspondences(
                     "extrabiblical", "bhsa", node="word", feature="pdp",
-                    value=value, include_approximate=True), ())
+                    value=value)}, {("sp", "exact"), ("pdp", "exact")} if value == "nega" else set())
                 self.assertEqual(catalog.map_native(
                     "extrabiblical", kind="entity", node="word",
                     feature="pdp", value=value), ())
 
     def test_exact_contextual_selector_selects_words_not_lexemes(self):
-        m, = MappingCatalog().map_native(
+        m, = [r for r in MappingCatalog().map_native(
             "extrabiblical", node="word", feature="pdp", value="subs")
+            if r.relation == "exact"]
         class API:
             class F:
                 class otype:
@@ -178,10 +185,10 @@ class PhraseDependentPartOfSpeechMappingsTests(unittest.TestCase):
                          (1, 3))
         with self.assertRaisesRegex(MappingError, "loaded corpus version"):
             resolve_nodes(API(), m, corpus_version="2021")
-        qualified, = MappingCatalog().map_native(
-            "extrabiblical", node="word", feature="pdp", value="prps")
-        with self.assertRaisesRegex(MappingError, "exact"):
-            resolve_nodes(API(), qualified, corpus_version="0.2")
+        for qualified in MappingCatalog().map_native(
+                "extrabiblical", node="word", feature="pdp", value="prps"):
+            with self.assertRaisesRegex(MappingError, "exact"):
+                resolve_nodes(API(), qualified, corpus_version="0.2")
 
 
 if __name__ == "__main__":

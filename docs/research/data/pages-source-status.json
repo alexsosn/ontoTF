@@ -14,12 +14,12 @@
     "cuc": {
       "name": "Copenhagen Ugaritic Corpus",
       "description": "Ugaritic and other texts from Ugarit, with sign- and word-level annotations.",
-      "checked_tf_version": "0.2.8",
-      "checked_revision": "ad69400f5446e1c8217af01659c7c10ab00c015b",
+      "checked_tf_version": "0.4.0",
+      "checked_revision": "4ae4c9312a161e938c9173c718d359d84721ca8c",
       "latest_tf_version": "0.4.0",
-      "status": "update",
-      "evidence": "https://github.com/DT-UCPH/cuc/blob/main/docs/release-0.4.0.md",
-      "note": "The 0.4.0 release expands the corpus; node identifiers are version-specific. Upstream PR #47 rebuilds 0.4.0 before tagging; migration awaits the merged revision."
+      "status": "current",
+      "evidence": "https://github.com/DT-UCPH/cuc/releases/tag/v0.4.0",
+      "note": "Release v0.4.0, checked 2026-12-27; 456 tablets and 33012 words. Node identifiers are version-specific. Mappings for 0.2.8 are kept."
     },
     "syriac": {
       "name": "ETCBC Syriac literature",
